@@ -121,7 +121,7 @@ pairs only: the same units stand for real conflicts between other instructions.
 | `aie::vector::push` | `vbcst` and `vshift`, and the constant 62 (int16 x 32) or 60 (int32 x 16) in a register | one `vpush.lo`; Peano has patterns for `vpush.hi` only | [`vpush`](instructions/vpush.md#notes) |
 | `shuffle(broadcast, zeros, mode)` | a broadcast, a zero vector and a `vshuffle` | one `vextbcstshfl` or `vbcstshfl`. Peano selects the first only when the second input is undefined, the second only for the `shuffle_s8` family of intrinsics | [`vbcstshfl`](instructions/vbcstshfl.md), [`vextbcstshfl`](instructions/vextbcstshfl.md) |
 | the `bxor` intrinsic, `aie::bit_xor` | five instructions | three, `(a \| b) - (a & b)`, which Peano emits for the operator `^` | [bitwise](instructions/vbitwise.md) |
-| the int8 x int4 matrix product | no pattern selects it | one `vmul` | [`vmul`](instructions/vmul.md#notes) |
+| the int8 x int4 matrix product | no pattern selects it | one `vmul`, on Strix Halo only: it gives other results on Krackan | [`vmul`](instructions/vmul.md#modes-that-no-intrinsic-uses) |
 
 ## AIE API
 

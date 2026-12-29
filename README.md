@@ -17,7 +17,7 @@ operand, every bit of the encoding, every cycle, and what goes wrong when two of
 ## What it rests on
 
 The statements are measured on hardware unless they say otherwise. So far that is one chip: **Strix Halo**. Strix Point and Krackan have the same core generation and are **not
-tested**. If you have one, [`art-tools check`](https://github.com/artlite-project/art-tools) compares it with this documentation and writes a report that you can attach to an issue
+tested**; one [multiplier mode](docs/aie2p/instructions/vmul.md#modes-that-no-intrinsic-uses) is known to differ on Krackan. If you have one, [`art-tools check`](https://github.com/artlite-project/art-tools) compares it with this documentation and writes a report that you can attach to an issue
 there.
 
 This is not a document of AMD, and nothing here is a promise about a later chip or firmware.

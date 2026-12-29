@@ -12,7 +12,8 @@ those of llvm-aie (Peano), the LLVM compiler for these cores. Where llvm-aie, AM
 [differences](differences.md) lists it.
 
 The measurements were made on one chip, the NPU of a Strix Halo processor (Ryzen AI Max+ 395). Strix Point and Krackan have
-the same generation of the core and were not tested. [Coverage](coverage.md) says for each topic how it was tested and what was not measured.
+the same generation of the core and were not tested; one [multiplier mode](instructions/vmul.md#modes-that-no-intrinsic-uses) is known to differ on
+Krackan. [Coverage](coverage.md) says for each topic how it was tested and what was not measured.
 
 ## How it is organised
 

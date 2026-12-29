@@ -7,6 +7,8 @@ summary: "Which chip was measured, how things were tested, how many tests each t
 
 Everything in this documentation was measured on one machine, a Strix Halo (Ryzen AI Max+ 395), of one stepping. This holds for the core and for
 the tile around it (registers, control port, program memory banks, events). Strix Point and Krackan, which also have an AIE2P core, were not tested.
+One difference is known from a report: the multiplier's mode `0,0,0` gives
+[other results on Krackan](instructions/vmul.md#modes-that-no-intrinsic-uses).
 
 Results from other chips are welcome. The `check` command of [art-tools](https://github.com/artlite-project/art-tools) compares the NPU of the
 machine that it runs on with this documentation: `art-tools check --json report.json` writes a report that can be attached to an issue there, and
@@ -610,7 +612,8 @@ definitions that take a cascade word, and the 32 stream and plain cascade moves.
 
 ### Chips
 
-- Strix Point and Krackan: nothing was run on them.
+- Strix Point and Krackan: no check was run on them. The one known difference, in a mode of the integer multiplier that no intrinsic uses, comes from a
+  [report](instructions/vmul.md#modes-that-no-intrinsic-uses).
 
 ### Too large to run completely
 

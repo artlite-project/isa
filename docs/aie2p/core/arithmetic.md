@@ -129,7 +129,8 @@ have no products. [vmul](../instructions/vmul.md#operation) has every bit of the
 - No intrinsic that Peano's headers define uses the modes `0,0,0` (8 x 4 bits, 1024 products in one instruction; the word is 0x300 for signed operands),
   `1,0,1` and `1,3,4` (complex), `1,1,x`, `amode` 2 on the integer instructions, or any compressed mode. The builtins
   `__builtin_aie2p_*_mul_conf` take the configuration word as an integer, so every mode for ordinary operands is one call away. They take no compressed
-  operand.
+  operand. A mode without an intrinsic can differ between the chips: `0,0,0` gives
+  [other results on Krackan](../instructions/vmul.md#modes-that-no-intrinsic-uses).
 
 ## Floating-point accumulation
 

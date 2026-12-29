@@ -72,7 +72,7 @@ There are 30 mode words for an `x` or `y` operand and 12 for a compressed one.
 
 | amode, bmode, variant | `conf & 0xFE` | x, y bits | lane L | what | intrinsic (`aie2p_vmult.h`) |
 |---|---|---|---|---|---|
-| 0,0,0 | 0x00 | 8, 4 | `16r+t`: sum s<16 `X[16r+s] Y[16s+t]` | 4x16x16 | none |
+| 0,0,0 | 0x00 | 8, 4 | `16r+t`: sum s<16 `X[16r+s] Y[16s+t]` | 4x16x16, [other results on Krackan](#modes-that-no-intrinsic-uses) | none |
 | 0,1,0 | 0x08 | 8, 8 | `8r+t`: sum s<8 `X[8r+s] Y[8s+t]` | 8x8x8 | mul_8x8_8x8 |
 | 0,1,1 | 0x28 | 8, 8 | `X[L] Y[L] + X[64+L] Y[64+L]` | element-wise, 2 terms | mul_elem_64, mul_elem_64_2 |
 | 0,1,2 | 0x48 | 8, 8 | `8r+c`: sum s<8 `X[8(r+s)+c] Y[8s+c]` | convolution, 8 channels | mul_conv_8x8_8ch |
@@ -166,6 +166,19 @@ The sub mask (bits 16-23). Let `s` count the products of a lane from 0 in ascend
 - With `x` as an operand of a mode that reads 1024 bits, the upper 64 bytes are zeros: `0,1,1` gives the plain product
   `X[L] Y[L]`, `1,1,2` likewise.
 
+### Modes that no intrinsic uses
+
+The tables hold for Strix Halo, the chip that was measured. A mode without an intrinsic can do something else on another chip, and one does:
+
+- **Mode `0,0,0` gives other results on Krackan.** This is a report from a Ryzen AI 7 350 (firmware 1.1.2.64), not a measurement of ours. The machine
+  code of the report is right on Strix Halo and wrong there. In its `vmac` with the configuration word 0 and two nonzero elements in each row of `x`, the
+  lanes 16 to 31 and 48 to 63 kept the accumulator's value, as if they had no products, and the lanes 0 to 15 and 32 to 47 got wrong sums. What the mode
+  computes there is not known.
+- The same machine gives right results with mode `0,1,6`, from which `mul_4x16_16x16` builds the same product.
+- Whether the other modes without an intrinsic are the same on Krackan and Strix Point is not known.
+
+Code for more than one chip uses the modes of the intrinsics.
+
 ## Timing
 
 The cycles are the same in every mode, the compressed ones included. The vector operands, the mask and the configuration word are read in
@@ -177,7 +190,8 @@ later, by [forwarding](../core/timing.md#forwarding), and for a `vmov`, a `vsrs`
 - **int8 x int4.** One instruction in mode `0,0,0` is a whole 4x16x16 matrix product of int8 and int4 elements: 1024 multiplications, twice as
   many as with int8 x int8. The second operand is then 128 bytes per instruction, so the gain needs an operand that is used again, or two
   loads per cycle. No intrinsic emits this mode. `mul_4x16_16x16` of `aie2p_vmult.h` builds the same product, bit for bit, from two 4x8x16
-  products of int8, two unpacks and a shuffle. The builtin `__builtin_aie2p_I512_I1024_ACC2048_mul_conf(a, b, 0x300)`, with the 256 int4
+  products of int8, two unpacks and a shuffle, and is the form for every chip: mode `0,0,0` gives
+  [other results on Krackan](#modes-that-no-intrinsic-uses). The builtin `__builtin_aie2p_I512_I1024_ACC2048_mul_conf(a, b, 0x300)`, with the 256 int4
   elements of `b` in a 1024-bit vector, compiles to the one `vmul`. Its `mac_conf` form accumulates.
 - **Other precisions.** The table of precisions in AM027 lists neither int8 x int4 nor int16 x int8. Its text names "512x 4-bit x 4-bit", but no
   mode reads 4-bit elements in the first operand; a footnote of the table says that 4-bit by 4-bit "can be emulated".
