@@ -101,6 +101,6 @@ Slot `mv`, unknown to llvm-aie.
 
 ### Conflicts
 
-None, with any instruction up to 8 cycles before or after.
+None: no port and no unit is shared with another instruction.
 
 <!-- end table -->

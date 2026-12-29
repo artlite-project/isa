@@ -86,10 +86,8 @@ Slot `alu`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 5 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.tm*`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d`, `mov`, `mov.nb` | the other |
-| 2 cycles before | `inv`, `invsqrt`, `sqrt` | the other |
-| 1 cycle later | `mova` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): loads, `mova`, slow `alu` results | `d0` | 2 | 1 cycle later; 2, 5 cycles before |
 
 <!-- end table -->

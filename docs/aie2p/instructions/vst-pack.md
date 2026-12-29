@@ -226,29 +226,9 @@ Slot `st`.
 
 ### Conflicts
 
-Of `vst.2d.pack` and the forms `VST_PACK_dmw_sts_pack_idx_packSign0`, `VST_PACK_dmw_sts_pack_idx_packSign1`, `VST_PACK_dmx_sts_pack_idx_packSign0`, `VST_PACK_dmx_sts_pack_idx_packSign1`, `VST_PACK_dmw_sts_pack_pstm_nrm_imm_packSign0`, `VST_PACK_dmw_sts_pack_pstm_nrm_imm_packSign1`, `VST_PACK_dmx_sts_pack_pstm_nrm_imm_packSign0`, `VST_PACK_dmx_sts_pack_pstm_nrm_imm_packSign1`, `VST_PACK_dmw_sts_pack_pstm_nrm_packSign0`, `VST_PACK_dmw_sts_pack_pstm_nrm_packSign1`, `VST_PACK_dmx_sts_pack_pstm_nrm_packSign0`, `VST_PACK_dmx_sts_pack_pstm_nrm_packSign1` of `vst.pack`:
-
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | both |
-| 6 cycles before | `vunpack` | the other |
-| 3 cycles before | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | the other |
-| 2 cycles before | some forms of `vst.2d.srs.2x`, `vst.2d.srs.4x`, `vst.3d.srs.2x`, `vst.3d.srs.4x`, `vst.srs.2x`, `vst.srs.4x` | both |
-| 2 cycles before | some forms of `vst.2d.srs.2x`, `vst.2d.srs.4x`, `vst.3d.srs.2x`, `vst.3d.srs.4x`, `vst.srs.2x`, `vst.srs.4x` | the other |
-| 1 cycle before | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | the other |
-| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | both |
-
-Of `vst.3d.pack` and the forms `VST_PACK_dmw_sts_pack_idx_imm_packSign0`, `VST_PACK_dmw_sts_pack_idx_imm_packSign1`, `VST_PACK_dmx_sts_pack_idx_imm_packSign0`, `VST_PACK_dmx_sts_pack_idx_imm_packSign1` of `vst.pack`:
-
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | both |
-| 6 cycles before | `vunpack` | the other |
-| 3 cycles before | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | the other |
-| 2 cycles before | some forms of `vst.2d.srs.2x`, `vst.2d.srs.4x`, `vst.3d.srs.2x`, `vst.3d.srs.4x`, `vst.srs.2x`, `vst.srs.4x` | both |
-| 2 cycles before | some forms of `vst.2d.srs.2x`, `vst.2d.srs.4x`, `vst.3d.srs.2x`, `vst.3d.srs.4x`, `vst.srs.2x`, `vst.srs.4x` | the other |
-| 1 cycle before | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | the other |
-| in the same bundle | `vldb.4x16.lo`, `vldb.4x32.hi`, `vldb.4x64*` | both |
-| in the same bundle | `vldb.4x16.hi`, `vldb.4x32.lo` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the x registers](../core/hazards.md#read-port-of-the-x-registers) | `src` | 1 | in the same bundle; 6 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 5 | 1 to 3, 6 cycles before |
 
 <!-- end table -->

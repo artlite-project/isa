@@ -89,8 +89,8 @@ Slot `vec`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 3 cycles later | `vexp2`, `vtanh`, some forms of `vmov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the accumulators](../core/hazards.md#read-port-of-the-accumulators) | `acc2` | 4 | 3 cycles later |
 
 <!-- end table -->

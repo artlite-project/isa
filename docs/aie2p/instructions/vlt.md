@@ -122,13 +122,8 @@ Slot `mv`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 5 cycles before | `mov.d6` | the other |
-| 4 cycles before | `mov.d5` | the other |
-| 3 cycles before | `mov.d4` | the other |
-| 2 cycles before | `mov.d3` | the other |
-| 1 cycle before | `mov.d2` | the other |
-| 1 cycle later | `add.nc`, `movxm`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `cmp` | 2 | 1 cycle later; 1 to 5 cycles before |
 
 <!-- end table -->

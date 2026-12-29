@@ -389,8 +389,13 @@ Control flow is not in the random sequences. It has [random programs of its own]
 ## Instructions that disturb each other
 
 900 of the 901 definitions were each run after every other one of them, 0 (the same bundle) to 8 cycles later, on independent registers and memory. The
-result is the [conflict data](core/hazards.md#reading-the-conflict-tables): every conflicting pair with its distances. The data does not contain the
+result is the [conflict data](core/hazards.md#one-rule-for-all-conflicts): every conflicting pair with its distances. The data does not contain the
 memory order, which is a table of [rules](core/memory.md#order-of-loads-and-stores).
+
+One rule gives the same pairs: two instructions conflict if they use one [port or unit](core/hazards.md#who-uses-which-port) in the same cycle, for different
+registers. From the ports and their cycles alone follow 34,063 combinations of a pair and a distance, and all of them are in the data. The data has 24 more: they are
+the FIFO forms beside `paddxm` for further kinds of registers. Three of the 34,063 were not seen in a measurement, because both results are 0: a `vmov` from `scd` that
+takes nothing, 5 bundles before a `vmov.zero`.
 
 For 750 definitions, with the choices of register files 995 x 995 cases, a pair ran with 8 sets of values, and the conflicts were compared with
 llvm-aie's description: 26,442 combinations of a pair and a distance conflict on both sides. The other 150 need code around the pair, which gives them
@@ -402,8 +407,8 @@ what they use and makes their effect visible:
 | 76 forms of `vadd`, `vsub`, `vaddmac`, `vaddmsc` and `vmov` that use the cascade | `crSCDEn` = `crMCDEn` = 0: they take and send nothing. What they give their neighbour was not compared |
 | 8 `acq`, `rel` | the tile's own locks, with a value that lets every `acq` go on; their values are read after the pair |
 | 12 `lda.tm`, `st.tm` | two performance counters that stand still, read after the pair |
-| 8 jumps | a mark behind the delay slots that a taken jump skips, `lr` compared; the other instruction stands before the jump, in its bundle, in a delay slot or at the target |
-| 2 `paddxm` | the new `sp` is kept in another register |
+| 8 jumps | a mark behind the delay slots that a taken jump skips, `lr` compared; the other instruction stands before the jump, in its bundle, in a delay slot or at the target. Stream moves, locks, `lda.tm`, `st.tm` and `paddxm` are among the others |
+| 2 `paddxm` | the new `sp` is kept in another register. Stream moves, locks, `lda.tm` and `st.tm` are among the others |
 | 6 `vldb.4x` | addresses in the test's own memory |
 | 3 `vmov.bus`, `vconv.bfp16ebs16.last` | a known value in the [data path](core/undocumented.md#values-left-in-the-data-path). Behind an instruction that can leave one there, they are compared with what they read 16 bundles behind it |
 | 1 `mov` from the cycle counter | its result counts as right if it is a possible time |
@@ -421,6 +426,8 @@ More tests of instructions that meet:
 |---|---|---|
 | every pair of memory accesses (order and bank stalls), two to four stores in one cycle | all | 0 |
 | two results that land in one register in one cycle | every two kinds of results that can, 1,388 pairs of instructions, each pair also with each instruction alone | 0 |
+| an `lda.tm` beside an `st.tm` in one bundle, every two address forms, on four registers of one line | 17,856 | 0 |
+| a vector store that writes late, and an `st.tm` or a `vmov` to `mcd` in the cycle of its write or 1 or 2 cycles beside it, all 62 such stores | 24,160 | 0 |
 | random sequences that seek such results | 65,664 sequences x 16 states | 0 |
 | rules of the register ports, in random sequences in which nothing is avoided | 4 runs (plain, seeking two results in one register, with memory accesses, both) of 8,208 sequences of 14 bundles from 16 states | 0 |
 | the 12 cascade forms against the same instruction with a register in place of the cascade word | over 145,000 tests per run | only that the register form collides with a `vmov`, `vexp2` or `vtanh` from a `bm` or `cm` register 3 bundles later, and the cascade form does not |

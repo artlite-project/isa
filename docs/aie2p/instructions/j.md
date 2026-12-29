@@ -119,12 +119,12 @@ Slot `lng`.
 
 ### Conflicts
 
-Of the form `J_alumv_or` of `j`:
+Of `j` `a`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, some forms of `mov`, `st`, `st.2d`, `st.3d` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `a` | 1 | in the same bundle |
 
-Of the form `J_lng` of `j`: none, with any instruction up to 8 cycles before or after.
+Of `j` `i`: none: no port and no unit is shared with another instruction.
 
 <!-- end table -->

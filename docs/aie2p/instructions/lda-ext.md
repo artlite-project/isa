@@ -124,23 +124,10 @@ Slot `lda`.
 
 ### Conflicts
 
-Of the forms `LDA_s16_idx`, `LDA_s8_idx`, `LDA_u16_idx`, `LDA_u8_idx`, `LDA_s16_idx_imm`, `LDA_s8_idx_imm`, `LDA_u16_idx_imm`, `LDA_u8_idx_imm` of `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`:
-
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
-| 3 cycles later | `inv`, `invsqrt`, `sqrt` | this one |
-| 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
-| 6 cycles later | `mova` | this one |
-
-Of the forms `LDA_s16_pstm_nrm`, `LDA_s8_pstm_nrm`, `LDA_u16_pstm_nrm`, `LDA_u8_pstm_nrm`, `LDA_s16_pstm_nrm_imm`, `LDA_s8_pstm_nrm_imm`, `LDA_u16_pstm_nrm_imm`, `LDA_u8_pstm_nrm_imm` of `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`:
-
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `paddxm` | both |
-| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
-| 3 cycles later | `inv`, `invsqrt`, `sqrt` | this one |
-| 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
-| 6 cycles later | `mova` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): address unit | the pointer | 1 | in the same bundle |
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): port to the memory | the access | 1 | in the same bundle |
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): loads, `mova`, slow `alu` results | `dst` | 7 | 3, 5, 6 cycles later |
 
 <!-- end table -->

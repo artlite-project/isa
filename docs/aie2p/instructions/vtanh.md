@@ -106,8 +106,8 @@ Slot `mv`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 3 cycles before | some forms of `vadd`, `vadd.f`, `vaddmac`, `vaddmac.f`, `vaddmsc`, `vaddmsc.f`, `vsub`, `vsub.f` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the accumulators](../core/hazards.md#read-port-of-the-accumulators) | `src` | 1 | 3 cycles before |
 
 <!-- end table -->

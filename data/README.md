@@ -9,7 +9,8 @@ simulates with them.
 | `classes.json` | what an operand can be: registers with their codes, or an immediate with its range |
 | `registers.json` | the core's registers: assembler name, width, parts, value after a reset |
 | `bundles.json` | the 77 bundle formats, and how the hardware tells them apart |
-| `hazards.json` | per definition, with which others it disturbs a result, at which distance |
+| `ports.json` | per definition, the shared ports and units that it uses, and in which cycle |
+| `hazards.json` | per definition, with which others it disturbs a result, at which distance: what follows from `ports.json` |
 | `builtins.json` | 250 builtins of Peano's clang and the instructions they become |
 | `shuffle_modes.json` | the modes of `vshuffle` |
 | `multiplier_modes.json` | the 42 modes of the vector multiplier: every product of every lane |
@@ -50,6 +51,19 @@ The issue cycle is cycle 1. An operand of cycle u is read at t + u - 1, a result
 | `llvm_cycle` | what llvm-aie has, where it differs |
 | `tied`, `implied_by` | the operand is the same register as another one, or follows from it, and has no field in the encoding |
 
+## ports.json
+
+`{definition: [use, ...]}`. Two instructions disturb each other if they use one port in the same cycle, unless both use it for the same register. An empty list: the definition
+shares nothing. What the two get is different for each port: `docs/aie2p/core/hazards.md`.
+
+| field of a use | |
+|---|---|
+| `port` | the port or unit |
+| `cycle` | the cycle in which it is used, 1: the issue cycle |
+| `until` | the last cycle, if the use is longer than one |
+| `operand`, `register` | the operand, or the implicit register, that goes through the port; without them the port is used whatever the registers are |
+| `files` | the use is there only if the operand's register is in one of these files |
+
 ## hazards.json
 
 `{definition: {"then": [...], "after": [...]}}`: what goes wrong when another instruction with independent registers issues `distance` cycles later (`then`) or before (`after`).
@@ -57,7 +71,7 @@ The issue cycle is cycle 1. An operand of cycle u is read at t + u - 1, a result
 | field | |
 |---|---|
 | `distance` | cycles between the two, 0: one bundle |
-| `with` | the other definitions; a kind of register in brackets means only the forms that write it |
+| `with` | the other definitions; a kind of register in brackets means only the forms with that kind: the one that is written, or the source if it has the port |
 | `kind` | the kind of register that this definition writes, if it matters |
 | `wrong` | whose result is wrong: `this`, `other`, `both` |
 | `llvm` | llvm-aie's scheduler keeps the two apart; without it: not compared |

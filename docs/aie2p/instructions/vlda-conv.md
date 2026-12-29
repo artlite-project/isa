@@ -169,23 +169,10 @@ Slot `lda`.
 
 ### Conflicts
 
-Of `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16` and the forms `VLDA_CONV_fp32_bf16_dmw_lda_ups_bf_pstm_nrm`, `VLDA_CONV_fp32_bf16_dmx_lda_ups_bf_pstm_nrm`, `VLDA_CONV_fp32_bf16_dmw_lda_ups_bf_pstm_nrm_imm`, `VLDA_CONV_fp32_bf16_dmx_lda_ups_bf_pstm_nrm_imm` of `vlda.conv.fp32.bf16`:
-
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 2 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
-| in the same bundle | `paddxm` | both |
-| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
-| 4 cycles later | `vups*` | this one |
-| 5 cycles later | `vconv.fp32.bf16`, `vmov.bus`, `vmov.zero`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
-
-Of the forms `VLDA_CONV_fp32_bf16_dmw_lda_ups_bf_idx`, `VLDA_CONV_fp32_bf16_dmx_lda_ups_bf_idx`, `VLDA_CONV_fp32_bf16_dmw_lda_ups_bf_idx_imm`, `VLDA_CONV_fp32_bf16_dmx_lda_ups_bf_idx_imm` of `vlda.conv.fp32.bf16`:
-
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 2 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
-| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
-| 4 cycles later | `vups*` | this one |
-| 5 cycles later | `vconv.fp32.bf16`, `vmov.bus`, `vmov.zero`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): address unit | the pointer | 1 | in the same bundle |
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): port to the memory | the access | 1 | in the same bundle |
+| [Write port of the accumulators](../core/hazards.md#write-port-of-the-accumulators) | `op` | 7 | 4, 5 cycles later; 2 cycles before |
 
 <!-- end table -->

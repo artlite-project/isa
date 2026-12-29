@@ -99,10 +99,8 @@ Slot `lda`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 3 cycles later | `inv`, `invsqrt`, `sqrt` | this one |
-| 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
-| 6 cycles later | `mova` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): loads, `mova`, slow `alu` results | `dst` | 7 | 3, 5, 6 cycles later |
 
 <!-- end table -->

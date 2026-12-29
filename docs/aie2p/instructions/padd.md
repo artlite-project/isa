@@ -131,10 +131,10 @@ Slot `st`.
 
 Of `padda`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `paddxm` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): address unit | the pointer | 1 | in the same bundle |
 
-Of `paddb`, `padds`: none, with any instruction up to 8 cycles before or after.
+Of `paddb`, `padds`: none: no port and no unit is shared with another instruction.
 
 <!-- end table -->

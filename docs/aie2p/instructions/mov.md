@@ -142,29 +142,21 @@ Slot `mv`.
 
 ### Conflicts
 
-Of the form `MOV_alu_mv_mv_mv_scl` of `mov`:
+Of `mov` `dst, src` (`MOV_alu_mv_mv_mv_scl`):
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `mov.d6`, some forms of `lda`, `lda.2d`, `lda.3d` | the other |
-| 5 cycles before | `mov.d5` | the other |
-| 4 cycles before | `mov.d4` | the other |
-| 3 cycles before | `mov.d3` | the other |
-| 2 cycles before | `mov.d2` | the other |
-| 1 cycle before | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | the other |
-| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, `mova`, `movs`, some forms of `j`, `jl`, `mov`, `mov.nb`, `movx`, `st`, `st.2d`, `st.3d` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 1 | 1 to 6 cycles before |
+| [Write ports of the address registers](../core/hazards.md#write-ports-of-the-address-registers) | `dst` | 1 | in the same bundle; 6 cycles before |
+| [Write ports of the sign registers](../core/hazards.md#write-ports-of-the-sign-registers) | `dst` | 1 | in the same bundle |
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `src` | 1 | in the same bundle |
 
-Of the forms `MOV_alu_mv_mv_mv_e_mv_eh_to_eh`, `MOV_alu_mv_mv_mv_e_mv_eh_to_el`, `MOV_alu_mv_mv_mv_e_mv_el_to_eh`, `MOV_alu_mv_mv_mv_e_mv_el_to_el`, `MOV_alu_mv_mv_mv_e_mv_r_to_eh`, `MOV_alu_mv_mv_mv_e_mv_r_to_el` of `mov`: none, with any instruction up to 8 cycles before or after.
+Of `mov` `dst, src` (`MOV_alu_mv_mv_mv_e_mv_eh_to_eh` .. `MOV_alu_mv_mv_mv_e_mv_el_to_el`); `mov` `dst, src` (`MOV_alu_mv_mv_mv_e_mv_r_to_eh`, `MOV_alu_mv_mv_mv_e_mv_r_to_el`): none: no port and no unit is shared with another instruction.
 
-Of the forms `MOV_alu_mv_mv_mv_e_mv_eh_to_r`, `MOV_alu_mv_mv_mv_e_mv_el_to_r` of `mov`:
+Of `mov` `dst, src` (`MOV_alu_mv_mv_mv_e_mv_eh_to_r`, `MOV_alu_mv_mv_mv_e_mv_el_to_r`):
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 5 cycles before | `mov.d6` | the other |
-| 4 cycles before | `mov.d5` | the other |
-| 3 cycles before | `mov.d4` | the other |
-| 2 cycles before | `mov.d3` | the other |
-| 1 cycle before | `mov.d2` | the other |
-| 1 cycle later | `add.nc`, `movxm`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 2 | 1 cycle later; 1 to 5 cycles before |
 
 <!-- end table -->

@@ -115,10 +115,9 @@ Slot `st`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
-| in the same bundle | `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, some forms of `mov` | both |
-| in the same bundle | some forms of `add.nc` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `src` | 1 | in the same bundle |
+| [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `src` | 1 | in the same bundle; 6 cycles before |
 
 <!-- end table -->

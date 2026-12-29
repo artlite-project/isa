@@ -80,9 +80,9 @@ Slot `ldb`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 1 cycle before | `vldb.pop*`, `vldb.popx.512` | the other |
-| 6 cycles later | `vconv.bfp16ebs16.ebs8`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*`, `vpack`, `vst.128`, `vst.2d.128`, `vst.2d.pack`, `vst.3d.128`, `vst.3d.pack`, `vst.pack`, `vst.push.512`, `vst.push.544`, `vst.push.544.conv.bfp16ebs16.ebs8`, `vst.push.576`, some forms of `vfloor.s32.bf16`, `vmov`, `vst`, `vst.2d`, `vst.3d` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `x`, `ldb` slot | `dst` | 7 | 1 cycle before |
+| [Read port of the x registers](../core/hazards.md#read-port-of-the-x-registers) | `src` | 7 | 6 cycles later |
 
 <!-- end table -->

@@ -173,34 +173,30 @@ Slot `mv`, unknown to llvm-aie.
 
 ### Conflicts
 
-Of the form `VMOV_alu_mv_mv_cm` of `vmov`:
+Of `vmov` `dst, src` (`VMOV_alu_mv_mv_cm`):
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 7 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
-| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
-| 3 cycles before | some forms of `vadd`, `vadd.f`, `vaddmac`, `vaddmac.f`, `vaddmsc`, `vaddmsc.f`, `vsub`, `vsub.f` | the other |
-| 1 cycle before | `vups*` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the accumulators](../core/hazards.md#read-port-of-the-accumulators) | `src` | 1 | 3 cycles before |
+| [Write port of the accumulators](../core/hazards.md#write-port-of-the-accumulators) | `dst` | 2 | 1, 5, 7 cycles before |
 
-Of the forms `VMOV_alu_mv_mv_ex`, `VMOV_alu_mv_mv_q`, `VMOV_alu_mv_mv_q_to_w`, `VMOV_alu_mv_mv_qex`, `VMOV_alu_mv_mv_qx`, `VMOV_alu_mv_mv_w`, `VMOV_alu_mv_mv_w_to_q` of `vmov`: none, with any instruction up to 8 cycles before or after.
+Of `vmov` `dst, src` (`VMOV_alu_mv_mv_ex` .. `VMOV_alu_mv_mv_w_to_q`): none: no port and no unit is shared with another instruction.
 
-Of the form `VMOV_alu_mv_mv_x` of `vmov`:
+Of `vmov` `dst, src` (`VMOV_alu_mv_mv_x`):
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 7 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
-| 6 cycles before | `vlda.fill.512`, `vlda.pop*` | the other |
-| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vlda.fill.512`, `vlda.pop*`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
-| 3 cycles before | some forms of `vadd`, `vadd.f`, `vaddmac`, `vaddmac.f`, `vaddmsc`, `vaddmsc.f`, `vsub`, `vsub.f` | the other |
-| 1 cycle before | `vups*` | the other |
-| in the same bundle | some forms of `vst`, `vst.2d`, `vst.3d` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the accumulators](../core/hazards.md#read-port-of-the-accumulators) | `src` | 1 | 3 cycles before |
+| [Read port of the FIFO registers](../core/hazards.md#read-port-of-the-fifo-registers): bus of `vmov` and `vst` | `src` | 1 | in the same bundle |
+| [Read port of the FIFO registers](../core/hazards.md#read-port-of-the-fifo-registers): `lfl0`, `lfl1`, `lfh0`, `lfh1` | `src` | 1 | in the same bundle; 6 cycles before |
+| [Write port of the accumulators](../core/hazards.md#write-port-of-the-accumulators) | `dst` | 2 | 1, 5, 7 cycles before |
+| [Write port of the FIFO registers](../core/hazards.md#write-port-of-the-fifo-registers) | `dst` | 2 | 5 cycles before |
 
 Of `vmov.bus`, `vmov.zero`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 7 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
-| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
-| 1 cycle before | `vups*` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write port of the accumulators](../core/hazards.md#write-port-of-the-accumulators) | `dst` | 2 | 1, 5, 7 cycles before |
+| [Write port of the FIFO registers](../core/hazards.md#write-port-of-the-fifo-registers) | `dst` | 2 | 5 cycles before |
 
 <!-- end table -->

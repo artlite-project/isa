@@ -88,32 +88,21 @@ Slot `lda`.
 
 Of `st.2d`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | both |
-| 3 cycles before | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | the other |
-| 2 cycles before | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` | the other |
-| 1 cycle before | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | the other |
-| in the same bundle | `jnzd`, `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, some forms of `j`, `jl`, `mov` | both |
-| in the same bundle | some forms of `add.nc` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `src` | 1 | in the same bundle |
+| [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `src` | 1 | in the same bundle; 6 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 5 | 1 to 3, 6 cycles before |
 
 Of `st.2d.s16`, `st.2d.s8`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 3 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
-| 2 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
-| 1 cycle before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
-| in the same bundle | `paddxm` | both |
-| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
-| 1 cycle later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
-| 2 cycles later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
-| 3 cycles later | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | both |
-| 3 cycles later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
-| 4 cycles later | `vst.2d.srs*`, `vst.3d.srs*`, `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576`, `vst.srs*` | both |
-| 4 cycles later | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | this one |
-| 5 cycles later | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | both |
-| 6 cycles later | `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack`, some forms of `st`, `st.2d`, `st.3d` | both |
-| 6 cycles later | `mov.cph*`, `mov.ph*`, `movs`, `st.tm*`, some forms of `add.nc`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): address unit | the pointer | 1 | in the same bundle |
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): port to the memory | the access | 1 | in the same bundle |
+| [Store pipeline](../core/hazards.md#store-pipeline): address of byte and halfword stores | its address | 5 to 8 | 1 to 3 cycles later; 1 to 3 cycles before |
+| [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `src` | 7 | 6 cycles later |
+| [Store pipeline](../core/hazards.md#store-pipeline): late address stage | its address | 8 | 4 cycles later |
+| [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 11 | 3 to 6 cycles later |
 
 <!-- end table -->

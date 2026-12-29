@@ -114,37 +114,26 @@ Slot `lng`.
 
 Of `mov`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `mov.d6`, some forms of `lda`, `lda.2d`, `lda.3d` | the other |
-| 5 cycles before | `mov.d5` | the other |
-| 4 cycles before | `mov.d4` | the other |
-| 3 cycles before | `mov.d3` | the other |
-| 2 cycles before | `mov.d2` | the other |
-| 1 cycle before | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | the other |
-| in the same bundle | `mova`, `movs`, some forms of `movx` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 1 | 1 to 6 cycles before |
+| [Write ports of the address registers](../core/hazards.md#write-ports-of-the-address-registers) | `dst` | 1 | in the same bundle; 6 cycles before |
+| [Write ports of the sign registers](../core/hazards.md#write-ports-of-the-sign-registers) | `dst` | 1 | in the same bundle |
 
 Of `mova`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.tm*`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d`, `mov`, `mov.nb` | the other |
-| 3 cycles before | `inv`, `invsqrt`, `sqrt` | the other |
-| 1 cycle before | `mac`, `msc`, `mul`, some forms of `mov` | the other |
-| in the same bundle | `add.nc`, `movs`, `movxm`, some forms of `mov` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): loads, `mova`, slow `alu` results | `dst` | 1 | 1, 3, 6 cycles before |
+| [Write ports of the address registers](../core/hazards.md#write-ports-of-the-address-registers) | `dst` | 1 | in the same bundle; 6 cycles before |
 
-Of `movx`: none, with any instruction up to 8 cycles before or after.
+Of `movx`: none: no port and no unit is shared with another instruction.
 
 Of `movxm`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `mov.d6`, some forms of `lda`, `lda.2d`, `lda.3d` | the other |
-| 5 cycles before | `mov.d5` | the other |
-| 4 cycles before | `mov.d4` | the other |
-| 3 cycles before | `mov.d3` | the other |
-| 2 cycles before | `mov.d2` | the other |
-| 1 cycle before | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | the other |
-| in the same bundle | `mova`, `movs` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 1 | 1 to 6 cycles before |
+| [Write ports of the address registers](../core/hazards.md#write-ports-of-the-address-registers) | `dst` | 1 | in the same bundle; 6 cycles before |
 
 <!-- end table -->

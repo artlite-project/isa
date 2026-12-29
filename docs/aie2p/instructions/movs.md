@@ -59,9 +59,9 @@ Slot `st`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8`, some forms of `lda`, `lda.2d`, `lda.3d` | the other |
-| in the same bundle | `add.nc`, `mova`, `movxm`, some forms of `mov` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the address registers](../core/hazards.md#write-ports-of-the-address-registers): `m`, `dn`, `dj` | `dst` | 1 | in the same bundle; 6 cycles before |
+| [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `src` | 1 | in the same bundle; 6 cycles before |
 
 <!-- end table -->

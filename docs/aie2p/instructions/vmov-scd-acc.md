@@ -144,10 +144,8 @@ Slot `lda`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 2 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
-| 4 cycles later | `vups*` | this one |
-| 5 cycles later | `vconv.fp32.bf16`, `vmov.bus`, `vmov.zero`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write port of the accumulators](../core/hazards.md#write-port-of-the-accumulators) | `dst` | 7 | 4, 5 cycles later; 2 cycles before |
 
 <!-- end table -->

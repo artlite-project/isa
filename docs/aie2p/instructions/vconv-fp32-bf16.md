@@ -50,10 +50,8 @@ Slot `mv`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 7 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
-| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
-| 1 cycle before | `vups*` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write port of the accumulators](../core/hazards.md#write-port-of-the-accumulators) | `dst` | 2 | 1, 5, 7 cycles before |
 
 <!-- end table -->

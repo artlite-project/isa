@@ -89,14 +89,12 @@ Slot `mv`.
 
 ### Conflicts
 
-Of the forms `VBCSTSHFL_16_vec_broadcast_shuffle_bm`, `VBCSTSHFL_32_vec_broadcast_shuffle_bm`, `VBCSTSHFL_64_vec_broadcast_shuffle_bm`, `VBCSTSHFL_8_vec_broadcast_shuffle_bm` of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`:
+Of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8` `dst, src, r29` (`VBCSTSHFL_16_vec_broadcast_shuffle_bm`, `VBCSTSHFL_32_vec_broadcast_shuffle_bm`, `VBCSTSHFL_64_vec_broadcast_shuffle_bm`, `VBCSTSHFL_8_vec_broadcast_shuffle_bm`):
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 7 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
-| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
-| 1 cycle before | `vups*` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write port of the accumulators](../core/hazards.md#write-port-of-the-accumulators) | `dst` | 2 | 1, 5, 7 cycles before |
 
-Of the forms `VBCSTSHFL_16_vec_broadcast_shuffle_x`, `VBCSTSHFL_32_vec_broadcast_shuffle_x`, `VBCSTSHFL_64_vec_broadcast_shuffle_x`, `VBCSTSHFL_8_vec_broadcast_shuffle_x` of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`: none, with any instruction up to 8 cycles before or after.
+Of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8` `dst, src, r29` (`VBCSTSHFL_16_vec_broadcast_shuffle_x` .. `VBCSTSHFL_8_vec_broadcast_shuffle_x`): none: no port and no unit is shared with another instruction.
 
 <!-- end table -->

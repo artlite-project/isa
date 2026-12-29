@@ -386,31 +386,22 @@ Slot `ldb`.
 
 ### Conflicts
 
-Of `vlda.pop.512.2d`, `vlda.pop.512.3d`, `vlda.pop.544.2d`, `vlda.pop.544.3d`, `vlda.pop.576.2d`, `vlda.pop.576.3d`, `vlda.pop.640.2d`, `vlda.pop.640.3d`, `vlda.pop.704.2d`, `vlda.pop.704.3d` and the forms `VLDA_POP_512_fifo_1d_pop`, `VLDA_POP_544_fifo_1d_pop`, `VLDA_POP_576_fifo_1d_pop`, `VLDA_POP_640_fifo_1d_pop`, `VLDA_POP_704_fifo_1d_pop` of `vlda.pop.512`, `vlda.pop.544`, `vlda.pop.576`, `vlda.pop.640`, `vlda.pop.704`:
+Of `vlda*`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `paddxm` | both |
-| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
-| 1 cycle later | `lda`, `lda.2d`, `lda.3d`, `vlda.128`, `vlda.2d.128`, `vlda.3d.128`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | this one |
-| 4 cycles later | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` | this one |
-| 5 cycles later | some forms of `vmov` | this one |
-| 6 cycles later | `vconv.bf16.fp32`, `vfloor.s32.bf16`, `vpack`, some forms of `vmov`, `vst`, `vst.2d`, `vst.3d` | this one |
-
-Of the forms `VLDA_POP_512_normal_pop`, `VLDA_POP_544_normal_pop`, `VLDA_POP_576_normal_pop`, `VLDA_POP_640_normal_pop`, `VLDA_POP_704_normal_pop` of `vlda.pop.512`, `vlda.pop.544`, `vlda.pop.576`, `vlda.pop.640`, `vlda.pop.704`:
-
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
-| 1 cycle later | `lda`, `lda.2d`, `lda.3d`, `vlda.128`, `vlda.2d.128`, `vlda.3d.128`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | this one |
-| 4 cycles later | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` | this one |
-| 5 cycles later | some forms of `vmov` | this one |
-| 6 cycles later | `vconv.bf16.fp32`, `vfloor.s32.bf16`, `vpack`, some forms of `vmov`, `vst`, `vst.2d`, `vst.3d` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): address unit | the pointer | 1 | in the same bundle |
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): port to the memory | the access | 1 | in the same bundle |
+| [Write port of the FIFO registers](../core/hazards.md#write-port-of-the-fifo-registers): `lfl0`, `lfl1`, `lfh0`, `lfh1` | `fifo_reg_out` | 7 | 5 cycles later |
+| [Read port of the FIFO registers](../core/hazards.md#read-port-of-the-fifo-registers): `lfl0`, `lfl1`, `lfh0`, `lfh1` | `fifo_reg` | 7 | 6 cycles later |
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `x`, `lda` and `st` slots | `dst` | 8 | 1, 4, 6 cycles later |
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `el`, `eh`, `lda` and `st` slots | `dst` | 8 | 1, 4 cycles later |
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `q`, `lda` and `st` slots | `dst` | 8 | 1 cycle later |
 
 Of `vldb*`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 1 cycle later | `vldb`, `vldb.128`, `vldb.2d*`, `vldb.3d*`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*`, `vldb.unpack`, `vunpack` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `x`, `ldb` slot | `dst` | 8 | 1 cycle later |
 
 <!-- end table -->

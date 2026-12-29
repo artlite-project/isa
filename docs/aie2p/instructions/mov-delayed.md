@@ -138,74 +138,44 @@ Slot `mv`.
 
 Of `mov.d1`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 5 cycles before | `mov.d6` | the other |
-| 4 cycles before | `mov.d5` | the other |
-| 3 cycles before | `mov.d4` | the other |
-| 2 cycles before | `mov.d3` | the other |
-| 1 cycle before | `mov.d2` | the other |
-| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
-| 1 cycle later | `add.nc`, `movxm`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `src` | 1 | in the same bundle |
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 2 | 1 cycle later; 1 to 5 cycles before |
 
 Of `mov.d2`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 4 cycles before | `mov.d6` | the other |
-| 3 cycles before | `mov.d5` | the other |
-| 2 cycles before | `mov.d4` | the other |
-| 1 cycle before | `mov.d3` | the other |
-| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
-| 1 cycle later | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | this one |
-| 2 cycles later | `add.nc`, `movxm`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `src` | 1 | in the same bundle |
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 3 | 1, 2 cycles later; 1 to 4 cycles before |
 
 Of `mov.d3`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 3 cycles before | `mov.d6` | the other |
-| 2 cycles before | `mov.d5` | the other |
-| 1 cycle before | `mov.d4` | the other |
-| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
-| 1 cycle later | `mov.d2` | this one |
-| 2 cycles later | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | this one |
-| 3 cycles later | `add.nc`, `movxm`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `src` | 1 | in the same bundle |
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 4 | 1 to 3 cycles later; 1 to 3 cycles before |
 
 Of `mov.d4`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 2 cycles before | `mov.d6` | the other |
-| 1 cycle before | `mov.d5` | the other |
-| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
-| 1 cycle later | `mov.d3` | this one |
-| 2 cycles later | `mov.d2` | this one |
-| 3 cycles later | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | this one |
-| 4 cycles later | `add.nc`, `movxm`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `src` | 1 | in the same bundle |
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 5 | 1 to 4 cycles later; 1, 2 cycles before |
 
 Of `mov.d5`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 1 cycle before | `mov.d6` | the other |
-| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
-| 1 cycle later | `mov.d4` | this one |
-| 2 cycles later | `mov.d3` | this one |
-| 3 cycles later | `mov.d2` | this one |
-| 4 cycles later | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | this one |
-| 5 cycles later | `add.nc`, `movxm`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `src` | 1 | in the same bundle |
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 6 | 1 to 5 cycles later; 1 cycle before |
 
 Of `mov.d6`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
-| 1 cycle later | `mov.d5` | this one |
-| 2 cycles later | `mov.d4` | this one |
-| 3 cycles later | `mov.d3` | this one |
-| 4 cycles later | `mov.d2` | this one |
-| 5 cycles later | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | this one |
-| 6 cycles later | `add.nc`, `movxm`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read bus of the address registers](../core/hazards.md#read-bus-of-the-address-registers) | `src` | 1 | in the same bundle |
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 7 | 1 to 6 cycles later |
 
 <!-- end table -->

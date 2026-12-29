@@ -104,12 +104,13 @@ Slot `ldb`.
 
 Of `vlda.fill.512`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
-| 5 cycles later | some forms of `vmov` | this one |
-| 6 cycles later | some forms of `vmov`, `vst`, `vst.2d`, `vst.3d` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): address unit | the pointer | 1 | in the same bundle |
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): port to the memory | the access | 1 | in the same bundle |
+| [Write port of the FIFO registers](../core/hazards.md#write-port-of-the-fifo-registers): `lfl0`, `lfl1`, `lfh0`, `lfh1` | `fifo_reg_out` | 7 | 5 cycles later |
+| [Read port of the FIFO registers](../core/hazards.md#read-port-of-the-fifo-registers): `lfl0`, `lfl1`, `lfh0`, `lfh1` | `fifo_reg` | 7 | 6 cycles later |
 
-Of `vldb.fill.512`: none, with any instruction up to 8 cycles before or after.
+Of `vldb.fill.512`: none: no port and no unit is shared with another instruction.
 
 <!-- end table -->

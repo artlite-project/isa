@@ -121,18 +121,8 @@ Slot `st`.
 
 ### Conflicts
 
-Of `mov.cph.nb.tlast`, `mov.cph.tlast` and the forms `MOV_CPH_mMStream_tlast_imm`, `MOV_CPH_nb_mMStream_tlast_imm` of `mov.cph`, `mov.cph.nb`:
-
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
-| in the same bundle | some forms of `add.nc` | both |
-
-Of the forms `MOV_CPH_mMStream_tlast_reg`, `MOV_CPH_nb_mMStream_tlast_reg` of `mov.cph`, `mov.cph.nb`:
-
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
-| in the same bundle | some forms of `add.nc` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `id` | 1 | in the same bundle; 6 cycles before |
 
 <!-- end table -->

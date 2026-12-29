@@ -348,6 +348,19 @@ The rules for what is written:
   meets a lost flush writes only as many bytes, from the start of its line, as the flush would have written.
 - If one of the stores has 64 bytes, the write uses both banks of its region.
 
+### A late store and an st.tm or a vmov to mcd
+
+An `st.tm` and a `vmov` to `mcd` are instructions of the `st` slot too, and leave it in the same place as the data of a store, in cycle 5. They meet the
+stores that come there later: a `vst.push` or `vst.flush` 1 bundle before them, a `vst.srs` 2 before, a `vst.push.conv` or `vst.flush.conv` 3 before. The
+`st.tm` and the `vmov`, issued last, are done as alone. The store is not lost, but gets a part of theirs:
+
+- **From an `st.tm` it gets the address.** The store writes its own data, with its own width and byte enables, at the address of the `st.tm`, read as an address of
+  data memory with the low 5 or 6 bits cleared. The registers of the core module (0xB0000 + ...) are then addresses of the own memory, those of the memory
+  module (0x90000 + ...) addresses of the western neighbour's: a `vst.srs` 2 bundles before an `st.tm` to 0xB1524 writes 32 bytes at 0x1520 of the own memory, and
+  before one to the lock value at 0x9F0F0, 32 bytes at 0xF0E0 of the western neighbour's.
+- **From a `vmov` to `mcd` it gets the data.** The first bytes of the vector that goes to the cascade are written at the store's address. This also happens with
+  `crMCDEn` = 0, when nothing is sent.
+
 ### A byte or halfword store and a store of the st slot
 
 `d` is counted from the `st.s8` or `st.s16` to the store of the `st` slot:

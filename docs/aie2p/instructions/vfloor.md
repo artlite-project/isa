@@ -108,21 +108,17 @@ Slot `st`.
 
 ### Conflicts
 
-Of the form `VFLOOR_s32_bf16_mv_float_to_int_bm` of `vfloor.s32.bf16`:
+Of `vfloor.s32.bf16` `dst, src[imm], shft`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `vlda.pop*` | the other |
-| 5 cycles before | `vlda.128`, `vlda.2d.128`, `vlda.3d.128`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
-| 2 cycles before | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `x`, `lda` and `st` slots | `dst` | 2 | 2, 5, 6 cycles before |
 
-Of the form `VFLOOR_s32_bf16_mv_float_to_int_w` of `vfloor.s32.bf16`:
+Of `vfloor.s32.bf16` `dst, src, shft`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `vlda.pop*`, `vunpack` | the other |
-| 5 cycles before | `vlda.128`, `vlda.2d.128`, `vlda.3d.128`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
-| 2 cycles before | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` | the other |
-| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the x registers](../core/hazards.md#read-port-of-the-x-registers) | `src` | 1 | in the same bundle; 6 cycles before |
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `x`, `lda` and `st` slots | `dst` | 2 | 2, 5, 6 cycles before |
 
 <!-- end table -->

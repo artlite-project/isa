@@ -1,6 +1,6 @@
 ---
 title: Hazards between instructions
-summary: "Instructions with independent registers that disturb each other in a register port, a conversion unit or the store path: what results, and how to read the conflict tables."
+summary: "Instructions with independent registers that disturb each other in a register port, a conversion unit or the store path: what results, and which instructions use which port."
 ---
 
 A register file has fewer ports than the instruction slots can ask for, and some units serve several instructions. Two instructions with independent
@@ -14,49 +14,254 @@ A compiler has to avoid all of these conflicts, and llvm-aie's instruction table
 ([differences](../differences.md#llvm-aie-what-the-machine-description-misses)). The rules below are for hand-written code, code generators,
 simulators and checkers. A checker that only has to reject such code can stop at "two results on one port in one cycle" and need not compute values.
 
-## Reading the conflict tables
+## One rule for all conflicts
 
-The page of each instruction ends with its conflicts. This is a part of the table of [`mul`](../instructions/mul.md):
+**Two instructions disturb each other if they use the same port or unit in the same cycle, for different registers.** There is no list of pairs to learn, and no
+instruction is stronger than another one as such. What an instruction meets follows from its slot, its register files and its cycles, and what the two get is
+a property of the port:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 2 cycles before | `inv`, `invsqrt`, `sqrt` | the other |
-| 1 cycle later | `mova` | this one |
+- On a **write port**, the result of the instruction issued last is right. The earlier one is lost or damaged.
+- In **one bundle** no one is last: the values are mostly ORed, and all of them can be wrong.
+- A **read port**, a conversion unit, the store pipeline and the address units have a rule each, on this page or linked from it.
+- Two results for the **same register** do not follow this rule. There the ports have [fixed ranks](#two-results-for-one-register).
 
-`mul` has its result in cycle 2 and `inv` in cycle 4. An `inv` that is issued 2 bundles before a `mul` therefore lands in the same cycle, on the same
-write port. The `mul` was issued later, so it is right and the `inv` is lost. A `mova` has its result in cycle 1: issued 1 bundle after the `mul`, it
-lands together with it, and now the `mul` is lost.
+The cycle of a meeting is the time of issue plus the cycle in which the instruction uses the port. `mul` has its result in cycle 2 and `inv` in cycle 4, on one
+write port. An `inv` that is issued 2 bundles before a `mul` therefore lands together with it, and the `inv` is lost. A `mova` has its result in cycle 1:
+issued 1 bundle after the `mul`, it lands together with it, and now the `mul` is lost.
 
 ![An inv issued in cycle 1, a mul 2 bundles behind it and a mova 3 bundles behind it have their results in cycle 4, on one write port. Only r10, the register of the mova, which was issued last, gets its new value. r8 and r9 keep their old ones.](../figures/hazards-write-port.svg)
 
-| column | meaning |
-|---|---|
-| the other issues | the distance between the two instructions in issued bundles: before or after the instruction of the page, or in the same bundle. [Stall](timing.md#stalls) cycles do not count |
-| conflicts with | the mnemonics of the other instruction. A `*` stands for the rest of a mnemonic. "Some forms of" means that only some definitions with this mnemonic conflict, for example those with one register file as destination |
-| wrong result: "this one", "the other" | whose result differs from what the instruction gives alone: its registers, or for a store its memory |
-| "both" | both results are wrong, or the one with some registers and forms and the other with others |
+### The conflicts on an instruction's page
 
-"None, with any instruction up to 8 cycles before or after" means that the instruction was run beside all others and no conflict showed up.
+The page of each instruction ends with the ports and units that it shares. This is the table of [`mul`](../instructions/mul.md):
 
-What the tables cover:
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](#write-ports-of-the-r-registers): loads, `mova`, slow `alu` results | `d0` | 2 | 1 cycle later; 2, 5 cycles before |
+
+The last column has every distance at which some other instruction is on the port in that cycle: 1 cycle later a `mova`, 2 cycles before an `inv`, 5 cycles before
+a load. Distances count issued bundles; [stall](timing.md#stalls) cycles do not count. [Who uses which port](#who-uses-which-port) has the instructions of each
+port with their cycles. A row whose operand can be a register of several files holds for the registers of that port only: a `lda` into `r3` does not use the
+ports of the address registers.
+
+"None" means that the instruction shares nothing: it was run beside all others, up to 8 cycles before and after, and nothing was disturbed.
+
+### In the data
+
+- [`ports.json`](../../../data/aie2p/ports.json) has the ports of each definition with their cycles. With the rule above it is all that a scheduler or a checker
+  needs.
+- [`hazards.json`](../../../data/aie2p/hazards.json) has the pairs that were measured, with the distance and whose result is wrong. The rule gives exactly these
+  pairs.
+
+What was measured:
 
 - Independent pairs: neither instruction reads what the other writes, they write no common register, and their memory is disjoint. Two results for one
-  register have [rules of their own](#two-results-for-one-register). Pairs that both write a status register are included, but the tables do not compare
-  status registers: a [lost flag](timing.md#sticky-flags) is not in them.
+  register have [rules of their own](#two-results-for-one-register). Pairs that both write a status register are included, but status registers were not
+  compared: a [lost flag](timing.md#sticky-flags) is not a conflict here.
 - Distances of 0 to 8 bundles.
 - 900 of the 901 definitions, each run after every other one of them. The one left out is `done`: the core stands still after it.
 - Not among them: two instructions that share something else than registers and data memory. These are two stream moves, two
   [lock instructions](locks.md#two-lock-instructions-close-together), two [jumps](control-flow.md#a-jump-in-a-delay-slot), and `paddxm` beside an access
   relative to `sp`.
 - The cascade forms and `vmov` to and from the cascade ran with `crSCDEn` and `crMCDEn` = 0, where they need no neighbour. The word that they take or send
-  was not watched.
+  was not watched. That a `vmov` from the cascade is lost to a `vmov.zero` 5 bundles later follows from the rule only: both results are 0 in this test.
 - For 750 of the definitions the data also says whether llvm-aie's description knows the conflict. 26,442 combinations of a pair and a distance conflict
   both on the hardware and in llvm-aie's description. 42 pairs conflict only on the hardware, all in one bundle: a `vmov` from one [FIFO register](fifos.md#reads)
   and a plain `vst` of another.
-- One choice of registers for each definition and each register file that its operands can name, with 8 sets of values. Whether two instructions conflict on
-  a port can depend on the register numbers; the rules below say when.
+- One choice of registers for each definition and each register file that its operands can name, with several sets of values. Within a port, the register
+  numbers decide what the two get.
 
-The same data, with the register file of each conflict where it matters, is in [`hazards.json`](../../../data/aie2p/hazards.json).
+## Who uses which port
+
+A mnemonic stands for those of its forms that have an operand of this kind: `lda` on a write port of the `r` registers is an `lda` into an `r` register. A `*` stands
+for the rest of a mnemonic. Ports that no two different instructions can be on at once are left out.
+
+<!-- table: ports -->
+
+### Write ports of the r registers
+
+Two that meet: the one issued last is written ([the rule](#files-with-one-register-per-port)).
+
+| port or unit | in cycle | used by |
+|---|---|---|
+| loads, `mova`, slow `alu` results | 1 | `mova` |
+| loads, `mova`, slow `alu` results | 2 | `mac`, `msc`, `mul`; `mov` with `.flt2fx`; `mov` with `.fx2flt` |
+| loads, `mova`, slow `alu` results | 4 | `inv`, `invsqrt`, `sqrt` |
+| loads, `mova`, slow `alu` results | 7 | `lda*`; `mov`, `mov.nb` from `ss` |
+| `mv` and `lng` slots | 1 | `add.nc`, `mov`, `movxm` |
+| `mv` and `lng` slots | 2 | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`; `mov` from `el` or `eh` |
+| `mv` and `lng` slots | 3 | `mov.d2` |
+| `mv` and `lng` slots | 4 | `mov.d3` |
+| `mv` and `lng` slots | 5 | `mov.d4` |
+| `mv` and `lng` slots | 6 | `mov.d5` |
+| `mv` and `lng` slots | 7 | `mov.d6` |
+
+### Write ports of the address registers
+
+Two that meet: the one issued last is written; of one bundle, one register gets the OR ([the rule](#files-with-one-register-per-port)).
+
+| port or unit | in cycle | used by |
+|---|---|---|
+| `p` | 1 | `add.nc`, `mov`, `mova`, `movxm` |
+| `p` | 7 | `lda`, `lda.2d`, `lda.3d` |
+| `m` | 1 | `add.nc`, `mov`, `mova`, `movs`, `movxm` |
+| `m` | 7 | `lda`, `lda.2d`, `lda.3d` |
+| `dn` | 1 | `add.nc`, `mov`, `mova`, `movs`, `movxm` |
+| `dn` | 7 | `lda`, `lda.2d`, `lda.3d` |
+| `dj` | 1 | `add.nc`, `mov`, `mova`, `movs`, `movxm` |
+| `dj` | 7 | `lda`, `lda.2d`, `lda.3d` |
+| `dc` | 1 | `add.nc`, `mov`, `mova`, `movxm` |
+| `dc` | 7 | `lda`, `lda.2d`, `lda.3d` |
+
+### Write ports of the sign registers
+
+Two that meet: one register of the pair gets the OR ([the rule](#files-with-one-register-per-port)).
+
+| port or unit | in cycle | used by |
+|---|---|---|
+| `srsSign0`, `srsSign1` | 1 | `add.nc`, `mov`, `movx`, `movxm` |
+| `upsSign0`, `upsSign1` | 1 | `add.nc`, `mov`, `movx`, `movxm` |
+| `packSign0`, `packSign1` | 1 | `add.nc`, `mov`, `movx`, `movxm` |
+| `unpackSign0`, `unpackSign1` | 1 | `add.nc`, `mov`, `movx`, `movxm` |
+| `vaddSign0`, `vaddSign1` | 1 | `add.nc`, `mov`, `movx`, `movxm` |
+
+### Write ports of the vector registers
+
+Two that meet: the one issued last is right, the other gets a part of it or keeps its old value ([the rule](#vector-registers)).
+
+| port or unit | in cycle | used by |
+|---|---|---|
+| `x`, `lda` and `st` slots | 2 | `vconv.bf16.fp32`, `vfloor.s32.bf16`, `vpack` |
+| `x`, `lda` and `st` slots | 4 | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` |
+| `x`, `lda` and `st` slots | 7 | `vlda`, `vlda.128`, `vlda.2d`, `vlda.2d.128`, `vlda.3d`, `vlda.3d.128`; `vmov` from `scd` |
+| `x`, `lda` and `st` slots | 8 | `vlda.pop*` |
+| `el`, `eh`, `lda` and `st` slots | 4 | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32` |
+| `el`, `eh`, `lda` and `st` slots | 7 | `lda`, `lda.2d`, `lda.3d` |
+| `el`, `eh`, `lda` and `st` slots | 8 | `vlda.pop.544*`, `vlda.pop.576*`, `vlda.pop.704*` |
+| `q`, `lda` and `st` slots | 7 | `lda`, `lda.2d`, `lda.3d` |
+| `q`, `lda` and `st` slots | 8 | `vlda.pop.640*`, `vlda.pop.704*` |
+| `x`, `ldb` slot | 7 | `vldb`, `vldb.128`, `vldb.2d*`, `vldb.3d*`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*`, `vldb.unpack`, `vunpack` |
+| `x`, `ldb` slot | 8 | `vldb.pop*`, `vldb.popx.512` |
+
+### Write port of the accumulators
+
+Two that meet: the one issued last is right, the other gets a part of it or keeps its old value ([the rule](#accumulators)).
+
+| in cycle | used by |
+|---|---|
+| 2 | `vbcstshfl*`, `vconv.fp32.bf16`, `vmov`, `vmov.bus`, `vmov.zero`, `vshuffle` |
+| 3 | `vups*` |
+| 7 | `vlda`, `vlda.2d`, `vlda.2d.conv.fp32.bf16`, `vlda.3d`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`; `vmov` from `scd` |
+| 9 | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` |
+
+### Write port of the FIFO registers
+
+Two that meet: the one issued last is right ([the rule](fifos.md#writes)).
+
+| port or unit | in cycle | used by |
+|---|---|---|
+| data bus of loads and moves | 2 | `vmov`, `vmov.bus`, `vmov.zero` |
+| data bus of loads and moves | 7 | `vlda`, `vlda.2d`, `vlda.3d` |
+| `lfl0`, `lfl1` | 2 | `vmov`, `vmov.bus`, `vmov.zero` |
+| `lfl0`, `lfl1` | 7 | `vlda`, `vlda.2d`, `vlda.3d`, `vlda.fill.512`, `vlda.pop*` |
+| `lfh0`, `lfh1` | 2 | `vmov`, `vmov.bus`, `vmov.zero` |
+| `lfh0`, `lfh1` | 7 | `vlda`, `vlda.2d`, `vlda.3d`, `vlda.fill.512`, `vlda.pop*` |
+
+### Read bus of the address registers
+
+Two that meet: all get the OR of one register of each file ([the rule](#address-registers-read-as-data)).
+
+| in cycle | used by |
+|---|---|
+| 1 | `j`, `jl`, `jnzd`, `mov`, `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, `mov.nb.tlast`, `mov.tlast`, `st`, `st.2d`, `st.3d`; `mov`, `mov.nb` to `ms` |
+
+### Read port of the r registers
+
+Two that meet: both get the register of the one issued last, in one bundle that of the `mv` slot ([the rule](#read-ports)).
+
+| in cycle | used by |
+|---|---|
+| 1 | `add.nc`, `mov.cph*`, `mov.nb.tlast`, `mov.ph*`, `mov.tlast`, `movs`, `st`, `st.2d`, `st.3d`, `st.tm*`; `mov`, `mov.nb` to `ms` |
+| 7 | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` |
+
+### Read port of the x registers
+
+Two that meet: lanes and banks ([the rule](#the-x-registers)).
+
+| in cycle | used by |
+|---|---|
+| 1 | `vconv.bfp16ebs16.ebs8`, `vfloor.s32.bf16`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*`, `vpack`, `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.pack`, `vst.pack`, `vst.push.512`, `vst.push.544`, `vst.push.544.conv.bfp16ebs16.ebs8`, `vst.push.576`; `vmov` to `mcd` |
+| 7 | `vunpack` |
+
+### Read port of the accumulators
+
+Two that meet: the `vec` instruction gets the later one's register ([the rule](#the-accumulators)).
+
+| in cycle | used by |
+|---|---|
+| 1 | `vexp2`, `vmov`, `vtanh` |
+| 4 | `vadd`, `vadd.f`, `vaddmac*`, `vaddmsc*`, `vsub`, `vsub.f` |
+
+### Read port of the FIFO registers
+
+Two that meet: both get the OR, or a pop works on the wrong half ([the rule](fifos.md#reads)).
+
+| port or unit | in cycle | used by |
+|---|---|---|
+| bus of `vmov` and `vst` | 1 | `vmov`, `vst`, `vst.2d`, `vst.3d` |
+| `lfl0`, `lfl1` | 1 | `vmov`, `vst`, `vst.2d`, `vst.3d` |
+| `lfl0`, `lfl1` | 7 | `vlda.fill.512`, `vlda.pop*` |
+| `lfh0`, `lfh1` | 1 | `vmov`, `vst`, `vst.2d`, `vst.3d` |
+| `lfh0`, `lfh1` | 7 | `vlda.fill.512`, `vlda.pop*` |
+
+### Units for conversions
+
+Two that meet: the later one's settings are used for both ([the rule](#conversion-units)).
+
+| port or unit | in cycle | used by |
+|---|---|---|
+| widening | 1 | `vups*` |
+| widening | 7 | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` |
+| float to fixed | 1 | `mov` with `.flt2fx` |
+| float to fixed | 4 | `inv`, `invsqrt`, `sqrt` with `.flt2fx` |
+
+### Store pipeline
+
+Two that meet: the store issued last is done, the others are lost; beside an `st.tm` or a `vmov` to `mcd`, a late store gets its address or its data ([the rule](memory.md#stores-that-meet-in-the-store-pipeline)).
+
+| port or unit | in cycle | used by |
+|---|---|---|
+| write port of the memory | 5 | `st`, `st.2d`, `st.3d`, `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack` |
+| write port of the memory | 6 | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` |
+| write port of the memory | 7 | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` |
+| write port of the memory | 8 | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` |
+| write port of the memory | 11 | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` |
+| late address stage | 4 | `vst.2d.srs*`, `vst.3d.srs*`, `vst.flush*`, `vst.push*`, `vst.srs*` |
+| late address stage | 8 | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` |
+| address of byte and halfword stores | 5 to 8 | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` |
+| output of the `st` slot | 5 | `st.tm*`; `vmov` to `mcd` |
+| output of the `st` slot | 6 | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` |
+| output of the `st` slot | 7 | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` |
+| output of the `st` slot | 8 | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` |
+
+### Address unit and load port of the lda slot
+
+Two that meet: `paddxm` and the access use the OR of `sp` and the pointer; a load beside a `vldb.4x` gets the lines of the lookup ([the rule](../instructions/paddxm.md#corner-cases)).
+
+| port or unit | in cycle | used by |
+|---|---|---|
+| address unit | 1 | `lda*`, `padda*`, `paddxm`, `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8`, `vlda*` |
+| port to the memory | 1 | `lda`, `lda.2d*`, `lda.3d*`, `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`, `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8`, `vlda*`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` |
+
+### Address lines of the tile registers
+
+Two that meet: both use the OR of the two addresses ([the rule](../instructions/lda-tm.md#corner-cases)).
+
+| in cycle | used by |
+|---|---|
+| 1 | `lda.tm*`, `st.tm*` |
+
+<!-- end table -->
 
 ## Write ports
 
@@ -279,7 +484,7 @@ none conflicts:
 | `QEY_WA_L0_PORT` | results of the `lda` and `st` slots that land together in different parts of the vector registers: a load of `el`, `eh` or `q` with an `x` or `w` result of the `st` slot (`vsrs`, `vpack`, `vfloor`, `vconv.bf16.fp32`), a load of `q` with an `ex` result (`vconv.bfp16*`), a `vlda.pop` with a load of `el`, `eh` or `q` that writes no part of the kind that the pop writes | 1,728 |
 | `QEY_RS_L0_PORT` | `vunpack`, and 6 bundles later a store of `el`, `eh` or `q` | 192 |
 
-The reservations may be dropped for these pairs only. Whether a pair conflicts is known pair by pair from the conflict tables, not from the unit:
+The reservations may be dropped for these pairs only. Whether a pair conflicts follows from [the ports](#who-uses-which-port), not from the unit:
 
 - `QEY_WA_L0_PORT` and `QEY_RS_L0_PORT` stand for real conflicts elsewhere: `vsrs.4x` or `vconv.bfp16*` followed 2 cycles later by `vpack` or
   `vconv.bf16.fp32`; `lda el` or `lda eh` followed 3 cycles later by `vconv.bfp16*`; `vunpack` followed 6 cycles later by `vpack`.

@@ -152,12 +152,12 @@ Slot `ldb`.
 
 ### Conflicts
 
-Of `vldb.fillx.512`: none, with any instruction up to 8 cycles before or after.
+Of `vldb.fillx.512`: none: no port and no unit is shared with another instruction.
 
 Of `vldb.popx.512`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 1 cycle later | `vldb`, `vldb.128`, `vldb.2d*`, `vldb.3d*`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*`, `vldb.unpack`, `vunpack` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `x`, `ldb` slot | `dst` | 8 | 1 cycle later |
 
 <!-- end table -->

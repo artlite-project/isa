@@ -138,10 +138,10 @@ Slot `vec`.
 
 Of `vadd.f`, `vsub.f`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 3 cycles later | `vexp2`, `vtanh`, some forms of `vmov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the accumulators](../core/hazards.md#read-port-of-the-accumulators) | `acc2` | 4 | 3 cycles later |
 
-Of `vneg.f`: none, with any instruction up to 8 cycles before or after.
+Of `vneg.f`: none: no port and no unit is shared with another instruction.
 
 <!-- end table -->

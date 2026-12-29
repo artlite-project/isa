@@ -175,69 +175,151 @@ def facts(names: list[str]) -> list[str]:
     return out
 
 
-@functools.cache
-def _tested() -> dict[str, set[str]]:
-    """mnemonic -> its definitions whose conflicts were measured."""
-    out: dict[str, set[str]] = collections.defaultdict(set)
-    for n, d in load("instructions").items():
-        if d.get("hazards_tested", True) and n in load("hazards"):
-            out[d["mnemonic"]].add(n)
-    return out
-
-
-def by_mnemonic(defs: set[str], every: dict[str, set[str]] | None = None) -> str:
-    """Definitions as mnemonics; "vlda.pop*" where all that begin so are meant (all of `every`: those that were measured)."""
-    every = _tested() if every is None else every
-    have: dict[str, set[str]] = collections.defaultdict(set)
-    for x in defs:
-        n = x.partition(" (")[0]
-        have[load("instructions")[n]["mnemonic"]].add(n)
-    whole = {m for m in have if have[m] == every[m]}
-    out, left = [], set(whole)
-    for m in sorted(whole):
+def by_mnemonic(defs: set[str], every: dict[str, set[str]]) -> str:
+    """Definitions, all that their mnemonics have in `every`, as mnemonics; "vlda.pop*" where all that begin so are meant."""
+    have = {load("instructions")[n]["mnemonic"] for n in defs}
+    out, left = [], set(have)
+    for m in sorted(have):
         if m not in left:
             continue
         parts = m.split(".")
         for k in range(1, len(parts) + 1):
             prefix = ".".join(parts[:k])
             family = {x for x in every if x == prefix or x.startswith(prefix + ".")}
-            if len(family) > 1 and family <= whole:
+            if len(family) > 1 and family <= have:
                 out.append(f"`{prefix}*`")
                 left -= family
                 break
         else:
             out.append(f"`{m}`")
             left.discard(m)
-    some = sorted(set(have) - whole)
-    if some:
-        out.append("some forms of " + ", ".join(f"`{m}`" for m in some))
     return ", ".join(out)
 
 
+# --- shared ports and units -------------------------------------------------------------------------------------------
+
+ADDRESS_FILES, SIGNS = ("p", "m", "dn", "dj", "dc"), ("srsSign", "upsSign", "packSign", "unpackSign", "vaddSign")
+# heading on the page of the hazards -> its ports: the name in ports.json, how the tables call it
+PORTS: dict[str, dict[str, str]] = {
+    "Write ports of the r registers": {"r write, loads": "loads, `mova`, slow `alu` results", "r write, mv": "`mv` and `lng` slots"},
+    "Write ports of the address registers": {f"{f} write": f"`{f}`" for f in ADDRESS_FILES},
+    "Write ports of the sign registers": {f"{f} write": f"`{f}0`, `{f}1`" for f in SIGNS},
+    "Write ports of the vector registers": {**{f"{f} write, lda and st": f"{t}, `lda` and `st` slots" for f, t in (("x", "`x`"), ("e", "`el`, `eh`"), ("q", "`q`"))}, "x write, ldb": "`x`, `ldb` slot"},
+    "Write port of the accumulators": {"accumulator write": ""},
+    "Write port of the FIFO registers": {"FIFO data bus": "data bus of loads and moves", "lfl write": "`lfl0`, `lfl1`", "lfh write": "`lfh0`, `lfh1`"},
+    "Read bus of the address registers": {"address registers as data": ""},
+    "Read port of the r registers": {"r read": ""},
+    "Read port of the x registers": {"x read": ""},
+    "Read port of the accumulators": {"accumulator read": ""},
+    "Read port of the FIFO registers": {"FIFO read bus": "bus of `vmov` and `vst`", "lfl read": "`lfl0`, `lfl1`", "lfh read": "`lfh0`, `lfh1`"},
+    "Units for conversions": {"ups": "widening", "fixed": "float to fixed"},
+    "Store pipeline": {"memory write": "write port of the memory", "late address": "late address stage", "byte store address": "address of byte and halfword stores", "st output": "output of the `st` slot"},
+    "Address unit and load port of the lda slot": {"lda address unit": "address unit", "lda lines": "port to the memory"},
+    "Address lines of the tile registers": {"tile address": ""}}
+# definitions that share their mnemonic and the register file with others that do not use the port
+FORM = ((r"MOV_(nb_)?lda", "from `ss`"), (r"MOV_.*mMStream.*", "to `ms`"), (r"MOV_alu_mv_alu_flt2fx", "with `.flt2fx`"), (r"MOV_alu_mv_alu_fx2flt", "with `.fx2flt`"), (r"MOV_alu_mv_mv_mv_e_mv_e._to_r", "from `el` or `eh`"),
+        (r"VMOV_lda_mv_scd_.*", "from `scd`"), (r"VMOV_st_mv_mcd_.*", "to `mcd`"), (r"\w+_mOptConvDel_.*", "with `.flt2fx`"))
+
+
+USED_FOR = {"lda address unit": "the pointer", "lda lines": "the access", "memory write": "the store", "late address": "its address", "byte store address": "its address", "st output": "the data",
+            "ups": "the conversion", "fixed": "the conversion", "tile address": "the address"}  # (ports that no operand names)
+RULES = {"Write ports of the r registers": ("the one issued last is written", "files-with-one-register-per-port"), "Write ports of the address registers": ("the one issued last is written; of one bundle, one register gets the OR", "files-with-one-register-per-port"),
+         "Write ports of the sign registers": ("one register of the pair gets the OR", "files-with-one-register-per-port"), "Write ports of the vector registers": ("the one issued last is right, the other gets a part of it or keeps its old value", "vector-registers"),
+         "Write port of the accumulators": ("the one issued last is right, the other gets a part of it or keeps its old value", "accumulators"), "Write port of the FIFO registers": ("the one issued last is right", "../core/fifos.md#writes"),
+         "Read bus of the address registers": ("all get the OR of one register of each file", "address-registers-read-as-data"), "Read port of the r registers": ("both get the register of the one issued last, in one bundle that of the `mv` slot", "read-ports"),
+         "Read port of the x registers": ("lanes and banks", "the-x-registers"), "Read port of the accumulators": ("the `vec` instruction gets the later one's register", "the-accumulators"), "Read port of the FIFO registers": ("both get the OR, or a pop works on the wrong half", "../core/fifos.md#reads"),
+         "Units for conversions": ("the later one's settings are used for both", "conversion-units"), "Store pipeline": ("the store issued last is done, the others are lost; beside an `st.tm` or a `vmov` to `mcd`, a late store gets its address or its data", "../core/memory.md#stores-that-meet-in-the-store-pipeline"),
+         "Address unit and load port of the lda slot": ("`paddxm` and the access use the OR of `sp` and the pointer; a load beside a `vldb.4x` gets the lines of the lookup", "../instructions/paddxm.md#corner-cases"),
+         "Address lines of the tile registers": ("both use the OR of the two addresses", "../instructions/lda-tm.md#corner-cases")}
+
+
+def heading_of(port: str) -> str:
+    return next(h for h, ports in PORTS.items() if port in ports)
+
+
+def anchor(heading: str) -> str:
+    return heading.lower().replace(" ", "-")
+
+
+@functools.cache
+def users() -> dict[str, dict[tuple[int, int], set[str]]]:
+    """port -> (first cycle, last cycle) -> the definitions that use it then."""
+    out: dict[str, dict[tuple[int, int], set[str]]] = collections.defaultdict(lambda: collections.defaultdict(set))
+    for n, uses in load("ports").items():
+        for u in uses:
+            out[u["port"]][u["cycle"], u.get("until", u["cycle"])].add(n)
+    return out
+
+
+@functools.cache
+def one_bundle(a: str, b: str) -> bool:
+    """Whether some format has both slots."""
+    return a != b and any({a, b} <= set(f["slots"]) for f in load("bundles")["formats"].values())
+
+
+def runs(numbers: list[int]) -> str:
+    """1, 2, 3, 5 -> "1 to 3, 5"."""
+    out: list[list[int]] = []
+    for k in numbers:
+        if out and out[-1][-1] == k - 1:
+            out[-1].append(k)
+        else:
+            out.append([k])
+    return ", ".join(str(r[0]) if len(r) == 1 else f"{r[0]}, {r[1]}" if len(r) == 2 else f"{r[0]} to {r[-1]}" for r in out)
+
+
+def meetings(port: str, first: int, last: int, slot: str) -> str:
+    """When another user of the port has to be issued to be on it in the same cycle: "1 later; 2, 5 before"."""
+    ins, at = load("instructions"), set()
+    for (a, b), names in users()[port].items():
+        for d in range(a - last, b - first + 1):  # (the other one is issued d cycles before)
+            if d or any(one_bundle(slot, ins[n]["slot"]) for n in names):
+                at.add(d)
+    parts = ["in the same bundle"] * (0 in at)
+    for sign, word in ((-1, "later"), (1, "before")):
+        if found := sorted(d * sign for d in at if d * sign > 0):
+            parts.append(f"{runs(found)} cycle{'s' * (found != [1])} {word}")
+    return "; ".join(parts)
+
+
 def conflicts(names: list[str]) -> list[str]:
-    """With which instructions, at which distance, the hardware mixes up results of independent registers and memory."""
-    ins, hz = load("instructions"), load("hazards")
-    known = [n for n in names if ins[n].get("hazards_tested", True)]
-    if not known:
-        return ["Not measured: the core stands still after it, and the test needs a core that goes on."]  # (done)
-    wrong: dict[tuple[int, str], set[str]] = collections.defaultdict(set)  # (distance, the other) -> whose result is wrong
-    for n in known:
-        for side, sign in (("then", 1), ("after", -1)):
-            for h in hz[n][side]:
-                for w in h["with"]:
-                    whose = {"this", "other"} if h["wrong"] == "both" else {h["wrong"]}
-                    wrong[sign * h["distance"], w.partition(" (")[0]] |= whose
-    if not wrong:
-        return ["None, with any instruction up to 8 cycles before or after."]
-    rows: dict[tuple[int, str], set[str]] = collections.defaultdict(set)
-    for (distance, w), whose in wrong.items():
-        what = "both" if {"this", "other"} <= whose else "this one" if "this" in whose else "the other"
-        rows[distance, what].add(w)
+    """The ports and units that these definitions share with other instructions."""
+    ins, rows = load("instructions"), {}
+    if not all(ins[n].get("hazards_tested", True) for n in names):  # (done)
+        return ["Not measured: the core stands still after it, and the test needs a core that goes on."]
+    for n in names:
+        for u in load("ports")[n]:
+            last = u.get("until", u["cycle"])
+            if not (when := meetings(u["port"], u["cycle"], last, ins[n]["slot"])):
+                continue
+            who = f"`{u['operand']}`" if "operand" in u else f"`{u['register']}`" if "register" in u else USED_FOR[u["port"]]
+            key = heading_of(u["port"]), who, f"{u['cycle']} to {last}" if last > u["cycle"] else str(u["cycle"]), when
+            rows.setdefault(key, []).append(u["port"])
+    if not rows:
+        return ["None: no port and no unit is shared with another instruction."]
     out: list[list[object]] = []
-    for (distance, what), w in sorted(rows.items()):
-        when = "in the same bundle" if distance == 0 else f"{abs(distance)} cycle{'s' * (abs(distance) > 1)} {'later' if distance > 0 else 'before'}"
-        out.append([when, by_mnemonic(w), what])
-    return table(["the other issues", "conflicts with", "wrong result"], out)
+    for (h, who, at, when), ports in sorted(rows.items(), key=lambda x: (int(x[0][2].split()[0]), list(PORTS).index(x[0][0]))):
+        which = ", ".join(PORTS[h][p] for p in PORTS[h] if p in ports and PORTS[h][p]) if len({*ports}) < len(PORTS[h]) else ""
+        out.append([f"[{h}](../core/hazards.md#{anchor(h)})" + (f": {which}" if which else ""), who, at, when])
+    return table(["port or unit", "used for", "in cycle", "meets another user issued"], out)
+
+
+def port_users(_: Page) -> list[str]:
+    """Every shared port with the instructions that use it, by cycle."""
+    ins, every = load("instructions"), whole_of(list(load("instructions")))
+    out: list[str] = []
+    for h, ports in PORTS.items():
+        rows: list[list[object]] = []
+        for p, name in ports.items():
+            for (first, last), names in sorted(users()[p].items()):
+                forms = {n: t for n in names for r, t in FORM if re.fullmatch(r, n) and names & every[ins[n]["mnemonic"]] != every[ins[n]["mnemonic"]]}
+                texts = [by_mnemonic(names - set(forms), every)] if names - set(forms) else []
+                for t in distinct(sorted(forms.values())):
+                    texts.append(f"{by_mnemonic({n for n, x in forms.items() if x == t}, every)} {t}")
+                rows.append([*[name] * any(ports.values()), f"{first} to {last}" if last > first else first, "; ".join(texts)])
+        rule, where = RULES[h]
+        out += [f"### {h}", "", f"Two that meet: {rule} ([the rule]({'#' * ('/' not in where)}{where.removeprefix('../core/')})).", "", *table([*["port or unit"] * any(ports.values()), "in cycle", "used by"], rows), ""]
+    return out[:-1]
 
 
 def reference(page: Page) -> list[str]:
@@ -250,6 +332,7 @@ def reference(page: Page) -> list[str]:
     out = [f"![The bits of each form](../figures/encoding/{page.stem}.svg)", ""]
     clash: dict[tuple[str, ...], list[str]] = collections.defaultdict(list)
     titles: set[str] = set()
+    section: dict[str, str] = {}  # definition -> the heading of its section
     for group in groups.values():
         mine = {ins[n]["mnemonic"] for n in group}
         title = ", ".join(f"`{m}`" for m in sorted(mine))
@@ -260,6 +343,7 @@ def reference(page: Page) -> list[str]:
         if heading in titles:  # (the same syntax with other registers or codes: their names tell them apart)
             heading += " (" + ", ".join(f"`{n}`" for n in (group if len(group) <= 3 else [group[0], group[-1]])).replace("`, `", "`, `" if len(group) <= 3 else "` .. `") + ")"
         titles.add(heading)
+        section |= dict.fromkeys(group, heading.removeprefix("### "))
         out += [heading, "", f"Slot `{ins[group[0]]['slot']}`" + (", unknown to llvm-aie." if ins[group[0]].get("hidden") else "."), ""]
         out += definitions(group)
         body = operands(group)
@@ -271,21 +355,23 @@ def reference(page: Page) -> list[str]:
     out += ["### Conflicts", ""]
     for text, group in clash.items():
         if len(clash) > 1:
-            out += [f"Of {forms_of(group, names)}:" + (f" {text[0][0].lower() + text[0][1:]}" if len(text) == 1 else ""), ""]
+            out += [f"Of {forms_of(group, names, section)}:" + (f" {text[0][0].lower() + text[0][1:]}" if len(text) == 1 else ""), ""]
         out += [*text, ""] if len(clash) == 1 or len(text) > 1 else []
     return out[:-1]
 
 
-def forms_of(group: list[str], names: list[str]) -> str:
-    """Some definitions of a page: the mnemonics of which all definitions are meant, and each of the others by its own name."""
+def forms_of(group: list[str], names: list[str], section: dict[str, str]) -> str:
+    """Some definitions of a page: the mnemonics of which all definitions are meant, and for each of the others the heading of its section."""
     every = whole_of(names)
     whole = {n for n in group if every[load("instructions")[n]["mnemonic"]] <= set(group)}
     rest = [n for n in group if n not in whole]
     parts = [by_mnemonic(whole, every)] if whole else []
     if rest:
-        mnemonics = ", ".join(f"`{m}`" for m in sorted({load("instructions")[n]["mnemonic"] for n in rest}))
-        parts.append(f"the form{'s' * (len(rest) > 1)} {', '.join(f'`{n}`' for n in rest)} of {mnemonics}")
-    return " and ".join(parts)
+        for h in distinct([section[n] for n in rest]):
+            same = [n for n, x in section.items() if x == h]
+            alone = not any(x.startswith(h + " (`") for x in section.values())  # (else: another section has the same syntax)
+            parts.append(h if alone else f"{h} (" + ", ".join(f"`{n}`" for n in same) + ")")
+    return "; ".join(parts)
 
 
 def constant_asm(asm: str) -> str:
@@ -470,7 +556,7 @@ def chips(_: Page) -> list[str]:
 
 
 TABLES: dict[str, Callable[[Page], list[str]]] = {
-    "chips": chips,
+    "chips": chips, "ports": port_users,
     "reference": reference, "instructions": instruction_list, "pages": page_list, "operand classes": operand_classes, "immediates": immediates, "builtins": builtins,
     "bundle formats": bundle_formats, "shuffle modes": shuffle_modes, "shuffle exponents": shuffle_exponents,
     **{f"registers {k}": register_list(m) for k, m in (("core", "CORE_MODULE"), ("memory", "MEMORY_MODULE"), ("memtile", "MEM_TILE_MODULE"), ("shim", "PL_MODULE"), ("noc", "NOC_MODULE"))},

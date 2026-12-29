@@ -46,7 +46,12 @@ cycles later.
   written ([areas of a core tile](../tile/registers.md#the-areas-of-a-core-tile)).
 - No access of a core hangs the NPU. The host's reads of addresses that no register answers can
   ([host accesses](../tile/host-access.md#which-addresses-get-a-bus-error)).
-- Beside an `st.tm` to the same register, the load returns the old value.
+- **Beside an `st.tm` in one bundle, both use one address: the bitwise OR of the two**, each with its offset added. The store writes that register, and
+  the load returns the value that it had before. The pointers and counters of both step as alone. With one address for both, this is a read of the old
+  value and a write of the new one.
+- While the host polls a register of the tile, that load can return the new value instead: a load that has to [wait](#timing) reads after the store of its
+  bundle. This happened to 6 to 13 of 1,344 pairs on a polled core, and to none on a core that was not polled.
+- Beside a `paddxm`, the address is the OR of the pointer and `sp` ([the rule](paddxm.md#corner-cases)).
 
 ## Timing
 
@@ -62,8 +67,6 @@ core wait 1 or 2 cycles, and the core with them. The cores of other tiles do not
 
 - A core can rewrite its own stream switch, buffer descriptors and DMA queues over the bus
   ([a core and its own tile](../tile/registers.md#a-core-and-its-own-tile)).
-- `lda.tm` and `st.tm` share the bus's address lines (the unit `TM_AD` in Peano's target description). A bundle with both was
-  tried with one address only. Two different ones might reach a third register.
 
 ## Encoding, operands, conflicts
 
@@ -177,11 +180,10 @@ Slot `lda`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `st.tm*` | the other |
-| 3 cycles later | `inv`, `invsqrt`, `sqrt` | this one |
-| 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
-| 6 cycles later | `mova` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): address unit | the pointer | 1 | in the same bundle |
+| [Address lines of the tile registers](../core/hazards.md#address-lines-of-the-tile-registers) | the address | 1 | in the same bundle |
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): loads, `mova`, slow `alu` results | `dst` | 7 | 3, 5, 6 cycles later |
 
 <!-- end table -->

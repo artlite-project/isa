@@ -38,8 +38,8 @@ The sum wraps at 20 bits. `sp` keeps its low bits: nothing is aligned.
 * `step` of two immediates, or of an immediate and an `m` register, is their OR. Of two `m` registers it is the `paddxm`'s, but in a 3D form the access's.
 * An access with an offset (`[p, #imm]`, `[p, dj]`), a fill and a pop without a modifier only read from the wrong place: `p` and `sp` come out right.
 * A pop with a modifier reads at `p | sp` like the others, but adds its bytes before the OR: `p = sp = ((p + size) | sp) + step`.
-* Accesses through `sp` in the same bundle are not disturbed, and neither are those of the `ldb` and `st` slots. Whether `lda.tm` is
-  disturbed is not settled.
+* Accesses through `sp` in the same bundle are not disturbed, and neither are those of the `ldb` and `st` slots. `lda.tm` is an access of the `lda` slot
+  like the others: it reads the register at `p | sp`.
 
 ## Timing
 
@@ -82,9 +82,8 @@ Slot `lng`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `lda.2d*`, `lda.3d*`, `padda*`, `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `vlda.2d*`, `vlda.3d*`, `vlda.pop.512.2d`, `vlda.pop.512.3d`, `vlda.pop.544.2d`, `vlda.pop.544.3d`, `vlda.pop.576.2d`, `vlda.pop.576.3d`, `vlda.pop.640.2d`, `vlda.pop.640.3d`, `vlda.pop.704.2d`, `vlda.pop.704.3d`, some forms of `lda`, `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`, `st.s16`, `st.s8`, `vlda`, `vlda.128`, `vlda.conv.fp32.bf16`, `vlda.pop.512`, `vlda.pop.544`, `vlda.pop.576`, `vlda.pop.640`, `vlda.pop.704`, `vlda.ups.2x`, `vlda.ups.4x` | both |
-| in the same bundle | `vlda.fill.512`, some forms of `lda`, `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`, `st.s16`, `st.s8`, `vlda`, `vlda.128`, `vlda.conv.fp32.bf16`, `vlda.pop.512`, `vlda.pop.544`, `vlda.pop.576`, `vlda.pop.640`, `vlda.pop.704`, `vlda.ups.2x`, `vlda.ups.4x` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): address unit | the pointer | 1 | in the same bundle |
 
 <!-- end table -->

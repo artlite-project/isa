@@ -53,13 +53,8 @@ Slot `mv`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `mov.d6` | the other |
-| 5 cycles before | `mov.d5` | the other |
-| 4 cycles before | `mov.d4` | the other |
-| 3 cycles before | `mov.d3` | the other |
-| 2 cycles before | `mov.d2` | the other |
-| 1 cycle before | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 1 | 1 to 6 cycles before |
 
 <!-- end table -->

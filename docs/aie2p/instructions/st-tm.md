@@ -39,6 +39,12 @@ No flag of the core is written. Every form raises the core event of a store (39)
   `Module_Reset_Control` (0x60010) gives no error either; only 0, the value that it has, was written to it. `Tile_Control` (0x60020, isolation)
   takes writes.
 
+- **Beside an `lda.tm` in one bundle, both use the OR of the two addresses** ([the rule](lda-tm.md#corner-cases)).
+- **A vector store that writes late is sent to the address of the `st.tm`.** This happens to a `vst.push` or `vst.flush` 1 bundle before the `st.tm`, a
+  `vst.srs` 2 before and a `vst.push.conv` or `vst.flush.conv` 3 before. The register gets its value as always, but the vector is stored at the address of the
+  `st.tm`, read as an address of data memory. It can land in the memory of a neighbour
+  ([the rule](../core/memory.md#a-late-store-and-an-sttm-or-a-vmov-to-mcd)).
+
 ## Timing
 
 The source is read in cycle 1. An `lda.tm` one bundle later reads the new value, one in the same bundle the old one. One store per
@@ -48,8 +54,6 @@ cycle is sustained and the core never stalls, also at an address that no registe
 
 - A core can rewrite its own stream switch, buffer descriptors and DMA queues over the bus
   ([a core and its own tile](../tile/registers.md#a-core-and-its-own-tile)).
-- `vst.srs` 2 bundles before an `st.tm`, and the other stores that write late, share the unit `DM_ADS` of Peano's target
-  description with it. Such a pair was not tried: it could send a wrong address to the bus.
 
 ## Encoding, operands, conflicts
 
@@ -163,12 +167,10 @@ Slot `st`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
-| 3 cycles before | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | the other |
-| 2 cycles before | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` | the other |
-| 1 cycle before | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | the other |
-| in the same bundle | `lda.tm*`, some forms of `add.nc` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `src` | 1 | in the same bundle; 6 cycles before |
+| [Address lines of the tile registers](../core/hazards.md#address-lines-of-the-tile-registers) | the address | 1 | in the same bundle |
+| [Store pipeline](../core/hazards.md#store-pipeline): output of the `st` slot | the data | 5 | 1 to 3 cycles before |
 
 <!-- end table -->

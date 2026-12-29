@@ -71,13 +71,13 @@ Slot `lda`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 1 cycle before | `vlda.pop.544*`, `vlda.pop.576*`, `vlda.pop.640*`, `vlda.pop.704*` | the other |
-| in the same bundle | `paddxm` | both |
-| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
-| 3 cycles later | `inv`, `invsqrt`, `sqrt`, `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32` | this one |
-| 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
-| 6 cycles later | `add.nc`, `mova`, `movs`, `movxm`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): address unit | the pointer | 1 | in the same bundle |
+| [Address unit and load port of the lda slot](../core/hazards.md#address-unit-and-load-port-of-the-lda-slot): port to the memory | the access | 1 | in the same bundle |
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): loads, `mova`, slow `alu` results | `dst` | 7 | 3, 5, 6 cycles later |
+| [Write ports of the address registers](../core/hazards.md#write-ports-of-the-address-registers) | `dst` | 7 | 6 cycles later |
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `el`, `eh`, `lda` and `st` slots | `dst` | 7 | 3 cycles later; 1 cycle before |
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `q`, `lda` and `st` slots | `dst` | 7 | 1 cycle before |
 
 <!-- end table -->

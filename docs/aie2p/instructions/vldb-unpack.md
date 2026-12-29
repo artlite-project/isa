@@ -205,8 +205,8 @@ Slot `ldb`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 1 cycle before | `vldb.pop*`, `vldb.popx.512` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the vector registers](../core/hazards.md#write-ports-of-the-vector-registers): `x`, `ldb` slot | `dst` | 7 | 1 cycle before |
 
 <!-- end table -->

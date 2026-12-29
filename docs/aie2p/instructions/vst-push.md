@@ -147,14 +147,11 @@ Slot `st`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `vunpack` | the other |
-| 5 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | both |
-| 4 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | both |
-| 1 cycle before | some forms of `vst.2d.srs.2x`, `vst.2d.srs.4x`, `vst.3d.srs.2x`, `vst.3d.srs.4x`, `vst.srs.2x`, `vst.srs.4x` | both |
-| 1 cycle before | some forms of `vst.2d.srs.2x`, `vst.2d.srs.4x`, `vst.3d.srs.2x`, `vst.3d.srs.4x`, `vst.srs.2x`, `vst.srs.4x` | the other |
-| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | the other |
-| 1 cycle later | `st`, `st.2d`, `st.3d`, `st.tm*`, `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack`, some forms of `vmov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the x registers](../core/hazards.md#read-port-of-the-x-registers) | `src` | 1 | in the same bundle; 6 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): late address stage | its address | 4 | 4 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 6 | 1 cycle later; 1, 2, 5 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): output of the `st` slot | the data | 6 | 1 cycle later; 1, 2 cycles before |
 
 <!-- end table -->

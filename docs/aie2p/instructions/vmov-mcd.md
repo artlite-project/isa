@@ -27,6 +27,8 @@ input from the north (0) or the west (1). Its reset value is 0: each core sends 
 
 * With `crMCDEn` = 0 the instruction does nothing: it does not wait, not even when the link is full, and nothing reaches the
   neighbour.
+* A vector store that writes late gets the data of the `vmov`, also with `crMCDEn` = 0: a `vst.push` or `vst.flush` 1 bundle before it, a `vst.srs` 2 before, a
+  `vst.push.conv` or `vst.flush.conv` 3 before ([the rule](../core/memory.md#a-late-store-and-an-sttm-or-a-vmov-to-mcd)).
 * Words arrive in the order sent, intact.
 * The link holds two words, whichever way it runs. A sender gets two words ahead of its receiver, and the next send waits: while the receiver has run
   0, 1 or 3 receives, 2, 3 or 5 sends complete.
@@ -82,12 +84,9 @@ Slot `st`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `vunpack` | the other |
-| 3 cycles before | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | the other |
-| 2 cycles before | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` | the other |
-| 1 cycle before | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | the other |
-| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Read port of the x registers](../core/hazards.md#read-port-of-the-x-registers) | `src` | 1 | in the same bundle; 6 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): output of the `st` slot | the data | 5 | 1 to 3 cycles before |
 
 <!-- end table -->

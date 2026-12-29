@@ -83,8 +83,8 @@ Slot `alu`.
 
 ### Conflicts
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| in the same bundle | `add.nc`, some forms of `mov` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the sign registers](../core/hazards.md#write-ports-of-the-sign-registers) | `dst` | 1 | in the same bundle |
 
 <!-- end table -->

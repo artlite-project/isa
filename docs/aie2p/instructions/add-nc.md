@@ -73,29 +73,21 @@ Slot `mv`.
 
 ### Conflicts
 
-Of the form `ADD_NC_mv_add_rr` of `add.nc`:
+Of `add.nc` `dst, s0, s1`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `mov.d6`, `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8`, some forms of `lda`, `lda.2d`, `lda.3d` | the other |
-| 5 cycles before | `mov.d5` | the other |
-| 4 cycles before | `mov.d4` | the other |
-| 3 cycles before | `mov.d3` | the other |
-| 2 cycles before | `mov.d2` | the other |
-| 1 cycle before | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | the other |
-| in the same bundle | `mova`, `movs`, some forms of `mov.cph`, `movx` | both |
-| in the same bundle | `mov.cph.nb*`, `mov.cph.tlast`, `mov.ph*`, `mov.tlast`, `st.tm*`, some forms of `mov`, `mov.cph`, `mov.nb`, `st`, `st.2d`, `st.3d` | the other |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 1 | 1 to 6 cycles before |
+| [Write ports of the address registers](../core/hazards.md#write-ports-of-the-address-registers) | `dst` | 1 | in the same bundle; 6 cycles before |
+| [Write ports of the sign registers](../core/hazards.md#write-ports-of-the-sign-registers) | `dst` | 1 | in the same bundle |
+| [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `s1` | 1 | in the same bundle; 6 cycles before |
 
-Of the form `ADD_NC_mv_add_ri` of `add.nc`:
+Of `add.nc` `dst, s0, imm`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 6 cycles before | `mov.d6`, some forms of `lda`, `lda.2d`, `lda.3d` | the other |
-| 5 cycles before | `mov.d5` | the other |
-| 4 cycles before | `mov.d4` | the other |
-| 3 cycles before | `mov.d3` | the other |
-| 2 cycles before | `mov.d2` | the other |
-| 1 cycle before | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | the other |
-| in the same bundle | `mova`, `movs`, some forms of `movx` | both |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): `mv` and `lng` slots | `dst` | 1 | 1 to 6 cycles before |
+| [Write ports of the address registers](../core/hazards.md#write-ports-of-the-address-registers) | `dst` | 1 | in the same bundle; 6 cycles before |
+| [Write ports of the sign registers](../core/hazards.md#write-ports-of-the-sign-registers) | `dst` | 1 | in the same bundle |
 
 <!-- end table -->

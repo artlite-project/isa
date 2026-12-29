@@ -237,20 +237,17 @@ Slot `alu`.
 
 ### Conflicts
 
-Of the forms `INVSQRT_mOptConvDel_mRx`, `INVSQRT_mOptConvDel_mRx_mOptConv` of `invsqrt`:
+Of `invsqrt` `{d0}.flt2fx, s3, s0`; `invsqrt` `{d0}.flt2fx, s3, {s0}.fx2flt, s2`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 3 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.tm*`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d`, `mov`, `mov.nb` | the other |
-| 2 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
-| 3 cycles later | `mova`, some forms of `mov` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): loads, `mova`, slow `alu` results | `d0` | 4 | 2, 3 cycles later; 3 cycles before |
+| [Units for conversions](../core/hazards.md#units-for-conversions): float to fixed | the conversion | 4 | 3 cycles later |
 
-Of the forms `INVSQRT_mRx`, `INVSQRT_mRx_mOptConv` of `invsqrt`:
+Of `invsqrt` `d0, s0`; `invsqrt` `d0, {s0}.fx2flt, s2`:
 
-| the other issues | conflicts with | wrong result |
-|---|---|---|
-| 3 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.tm*`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d`, `mov`, `mov.nb` | the other |
-| 2 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
-| 3 cycles later | `mova` | this one |
+| port or unit | used for | in cycle | meets another user issued |
+|---|---|---|---|
+| [Write ports of the r registers](../core/hazards.md#write-ports-of-the-r-registers): loads, `mova`, slow `alu` results | `d0` | 4 | 2, 3 cycles later; 3 cycles before |
 
 <!-- end table -->
