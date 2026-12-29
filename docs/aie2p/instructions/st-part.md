@@ -204,11 +204,14 @@ Slot `lda`.
 
 ### Conflicts
 
+Of the forms `ST_s16_idx`, `ST_s8_idx`, `ST_s16_idx_imm`, `ST_s8_idx_imm` of `st.s16`, `st.s8`:
+
 | the other issues | conflicts with | wrong result |
 |---|---|---|
 | 3 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
 | 2 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
 | 1 cycle before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
+| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
 | 1 cycle later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
 | 2 cycles later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
 | 3 cycles later | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | both |
@@ -217,6 +220,25 @@ Slot `lda`.
 | 4 cycles later | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | this one |
 | 5 cycles later | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | both |
 | 6 cycles later | `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack`, some forms of `st`, `st.2d`, `st.3d` | both |
-| 6 cycles later | `movs`, some forms of `add.nc`, `st`, `st.2d`, `st.3d` | this one |
+| 6 cycles later | `mov.cph*`, `mov.ph*`, `movs`, `st.tm*`, some forms of `add.nc`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | this one |
+
+Of the forms `ST_s16_pstm_nrm`, `ST_s8_pstm_nrm`, `ST_s16_pstm_nrm_imm`, `ST_s8_pstm_nrm_imm` of `st.s16`, `st.s8`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| 3 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
+| 2 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
+| 1 cycle before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
+| in the same bundle | `paddxm` | both |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
+| 1 cycle later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
+| 2 cycles later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
+| 3 cycles later | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | both |
+| 3 cycles later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
+| 4 cycles later | `vst.2d.srs*`, `vst.3d.srs*`, `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576`, `vst.srs*` | both |
+| 4 cycles later | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | this one |
+| 5 cycles later | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | both |
+| 6 cycles later | `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack`, some forms of `st`, `st.2d`, `st.3d` | both |
+| 6 cycles later | `mov.cph*`, `mov.ph*`, `movs`, `st.tm*`, some forms of `add.nc`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | this one |
 
 <!-- end table -->

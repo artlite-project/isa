@@ -108,6 +108,6 @@ Slot `mv`.
 
 | the other issues | conflicts with | wrong result |
 |---|---|---|
-| 3 cycles before | `vadd`, `vadd.f`, `vaddmac*`, `vaddmsc*`, `vsub`, `vsub.f` | the other |
+| 3 cycles before | some forms of `vadd`, `vadd.f`, `vaddmac`, `vaddmac.f`, `vaddmsc`, `vaddmsc.f`, `vsub`, `vsub.f` | the other |
 
 <!-- end table -->

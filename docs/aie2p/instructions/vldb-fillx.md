@@ -158,6 +158,6 @@ Of `vldb.popx.512`:
 
 | the other issues | conflicts with | wrong result |
 |---|---|---|
-| 1 cycle later | `vldb`, `vldb.128`, `vldb.2d*`, `vldb.3d*`, `vldb.unpack`, `vunpack` | this one |
+| 1 cycle later | `vldb`, `vldb.128`, `vldb.2d*`, `vldb.3d*`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*`, `vldb.unpack`, `vunpack` | this one |
 
 <!-- end table -->

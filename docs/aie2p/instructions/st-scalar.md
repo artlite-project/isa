@@ -173,7 +173,7 @@ Slot `st`.
 | 3 cycles before | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | the other |
 | 2 cycles before | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` | the other |
 | 1 cycle before | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | the other |
-| in the same bundle | `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, some forms of `mov` | both |
+| in the same bundle | `jnzd`, `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, some forms of `j`, `jl`, `mov` | both |
 | in the same bundle | some forms of `add.nc` | this one |
 
 <!-- end table -->

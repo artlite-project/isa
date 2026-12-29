@@ -77,13 +77,16 @@ instruction.
 **A link holds two words** between the two cores, in both directions. A sender gets two words ahead of its receiver, and the next send waits: while the
 receiver has run 0, 1 or 3 receives, 2, 3 or 5 sends complete. AMD's manuals give [another number](../differences.md#am027).
 
+**At the edge of the array there is no link and no room for a word.** The first send of a core of the lowest row to the south, or of a core of the last
+column to the east, waits for ever, as does a receive from outside of the array.
+
 Two control registers switch the ends off. With `crMCDEn` = 0 a send does nothing. With `crSCDEn` = 0 a receive takes no word and gets zeros. Neither waits
 then. Both registers are 1 after a core reset.
 
 ## Waiting
 
-A core that waits for a link stands still as a whole. A load that is on its way lands the same number of bundles later as without the wait. Whether an access
-that is on its way to memory arrives during the wait is not measured.
+A core that waits for a link stands still as a whole. A load that is on its way lands the same number of bundles later as without the wait. Only the
+[accesses to memory](#loads-and-stores-during-a-wait) that are on their way go on.
 
 ### Where the core stops
 
@@ -104,6 +107,29 @@ late, so the bundles right behind it are still issued, each once:
   `crSCDEn` = 0.
 
 llvm-aie's instruction tables do not say [where a core waits](../differences.md#llvm-aie-what-the-machine-description-misses).
+
+### Loads and stores during a wait
+
+**A wait does not hold back an access that is on its way to memory, and it does hold back one that is not yet.** An instruction that uses the memory in cycle
+`c` sends its access off `c - 5` bundles behind its own. If the core has issued that bundle before it stops, the access arrives, however long the wait is.
+Loads, `st` and `vst` have `c` = 5, so every one that the core issues arrives. The later stores need more bundles. This is the last bundle, counted from
+the instruction that waits (0: in its bundle, negative: in front of it), whose access still arrives during the wait:
+
+| access | `c` | `mov dst, ss` | `vmov` from `scd` | cascade accumulator instruction | `mov ms`, `vmov mcd` | [`acq`](locks.md#what-goes-on-while-a-core-waits-for-a-lock) |
+|---|---|---|---|---|---|---|
+| loads, `st`, `vst` | 5 | 5 | 4 | 1 | 0 | 3 |
+| `vst.push`, `vst.flush` | 6 | 4 | 3 | 0 | -1 | 2 |
+| `vst.srs` | 7 | 3 | 2 | -1 | -2 | 1 |
+| `vst.push`, `vst.flush` with a conversion | 8 | 2 | 1 | -2 | -3 | 0 |
+| the write of `st.s8`, `st.s16` | 11 | -1 | -2 | -5 | -6 | -3 |
+
+Three things follow for cores that use a stream or the cascade as a signal:
+
+* **A load behind the instruction that waits for the signal can read memory before the signal has come.** Put it behind the last bundle that is issued: 6
+  bundles behind a `mov dst, ss`, 5 behind a `vmov` from `scd`, 2 behind a cascade accumulator instruction.
+* A store in front of a write or a send that waits can stay in the core until the wait ends, although it comes first in the program.
+* `st.s8` and `st.s16` read their word in cycle 5 and write it in cycle 11. If the wait comes in between, they undo what another core or a DMA wrote to the
+  same 32-bit word during the wait.
 
 ### A word in and a word out
 

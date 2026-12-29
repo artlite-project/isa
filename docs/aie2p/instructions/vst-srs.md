@@ -295,6 +295,6 @@ Slot `st`.
 | 1 cycle before | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | the other |
 | 1 cycle later | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | both |
 | 2 cycles later | some forms of `vst`, `vst.2d`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack` | both |
-| 2 cycles later | `st`, `st.2d`, `st.3d`, `vst.128`, `vst.2d.128`, `vst.3d.128`, some forms of `vst`, `vst.2d`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack` | this one |
+| 2 cycles later | `st`, `st.2d`, `st.3d`, `st.tm*`, `vst.128`, `vst.2d.128`, `vst.3d.128`, some forms of `vmov`, `vst`, `vst.2d`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack` | this one |
 
 <!-- end table -->

@@ -188,9 +188,33 @@ Slot `lda`.
 
 ### Conflicts
 
+Of the forms `LDA_dms_lda_idx`, `LDA_dmv_lda_q_idx`, `LDA_dms_lda_idx_imm`, `LDA_dmv_lda_q_idx_imm` of `lda`:
+
 | the other issues | conflicts with | wrong result |
 |---|---|---|
 | 1 cycle before | `vlda.pop.544*`, `vlda.pop.576*`, `vlda.pop.640*`, `vlda.pop.704*` | the other |
+| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
+| 3 cycles later | `inv`, `invsqrt`, `sqrt`, `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32` | this one |
+| 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
+| 6 cycles later | `add.nc`, `mova`, `movs`, `movxm`, some forms of `mov` | this one |
+
+Of the forms `LDA_dms_lda_pstm_nrm`, `LDA_dmv_lda_q_pstm_nrm`, `LDA_dms_lda_pstm_nrm_imm`, `LDA_dmv_lda_q_pstm_nrm_imm` of `lda`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| 1 cycle before | `vlda.pop.544*`, `vlda.pop.576*`, `vlda.pop.640*`, `vlda.pop.704*` | the other |
+| in the same bundle | `paddxm` | both |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
+| 3 cycles later | `inv`, `invsqrt`, `sqrt`, `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32` | this one |
+| 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
+| 6 cycles later | `add.nc`, `mova`, `movs`, `movxm`, some forms of `mov` | this one |
+
+Of the forms `LDA_dms_lda_spill`, `LDA_dmv_lda_q_spill` of `lda`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| 1 cycle before | `vlda.pop.544*`, `vlda.pop.576*`, `vlda.pop.640*`, `vlda.pop.704*` | the other |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
 | 3 cycles later | `inv`, `invsqrt`, `sqrt`, `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32` | this one |
 | 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
 | 6 cycles later | `add.nc`, `mova`, `movs`, `movxm`, some forms of `mov` | this one |

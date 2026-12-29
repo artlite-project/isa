@@ -128,7 +128,7 @@ Of `mova`:
 
 | the other issues | conflicts with | wrong result |
 |---|---|---|
-| 6 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d` | the other |
+| 6 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.tm*`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d`, `mov`, `mov.nb` | the other |
 | 3 cycles before | `inv`, `invsqrt`, `sqrt` | the other |
 | 1 cycle before | `mac`, `msc`, `mul`, some forms of `mov` | the other |
 | in the same bundle | `add.nc`, `movs`, `movxm`, some forms of `mov` | both |

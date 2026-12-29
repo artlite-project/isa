@@ -74,6 +74,8 @@ Slot `lda`.
 | the other issues | conflicts with | wrong result |
 |---|---|---|
 | 1 cycle before | `vlda.pop.544*`, `vlda.pop.576*`, `vlda.pop.640*`, `vlda.pop.704*` | the other |
+| in the same bundle | `paddxm` | both |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
 | 3 cycles later | `inv`, `invsqrt`, `sqrt`, `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32` | this one |
 | 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
 | 6 cycles later | `add.nc`, `mova`, `movs`, `movxm`, some forms of `mov` | this one |

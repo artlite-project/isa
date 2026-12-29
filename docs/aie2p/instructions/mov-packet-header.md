@@ -94,6 +94,9 @@ Slot `st`.
 
 ### Conflicts
 
-Not measured.
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| 6 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
+| in the same bundle | some forms of `add.nc` | this one |
 
 <!-- end table -->

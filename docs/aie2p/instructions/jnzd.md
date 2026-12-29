@@ -69,6 +69,8 @@ Slot `alu`.
 
 ### Conflicts
 
-Not measured.
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| in the same bundle | `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, some forms of `mov`, `st`, `st.2d`, `st.3d` | both |
 
 <!-- end table -->

@@ -135,7 +135,7 @@ Of the form `MOV_alu_mv_alu_flt2fx` of `mov`:
 
 | the other issues | conflicts with | wrong result |
 |---|---|---|
-| 5 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d` | the other |
+| 5 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.tm*`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d`, `mov`, `mov.nb` | the other |
 | 3 cycles before | some forms of `inv`, `invsqrt`, `sqrt` | the other |
 | 2 cycles before | `inv`, `invsqrt`, `sqrt` | the other |
 | 1 cycle later | `mova` | this one |
@@ -144,7 +144,7 @@ Of the form `MOV_alu_mv_alu_fx2flt` of `mov`:
 
 | the other issues | conflicts with | wrong result |
 |---|---|---|
-| 5 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d` | the other |
+| 5 cycles before | `lda.2d.s16`, `lda.2d.s8`, `lda.2d.u16`, `lda.2d.u8`, `lda.3d.s16`, `lda.3d.s8`, `lda.3d.u16`, `lda.3d.u8`, `lda.s16`, `lda.s8`, `lda.tm*`, `lda.u16`, `lda.u8`, some forms of `lda`, `lda.2d`, `lda.3d`, `mov`, `mov.nb` | the other |
 | 2 cycles before | `inv`, `invsqrt`, `sqrt` | the other |
 | 1 cycle later | `mova` | this one |
 

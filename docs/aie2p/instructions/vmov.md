@@ -178,8 +178,8 @@ Of the form `VMOV_alu_mv_mv_cm` of `vmov`:
 | the other issues | conflicts with | wrong result |
 |---|---|---|
 | 7 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
-| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, some forms of `vlda`, `vlda.2d`, `vlda.3d` | the other |
-| 3 cycles before | `vadd`, `vadd.f`, `vaddmac*`, `vaddmsc*`, `vsub`, `vsub.f` | the other |
+| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
+| 3 cycles before | some forms of `vadd`, `vadd.f`, `vaddmac`, `vaddmac.f`, `vaddmsc`, `vaddmsc.f`, `vsub`, `vsub.f` | the other |
 | 1 cycle before | `vups*` | the other |
 
 Of the forms `VMOV_alu_mv_mv_ex`, `VMOV_alu_mv_mv_q`, `VMOV_alu_mv_mv_q_to_w`, `VMOV_alu_mv_mv_qex`, `VMOV_alu_mv_mv_qx`, `VMOV_alu_mv_mv_w`, `VMOV_alu_mv_mv_w_to_q` of `vmov`: none, with any instruction up to 8 cycles before or after.
@@ -190,11 +190,17 @@ Of the form `VMOV_alu_mv_mv_x` of `vmov`:
 |---|---|---|
 | 7 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
 | 6 cycles before | `vlda.fill.512`, `vlda.pop*` | the other |
-| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vlda.fill.512`, `vlda.pop*`, some forms of `vlda`, `vlda.2d`, `vlda.3d` | the other |
-| 3 cycles before | `vadd`, `vadd.f`, `vaddmac*`, `vaddmsc*`, `vsub`, `vsub.f` | the other |
+| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vlda.fill.512`, `vlda.pop*`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
+| 3 cycles before | some forms of `vadd`, `vadd.f`, `vaddmac`, `vaddmac.f`, `vaddmsc`, `vaddmsc.f`, `vsub`, `vsub.f` | the other |
 | 1 cycle before | `vups*` | the other |
 | in the same bundle | some forms of `vst`, `vst.2d`, `vst.3d` | both |
 
-Of `vmov.bus`, `vmov.zero`: not measured.
+Of `vmov.bus`, `vmov.zero`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| 7 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
+| 5 cycles before | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
+| 1 cycle before | `vups*` | the other |
 
 <!-- end table -->

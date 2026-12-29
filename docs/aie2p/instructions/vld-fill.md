@@ -106,6 +106,7 @@ Of `vlda.fill.512`:
 
 | the other issues | conflicts with | wrong result |
 |---|---|---|
+| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
 | 5 cycles later | some forms of `vmov` | this one |
 | 6 cycles later | some forms of `vmov`, `vst`, `vst.2d`, `vst.3d` | this one |
 

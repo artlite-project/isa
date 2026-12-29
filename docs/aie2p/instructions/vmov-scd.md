@@ -77,6 +77,12 @@ Slot `lda`.
 
 ### Conflicts
 
-Not measured.
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| 2 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
+| 1 cycle before | `vlda.pop*` | the other |
+| 3 cycles later | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` | this one |
+| 4 cycles later | `vups*` | this one |
+| 5 cycles later | `vconv.bf16.fp32`, `vconv.fp32.bf16`, `vfloor.s32.bf16`, `vmov.bus`, `vpack`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
 
 <!-- end table -->

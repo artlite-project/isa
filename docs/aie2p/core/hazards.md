@@ -36,8 +36,7 @@ lands together with it, and now the `mul` is lost.
 | wrong result: "this one", "the other" | whose result differs from what the instruction gives alone: its registers, or for a store its memory |
 | "both" | both results are wrong, or the one with some registers and forms and the other with others |
 
-"None, with any instruction up to 8 cycles before or after" means that the instruction was run beside all others and no conflict showed up. "Not measured"
-stands where the definitions are not part of this measurement.
+"None, with any instruction up to 8 cycles before or after" means that the instruction was run beside all others and no conflict showed up.
 
 What the tables cover:
 
@@ -45,10 +44,15 @@ What the tables cover:
   register have [rules of their own](#two-results-for-one-register). Pairs that both write a status register are included, but the tables do not compare
   status registers: a [lost flag](timing.md#sticky-flags) is not in them.
 - Distances of 0 to 8 bundles.
-- 750 of the 901 definitions, each run after every other one of them. The other 151 have
-  [tests of their own](../coverage.md#instructions-that-disturb-each-other). 26,442 combinations of a pair and a distance conflict both on the hardware and
-  in llvm-aie's description. 42 pairs conflict only on the hardware, all in one bundle: a `vmov` from one [FIFO register](fifos.md#reads) and a plain `vst` of
-  another.
+- 900 of the 901 definitions, each run after every other one of them. The one left out is `done`: the core stands still after it.
+- Not among them: two instructions that share something else than registers and data memory. These are two stream moves, two
+  [lock instructions](locks.md#two-lock-instructions-close-together), two [jumps](control-flow.md#a-jump-in-a-delay-slot), and `paddxm` beside an access
+  relative to `sp`.
+- The cascade forms and `vmov` to and from the cascade ran with `crSCDEn` and `crMCDEn` = 0, where they need no neighbour. The word that they take or send
+  was not watched.
+- For 750 of the definitions the data also says whether llvm-aie's description knows the conflict. 26,442 combinations of a pair and a distance conflict
+  both on the hardware and in llvm-aie's description. 42 pairs conflict only on the hardware, all in one bundle: a `vmov` from one [FIFO register](fifos.md#reads)
+  and a plain `vst` of another.
 - One choice of registers for each definition and each register file that its operands can name, with 8 sets of values. Whether two instructions conflict on
   a port can depend on the register numbers; the rules below say when.
 
@@ -258,6 +262,7 @@ The store path and the load ports are shared too. The details are with the memor
 | two lock instructions on the locks of one tile less than 4 bundles apart | [locks](locks.md#two-lock-instructions-close-together) |
 | a `rel` that wakes a core or a DMA, and a store that is issued too close before it or behind it | [locks](locks.md#a-release-and-the-stores-around-it) |
 | `vmov` from `scd` and a cascade accumulator instruction close together take the same word, or the words in swapped order | [streams](streams.md#one-cascade-word-for-two-instructions) |
+| `paddxm` and an instruction of the `lda` slot, `st.s8` or `st.s16` that has a pointer, in one bundle | [paddxm](../instructions/paddxm.md#corner-cases) |
 | a `jl` in delay slot 1 or 2 of a taken jump writes a wrong `lr` | [control flow](control-flow.md#a-jump-in-a-delay-slot) |
 
 ## Where llvm-aie keeps apart what need not be

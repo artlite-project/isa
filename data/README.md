@@ -60,7 +60,7 @@ The issue cycle is cycle 1. An operand of cycle u is read at t + u - 1, a result
 | `with` | the other definitions; a kind of register in brackets means only the forms that write it |
 | `kind` | the kind of register that this definition writes, if it matters |
 | `wrong` | whose result is wrong: `this`, `other`, `both` |
-| `llvm` | llvm-aie's scheduler keeps the two apart |
+| `llvm` | llvm-aie's scheduler keeps the two apart; without it: not compared |
 
 ## The other files
 

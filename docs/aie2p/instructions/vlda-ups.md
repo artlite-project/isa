@@ -276,10 +276,23 @@ Slot `lda`.
 
 ### Conflicts
 
+Of `vlda.2d*`, `vlda.3d*` and the forms `VLDA_UPS_2x_dmw_lda_ups_w2b_pstm_nrm_imm_upsSign0`, `VLDA_UPS_2x_dmw_lda_ups_w2b_pstm_nrm_imm_upsSign1`, `VLDA_UPS_2x_dmx_lda_ups_x2c_pstm_nrm_imm_upsSign0`, `VLDA_UPS_2x_dmx_lda_ups_x2c_pstm_nrm_imm_upsSign1`, `VLDA_UPS_4x_dmw_lda_ups_w2c_pstm_nrm_imm_upsSign0`, `VLDA_UPS_4x_dmw_lda_ups_w2c_pstm_nrm_imm_upsSign1`, `VLDA_UPS_4x_dmx_lda_ups_x2d_pstm_nrm_imm_upsSign0`, `VLDA_UPS_4x_dmx_lda_ups_x2d_pstm_nrm_imm_upsSign1`, `VLDA_UPS_2x_dmw_lda_ups_w2b_pstm_nrm_upsSign0`, `VLDA_UPS_2x_dmw_lda_ups_w2b_pstm_nrm_upsSign1`, `VLDA_UPS_2x_dmx_lda_ups_x2c_pstm_nrm_upsSign0`, `VLDA_UPS_2x_dmx_lda_ups_x2c_pstm_nrm_upsSign1`, `VLDA_UPS_4x_dmw_lda_ups_w2c_pstm_nrm_upsSign0`, `VLDA_UPS_4x_dmw_lda_ups_w2c_pstm_nrm_upsSign1`, `VLDA_UPS_4x_dmx_lda_ups_x2d_pstm_nrm_upsSign0`, `VLDA_UPS_4x_dmx_lda_ups_x2d_pstm_nrm_upsSign1` of `vlda.ups.2x`, `vlda.ups.4x`:
+
 | the other issues | conflicts with | wrong result |
 |---|---|---|
-| 2 cycles later | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, some forms of `vlda`, `vlda.2d`, `vlda.3d` | this one |
+| in the same bundle | `paddxm` | both |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
+| 2 cycles later | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | this one |
 | 6 cycles later | `vups*` | this one |
-| 7 cycles later | `vconv.fp32.bf16`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
+| 7 cycles later | `vconv.fp32.bf16`, `vmov.bus`, `vmov.zero`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
+
+Of the forms `VLDA_UPS_2x_dmw_lda_ups_w2b_idx_imm_upsSign0`, `VLDA_UPS_2x_dmw_lda_ups_w2b_idx_imm_upsSign1`, `VLDA_UPS_2x_dmx_lda_ups_x2c_idx_imm_upsSign0`, `VLDA_UPS_2x_dmx_lda_ups_x2c_idx_imm_upsSign1`, `VLDA_UPS_4x_dmw_lda_ups_w2c_idx_imm_upsSign0`, `VLDA_UPS_4x_dmw_lda_ups_w2c_idx_imm_upsSign1`, `VLDA_UPS_4x_dmx_lda_ups_x2d_idx_imm_upsSign0`, `VLDA_UPS_4x_dmx_lda_ups_x2d_idx_imm_upsSign1`, `VLDA_UPS_2x_dmw_lda_ups_w2b_idx_upsSign0`, `VLDA_UPS_2x_dmw_lda_ups_w2b_idx_upsSign1`, `VLDA_UPS_2x_dmx_lda_ups_x2c_idx_upsSign0`, `VLDA_UPS_2x_dmx_lda_ups_x2c_idx_upsSign1`, `VLDA_UPS_4x_dmw_lda_ups_w2c_idx_upsSign0`, `VLDA_UPS_4x_dmw_lda_ups_w2c_idx_upsSign1`, `VLDA_UPS_4x_dmx_lda_ups_x2d_idx_upsSign0`, `VLDA_UPS_4x_dmx_lda_ups_x2d_idx_upsSign1` of `vlda.ups.2x`, `vlda.ups.4x`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
+| 2 cycles later | `vlda.2d.conv.fp32.bf16`, `vlda.3d.conv.fp32.bf16`, `vlda.conv.fp32.bf16`, `vmov.0`, `vmov.1`, `vmov.2`, `vmov.3`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | this one |
+| 6 cycles later | `vups*` | this one |
+| 7 cycles later | `vconv.fp32.bf16`, `vmov.bus`, `vmov.zero`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
 
 <!-- end table -->

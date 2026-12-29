@@ -92,7 +92,8 @@ Slot `st`.
 | the other issues | conflicts with | wrong result |
 |---|---|---|
 | 6 cycles before | `vlda.pop*`, `vunpack` | the other |
-| 5 cycles before | `vlda.128`, `vlda.2d.128`, `vlda.3d.128`, some forms of `vlda`, `vlda.2d`, `vlda.3d` | the other |
+| 5 cycles before | `vlda.128`, `vlda.2d.128`, `vlda.3d.128`, some forms of `vlda`, `vlda.2d`, `vlda.3d`, `vmov` | the other |
 | 2 cycles before | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` | the other |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | both |
 
 <!-- end table -->

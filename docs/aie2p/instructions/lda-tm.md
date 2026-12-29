@@ -177,6 +177,11 @@ Slot `lda`.
 
 ### Conflicts
 
-Not measured.
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| in the same bundle | `st.tm*` | the other |
+| 3 cycles later | `inv`, `invsqrt`, `sqrt` | this one |
+| 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
+| 6 cycles later | `mova` | this one |
 
 <!-- end table -->

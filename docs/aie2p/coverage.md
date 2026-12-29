@@ -193,6 +193,7 @@ These are the pages `vld`, `vld-2d-3d`, `vst`, `vst-2d-3d`, `vld-fill`, `vld-pop
 | sequences for unaligned streams, strided elements and sliding windows | the documented ones, and the shorter ones that fail | | 0 |
 | random programs of FIFO instructions | 4,096 | up to three per bundle, 0 to 8 cycles apart | 0 |
 | a fill or pop in each load slot of one bundle, both on one FIFO | all 36 pairs | | 0 |
+| fills, pops, pushes and flushes with pointers outside of 0x40000..0x7FFFF: the bytes, event 60 | 2,592 comparisons | | 0 |
 | `vldb.4x`, values and stalls | all combinations of memory regions | also with the data in the neighbouring cores' memories | 0 |
 | unaligned streams of the AIE API, compiled with Peano | every start offset | | 0 |
 
@@ -367,8 +368,10 @@ The rules are on [streams and cascade](core/streams.md).
 | columns of two to four cores that pass cascade words on | 2,048 columns, 1.5 million cycles of waiting | every word and every cycle | 0 |
 | programs that read their own stream back | 6,144 programs | every word and every cycle | 0 |
 
-Measured directly: the operand cycles, where the core waits and what a wait freezes; what the links hold and what a core reset leaves in them, in both
-directions of the cascade; the time from core to core; and what happens to results that collide.
+Measured directly: the operand cycles, where the core waits and what a wait freezes; which loads and stores still reach memory
+[during a wait](core/streams.md#loads-and-stores-during-a-wait), 9 kinds of store and the loads around each of 5 waits; what the links hold and what a core
+reset leaves in them, in both directions of the cascade; a cascade that leads out of the array; the time from core to core; and what happens to results that
+collide.
 
 ## Timing
 
@@ -385,22 +388,29 @@ Control flow is not in the random sequences. It has [random programs of its own]
 
 ## Instructions that disturb each other
 
-750 of the 901 definitions were each run after every other one of them, 0 (the same bundle) to 8 cycles later, on independent registers and memory.
-With the choices of register files these are 995 x 995 cases. The result is the [conflict data](core/hazards.md#reading-the-conflict-tables): the
-operand cycles, and every conflicting pair with its distances. 26,442 combinations of a pair and a distance conflict both on the NPU and in llvm-aie.
-The data does not contain the memory order, which is a table of [rules](core/memory.md#order-of-loads-and-stores), or the conflicts of the other 151
-definitions. Those are tested beside other instructions as follows:
+900 of the 901 definitions were each run after every other one of them, 0 (the same bundle) to 8 cycles later, on independent registers and memory. The
+result is the [conflict data](core/hazards.md#reading-the-conflict-tables): every conflicting pair with its distances. The data does not contain the
+memory order, which is a table of [rules](core/memory.md#order-of-loads-and-stores).
 
-| definitions | how they were tested |
+For 750 definitions, with the choices of register files 995 x 995 cases, a pair ran with 8 sets of values, and the conflicts were compared with
+llvm-aie's description: 26,442 combinations of a pair and a distance conflict on both sides. The other 150 need code around the pair, which gives them
+what they use and makes their effect visible:
+
+| definitions | what is around the pair |
 |---|---|
-| 64 cascade forms of `vadd`, `vsub`, `vaddmac`, `vaddmsc` | 12 of them beside 763 other definitions, 7 bundles before to 8 behind |
-| 32 stream moves and plain cascade moves | results that meet (colliding links) and sequences of moves; not beside every definition |
-| 21 jumps, locks, `done` and `event` | random programs of these, moves and memory accesses |
-| 12 `lda.tm`, `st.tm` | with other stores that share their address register |
-| 6 `vldb.4x` | random sequences of memory accesses, the tests of the memory banks and of the order of vector memory accesses |
-| 3: `paddxm` on `sp` (2 forms) and `mov` from the cycle counter | tests of the stack pointer and of the counter's overflow, and in compiled programs; not beside every definition |
-| 5 forms that read the [data path](core/undocumented.md#values-left-in-the-data-path) | after random instructions |
-| 8 `nop` | they fill the other slots of every test |
+| 20 stream moves (`mov` to `ms` and from `ss`, `mov.ph`, `mov.cph`) | the stream comes back at the core's own input, two words wait there before the pair, and all words are read after it. Two stream moves were not run together |
+| 76 forms of `vadd`, `vsub`, `vaddmac`, `vaddmsc` and `vmov` that use the cascade | `crSCDEn` = `crMCDEn` = 0: they take and send nothing. What they give their neighbour was not compared |
+| 8 `acq`, `rel` | the tile's own locks, with a value that lets every `acq` go on; their values are read after the pair |
+| 12 `lda.tm`, `st.tm` | two performance counters that stand still, read after the pair |
+| 8 jumps | a mark behind the delay slots that a taken jump skips, `lr` compared; the other instruction stands before the jump, in its bundle, in a delay slot or at the target |
+| 2 `paddxm` | the new `sp` is kept in another register |
+| 6 `vldb.4x` | addresses in the test's own memory |
+| 3 `vmov.bus`, `vconv.bfp16ebs16.last` | a known value in the [data path](core/undocumented.md#values-left-in-the-data-path). Behind an instruction that can leave one there, they are compared with what they read 16 bundles behind it |
+| 1 `mov` from the cycle counter | its result counts as right if it is a possible time |
+| `vmov.zero`, 4 `event`, 8 `nop` | nothing |
+
+Together these are 2.75 million tests with one set of values, most of them with a second one; the pairs that differ ran again on a core of their own with 4 other sets. `done` is the one definition without: the core stands still after it. 12 of the cascade
+forms also ran beside 763 other definitions, 7 bundles before to 8 behind, with a neighbour that sends.
 
 The 12 cascade forms are `vadd`, `vadd.f`, `vaddmac` with dense and with compressed operands, and `vaddmac.f` with bf16 and with block floating-point
 operands, each with and without `r31++`.
@@ -446,6 +456,8 @@ of the 9 states of their two banks explains all of it.
 | two or three of the DMA channels and control packets, with 0 to 2 loads of the core | 30 runs, 28,804 accesses | every access of two watched masters in its cycle | 0 |
 | each of the four DMA channels alone against `vldb.4x` | 94,953 cycles lost to the DMA, on 32 cores with a lookup in every bundle | whether the rule puts the channel first in each of them; lookups that do not use the channel's bank lose none | 0 |
 | several banks at once, a core alone and against one to three neighbours | 348 groups, 364,800 bundles | every logged cycle of every core | 0 |
+
+A load and a store of one bundle into one neighbour's memory were counted directly: in two banks they cost nothing, in one bank a cycle, 400 cases.
 
 - In the first row three further groups are left out, because one of their cores ran alone.
 - The third row also tells the rule of the [lower level of arbitration](core/memory.md#two-levels-of-arbitration) from seven others (`S2MM 0` in the
@@ -516,6 +528,9 @@ Which [events](core/events.md) an instruction raises is known for all 901 defini
 
 The other 93, forms of locks, stream writes, cascade moves and the cascade forms of the `vec` slot, take the events of a form of the same kind that
 was run. For 90 definitions the number of sparsity overflow events (core event 70) equals the number of flags that the second implementation raises.
+
+Measured directly: the events of instructions whose flags are already set, for all 10 flag registers; the [group events](core/events.md#events-that-stand-for-a-group)
+22 and 32 with their members; 46 and 47 with an access to a lock that does not exist.
 
 ## The tile
 
@@ -615,25 +630,21 @@ Values near the limits, structured values and random values cover these.
 ### Memory, DMA and streams
 
 - Accesses of the host, through the shim, at a data memory bank against the other masters. Control packets were run.
+- How many cycles a bank conflict costs whose accesses arrive while the core waits for a stream. In about a quarter of random programs with both, no simple
+  rule (the conflict costs nothing, or its usual cycle) gives the measured count.
 - Stores of neighbour cores against several banks, and refills and flushes of the FIFOs beside accesses of neighbours.
 - `vldb.4x` while control packets, or several DMA channels at once, use the same banks.
-- A load and a store of one bundle into the memory of the same neighbour.
 - A stream of at most 6.4 bytes a cycle into `S2MM 1` while the core loads the same bank in every cycle. That it loses nothing is inferred.
 - The state in which a new hardware context finds the [arbiter's](core/memory.md#two-levels-of-arbitration) `dma` and `axi` groups, and whether a core
   reset keeps it.
 - The cycle in which a DMA channel asks for its next line if its buffer descriptors are longer than 2 words.
-- The FIFO loads and stores (fill, pop, push, flush) at data addresses outside of 0x40000..0x7FFFF.
 - Which earlier load's bytes a load from a neighbour memory that does not exist returns.
-- Whether loads and stores on their way to memory arrive during a [wait](core/streams.md#waiting) at a stream or the cascade.
 - How many tasks the [queues](tile/dma.md#task-queues-and-tokens) of the core tile's and the memtile's DMA channels hold.
 - What stream routes between two cores hold, and their times. They need registers of the stream switch that the tests did not set.
 
 ### Events
 
-- The cycle in which a trace shows the `vups` overflow (event 49), the sparsity overflow (70), the access to a lock of a tile that does not exist (67)
-  and the loads of the FIFO instructions.
-- The combined core events 22 and 32, which should come with any of their members, and whether 46 and 47 come with event 67.
-- Whether a flag that is already set raises its [event](core/events.md#events-of-the-flags) again.
+- The [group event](core/events.md#events-that-stand-for-a-group) 22 with the debug halt (27) and the stalls of memory errors (30, 31).
 
 ### Tile and host accesses
 

@@ -108,6 +108,12 @@ Slot `ldb`.
 
 ### Conflicts
 
-Not measured.
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| 6 cycles before | `vunpack` | the other |
+| 1 cycle before | `vldb.pop*`, `vldb.popx.512` | the other |
+| in the same bundle | `vconv.bfp16ebs16.ebs8`, `vpack`, `vst.128`, `vst.2d.128`, `vst.2d.pack`, `vst.3d.128`, `vst.3d.pack`, `vst.pack`, some forms of `vfloor.s32.bf16`, `vst`, `vst.2d`, `vst.3d` | both |
+| in the same bundle | `lda`, `lda.2d*`, `lda.3d*`, `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`, `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8`, `vlda*` | the other |
+| in the same bundle | `vst.push.512`, `vst.push.544`, `vst.push.544.conv.bfp16ebs16.ebs8`, `vst.push.576`, some forms of `vmov` | this one |
 
 <!-- end table -->

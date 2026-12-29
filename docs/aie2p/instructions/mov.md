@@ -152,7 +152,7 @@ Of the form `MOV_alu_mv_mv_mv_scl` of `mov`:
 | 3 cycles before | `mov.d3` | the other |
 | 2 cycles before | `mov.d2` | the other |
 | 1 cycle before | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | the other |
-| in the same bundle | `mova`, `movs`, some forms of `movx`, `st`, `st.2d`, `st.3d` | both |
+| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, `mova`, `movs`, some forms of `j`, `jl`, `mov`, `mov.nb`, `movx`, `st`, `st.2d`, `st.3d` | both |
 
 Of the forms `MOV_alu_mv_mv_mv_e_mv_eh_to_eh`, `MOV_alu_mv_mv_mv_e_mv_eh_to_el`, `MOV_alu_mv_mv_mv_e_mv_el_to_eh`, `MOV_alu_mv_mv_mv_e_mv_el_to_el`, `MOV_alu_mv_mv_mv_e_mv_r_to_eh`, `MOV_alu_mv_mv_mv_e_mv_r_to_el` of `mov`: none, with any instruction up to 8 cycles before or after.
 

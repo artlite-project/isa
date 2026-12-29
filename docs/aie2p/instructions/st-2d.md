@@ -94,7 +94,7 @@ Of `st.2d`:
 | 3 cycles before | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | the other |
 | 2 cycles before | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` | the other |
 | 1 cycle before | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | the other |
-| in the same bundle | `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, some forms of `mov` | both |
+| in the same bundle | `jnzd`, `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, some forms of `j`, `jl`, `mov` | both |
 | in the same bundle | some forms of `add.nc` | this one |
 
 Of `st.2d.s16`, `st.2d.s8`:
@@ -104,6 +104,8 @@ Of `st.2d.s16`, `st.2d.s8`:
 | 3 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
 | 2 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
 | 1 cycle before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
+| in the same bundle | `paddxm` | both |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
 | 1 cycle later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
 | 2 cycles later | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | this one |
 | 3 cycles later | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | both |
@@ -112,6 +114,6 @@ Of `st.2d.s16`, `st.2d.s8`:
 | 4 cycles later | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` | this one |
 | 5 cycles later | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` | both |
 | 6 cycles later | `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack`, some forms of `st`, `st.2d`, `st.3d` | both |
-| 6 cycles later | `movs`, some forms of `add.nc`, `st`, `st.2d`, `st.3d` | this one |
+| 6 cycles later | `mov.cph*`, `mov.ph*`, `movs`, `st.tm*`, some forms of `add.nc`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | this one |
 
 <!-- end table -->

@@ -145,7 +145,7 @@ Of `mov.d1`:
 | 3 cycles before | `mov.d4` | the other |
 | 2 cycles before | `mov.d3` | the other |
 | 1 cycle before | `mov.d2` | the other |
-| in the same bundle | some forms of `st`, `st.2d`, `st.3d` | both |
+| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
 | 1 cycle later | `add.nc`, `movxm`, some forms of `mov` | this one |
 
 Of `mov.d2`:
@@ -156,7 +156,7 @@ Of `mov.d2`:
 | 3 cycles before | `mov.d5` | the other |
 | 2 cycles before | `mov.d4` | the other |
 | 1 cycle before | `mov.d3` | the other |
-| in the same bundle | some forms of `st`, `st.2d`, `st.3d` | both |
+| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
 | 1 cycle later | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | this one |
 | 2 cycles later | `add.nc`, `movxm`, some forms of `mov` | this one |
 
@@ -167,7 +167,7 @@ Of `mov.d3`:
 | 3 cycles before | `mov.d6` | the other |
 | 2 cycles before | `mov.d5` | the other |
 | 1 cycle before | `mov.d4` | the other |
-| in the same bundle | some forms of `st`, `st.2d`, `st.3d` | both |
+| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
 | 1 cycle later | `mov.d2` | this one |
 | 2 cycles later | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | this one |
 | 3 cycles later | `add.nc`, `movxm`, some forms of `mov` | this one |
@@ -178,7 +178,7 @@ Of `mov.d4`:
 |---|---|---|
 | 2 cycles before | `mov.d6` | the other |
 | 1 cycle before | `mov.d5` | the other |
-| in the same bundle | some forms of `st`, `st.2d`, `st.3d` | both |
+| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
 | 1 cycle later | `mov.d3` | this one |
 | 2 cycles later | `mov.d2` | this one |
 | 3 cycles later | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | this one |
@@ -189,7 +189,7 @@ Of `mov.d5`:
 | the other issues | conflicts with | wrong result |
 |---|---|---|
 | 1 cycle before | `mov.d6` | the other |
-| in the same bundle | some forms of `st`, `st.2d`, `st.3d` | both |
+| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
 | 1 cycle later | `mov.d4` | this one |
 | 2 cycles later | `mov.d3` | this one |
 | 3 cycles later | `mov.d2` | this one |
@@ -200,7 +200,7 @@ Of `mov.d6`:
 
 | the other issues | conflicts with | wrong result |
 |---|---|---|
-| in the same bundle | some forms of `st`, `st.2d`, `st.3d` | both |
+| in the same bundle | `jnzd`, `mov.nb.tlast`, `mov.tlast`, some forms of `j`, `jl`, `mov`, `mov.nb`, `st`, `st.2d`, `st.3d` | both |
 | 1 cycle later | `mov.d5` | this one |
 | 2 cycles later | `mov.d4` | this one |
 | 3 cycles later | `mov.d3` | this one |

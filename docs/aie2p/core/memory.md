@@ -26,9 +26,9 @@ Each core tile has 64 KB of data memory. A core sees its own and three of its ne
 ![A tile and its four neighbours, each with a data memory and a core. Arrows go from the own core to the data memories of the south neighbour (0x40000), the west neighbour (0x50000), the north neighbour (0x60000) and its own tile (0x70000); none goes to the east neighbour's.](../figures/memory-neighbours.svg)
 
 A load from a neighbour's memory returns its data in the same cycle as a load from the core's own memory, and costs no stall by itself. A core has one
-port per neighbour, so two loads of one bundle into the *same* neighbour's memory cost a stall cycle, also when they use different
-[banks](#the-eight-banks). One access to a neighbour's memory and one to the own memory in a bundle cost nothing. A load and a store of one bundle into the
-same neighbour's memory were not measured.
+port for loads per neighbour, so two loads of one bundle into the *same* neighbour's memory cost a stall cycle, also when they use different
+[banks](#the-eight-banks). Stores do not need this port: a load and a store of one bundle into the same neighbour's memory cost a stall cycle only if they
+use one bank, as in the own memory. One access to a neighbour's memory and one to the own memory in a bundle cost nothing.
 
 A core reset keeps the data memory. A new hardware context clears it, and then runs the array's start program
 ([what a program finds](../registers.md#what-a-program-finds)).
@@ -72,7 +72,8 @@ No address of a load or store hangs a core. Neither does an address of `lda.tm` 
 
 ![The core's 20-bit addresses in steps of 64 KB. Loads and stores: 0x40000 to 0x7FFFF are the south, west, north and own data memory; all other addresses reach the same four in the same order and raise event 60. lda.tm and st.tm: a bus error below 0x80000; above it 0x80000 plus the register's offset, where only the areas from 0x90000 (memory module), 0xB0000 (core module) and 0xE0000 (clock and reset) hold registers that answer.](../figures/memory-addresses.svg)
 
-The FIFO loads and stores (fill, pop, push, flush) were not run at addresses outside of `0x40000` .. `0x7FFFF`.
+The FIFO loads and stores (fill, pop, push, flush) do the same: their pointer's bits 17:0 name the memory and the byte, and each access outside of
+`0x40000` .. `0x7FFFF` raises event 60.
 
 ## Banks and stalls
 

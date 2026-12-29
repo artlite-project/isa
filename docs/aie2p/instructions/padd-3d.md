@@ -111,6 +111,12 @@ Slot `st`.
 
 ### Conflicts
 
-None, with any instruction up to 8 cycles before or after.
+Of `padda.3d`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| in the same bundle | `paddxm` | both |
+
+Of `paddb.3d`, `padds.3d`: none, with any instruction up to 8 cycles before or after.
 
 <!-- end table -->

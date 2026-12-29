@@ -254,7 +254,7 @@ Not everything in the pipeline stands still in every stall:
 |---|---|---|
 | a bank conflict | stand | stand |
 | a lock wait | stand | arrive as without the wait: loads and plain stores reach their banks 4 cycles after their bundle ([what follows from it](locks.md#what-goes-on-while-a-core-waits-for-a-lock)) |
-| a stream or cascade wait | stand: a load that is on its way lands the same number of bundles later | not measured |
+| a stream or cascade wait | stand: a load that is on its way lands the same number of bundles later | arrive as without the wait, as in a lock wait ([which ones are on their way](streams.md#loads-and-stores-during-a-wait)) |
 
 The stalls of a lock instruction and of a bank conflict can run at the same time and hide each other ([lock timing](locks.md#timing)). The
 [core events](events.md#when-a-trace-shows-an-event) show in which cycles the core stood.

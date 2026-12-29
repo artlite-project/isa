@@ -72,6 +72,6 @@ Slot `alu`.
 
 ### Conflicts
 
-Not measured.
+Not measured: the core stands still after it, and the test needs a core that goes on.
 
 <!-- end table -->

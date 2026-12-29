@@ -267,15 +267,39 @@ Slot `ldb`.
 
 ### Conflicts
 
-Of `vlda*`:
+Of the forms `VLDA_128_dmv_lda_w_idx`, `VLDA_dmw_lda_w_idx`, `VLDA_dmx_lda_bm_idx`, `VLDA_dmx_lda_fifohl_idx`, `VLDA_dmx_lda_x_idx`, `VLDA_128_dmv_lda_w_idx_imm`, `VLDA_dmw_lda_w_idx_imm`, `VLDA_dmx_lda_bm_idx_imm`, `VLDA_dmx_lda_fifohl_idx_imm`, `VLDA_dmx_lda_x_idx_imm` of `vlda`, `vlda.128`:
 
 | the other issues | conflicts with | wrong result |
 |---|---|---|
 | 2 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
 | 1 cycle before | `vlda.pop*` | the other |
+| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
 | 3 cycles later | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` | this one |
 | 4 cycles later | `vups*` | this one |
-| 5 cycles later | `vconv.bf16.fp32`, `vconv.fp32.bf16`, `vfloor.s32.bf16`, `vpack`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
+| 5 cycles later | `vconv.bf16.fp32`, `vconv.fp32.bf16`, `vfloor.s32.bf16`, `vmov.bus`, `vmov.zero`, `vpack`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
+
+Of the forms `VLDA_128_dmv_lda_w_pstm_nrm`, `VLDA_dmw_lda_w_pstm_nrm`, `VLDA_dmx_lda_bm_pstm_nrm`, `VLDA_dmx_lda_fifohl_pstm_nrm`, `VLDA_dmx_lda_x_pstm_nrm`, `VLDA_128_dmv_lda_w_pstm_nrm_imm`, `VLDA_dmw_lda_w_pstm_nrm_imm`, `VLDA_dmx_lda_bm_pstm_nrm_imm`, `VLDA_dmx_lda_fifohl_pstm_nrm_imm`, `VLDA_dmx_lda_x_pstm_nrm_imm` of `vlda`, `vlda.128`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| 2 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
+| 1 cycle before | `vlda.pop*` | the other |
+| in the same bundle | `paddxm` | both |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
+| 3 cycles later | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` | this one |
+| 4 cycles later | `vups*` | this one |
+| 5 cycles later | `vconv.bf16.fp32`, `vconv.fp32.bf16`, `vfloor.s32.bf16`, `vmov.bus`, `vmov.zero`, `vpack`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
+
+Of the forms `VLDA_128_dmv_lda_w_spill`, `VLDA_dmw_lda_w_spill`, `VLDA_dmx_lda_bm_spill`, `VLDA_dmx_lda_fifohl_spill`, `VLDA_dmx_lda_x_spill` of `vlda`, `vlda.128`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| 2 cycles before | `vlda.2d.ups*`, `vlda.3d.ups*`, `vlda.ups*` | the other |
+| 1 cycle before | `vlda.pop*` | the other |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
+| 3 cycles later | `vconv.bfp16ebs16*`, `vconv.bfp16ebs8.fp32`, `vsrs*` | this one |
+| 4 cycles later | `vups*` | this one |
+| 5 cycles later | `vconv.bf16.fp32`, `vconv.fp32.bf16`, `vfloor.s32.bf16`, `vmov.bus`, `vmov.zero`, `vpack`, some forms of `vbcstshfl.16`, `vbcstshfl.32`, `vbcstshfl.64`, `vbcstshfl.8`, `vmov`, `vshuffle` | this one |
 
 Of `vldb*`:
 

@@ -309,8 +309,9 @@ Of `vst.push*`:
 | 6 cycles before | `vunpack` | the other |
 | 4 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
 | 3 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | both |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | the other |
 | 1 cycle later | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` | this one |
-| 3 cycles later | `st`, `st.2d`, `st.3d`, `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack` | this one |
+| 3 cycles later | `st`, `st.2d`, `st.3d`, `st.tm*`, `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack`, some forms of `vmov` | this one |
 
 Of `vst.flush*`:
 
@@ -319,6 +320,6 @@ Of `vst.flush*`:
 | 4 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | the other |
 | 3 cycles before | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` | both |
 | 1 cycle later | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` | this one |
-| 3 cycles later | `st`, `st.2d`, `st.3d`, `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack` | this one |
+| 3 cycles later | `st`, `st.2d`, `st.3d`, `st.tm*`, `vst`, `vst.128`, `vst.2d`, `vst.2d.128`, `vst.2d.conv.bf16.fp32`, `vst.2d.pack`, `vst.3d`, `vst.3d.128`, `vst.3d.conv.bf16.fp32`, `vst.3d.pack`, `vst.conv.bf16.fp32`, `vst.pack`, some forms of `vmov` | this one |
 
 <!-- end table -->

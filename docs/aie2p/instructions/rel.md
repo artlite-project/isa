@@ -142,6 +142,6 @@ Slot `alu`.
 
 ### Conflicts
 
-Not measured.
+None, with any instruction up to 8 cycles before or after.
 
 <!-- end table -->

@@ -95,8 +95,11 @@ The other flags have no mask register:
 | `srFifo_uf` | a pop finds too few bytes in the FIFO (`vldb.popx` never sets it) | 70 `SPARSITY_OVERFLOW` |
 | `srFifo_of` | a push leaves more than 128 bytes in the FIFO | 70 `SPARSITY_OVERFLOW` |
 
-`srCarry`, `srSS0` and `srMS0` raise no event. All this was measured with a status register that is 0 before the instruction. Whether a flag that is
-already set raises its event again is not measured.
+`srCarry`, `srSS0` and `srMS0` raise no event.
+
+**A flag that is already set raises its event again.** The event belongs to the instruction, not to the change of the register: an instruction raises the same
+events whether the flags are 0 or 1 before it. A counter on the event therefore counts every cycle in which an instruction raises the flag, without anybody
+clearing the register, and a flag that stays set raises nothing by itself.
 
 ## Events of faulty accesses
 
@@ -113,10 +116,24 @@ Most wrong accesses only raise an event and leave a flag, and the program goes o
 | 67 | `LOCK_ACCESS_TO_UNAVAILABLE` | `acq` or `rel` of a lock whose memory module does not exist |
 | 72 | `PROCESSOR_BUS_ERROR` | `lda.tm` or `st.tm` of an address without a register |
 
-Each of these errors also sets the group events `GROUP_ERRORS_0` (46) and `GROUP_ERRORS_1` (47); for 67 this was not looked at. If neither is set, the core
-had none of the others. If one is set, it need not be a fault: arithmetic flags can be members of the groups too ([reading the flags](../tile/faults.md#reading-and-clearing-the-flags)).
+Each of these errors also raises the group events `GROUP_ERRORS_0` (46) and `GROUP_ERRORS_1` (47). If neither is set, the core had none of them. If one
+is set, it need not be a fault: arithmetic flags can be members of the groups too ([reading the flags](../tile/faults.md#reading-and-clearing-the-flags)).
 
-`GROUP_STALL` (22) and `GROUP_PROGRAM_FLOW` (32) should come with any of their members in the same way. This was not measured.
+## Events that stand for a group
+
+A group event is active in each cycle in which one of its members is. An enable register chooses the members.
+
+| event | members | enable register, its reset value |
+|---|---|---|
+| 22 `GROUP_STALL` | bits 0 to 3: the stalls 23 to 26; bit 4: 27; bit 5: `ACTIVE` (28); bit 6: `DISABLED` (29); bit 7: 31; bit 8: 30 | 0x34508, 0x1FF |
+| 32 `GROUP_PROGRAM_FLOW` | bits 0 to 12: the events 33 to 45 | 0x3450C, 0x1FFF |
+| 46 `GROUP_ERRORS_0`, 47 `GROUP_ERRORS_1` | the events 48 to 72 | 0x34510, 0x34514 |
+
+* **With its reset value `GROUP_STALL` is active in every cycle,** because a core is always either active or disabled. Write 0xF to 0x34508 first: then 22
+  counts the cycles in which the core waits for a bank, a stream, the cascade or a lock. Members 27, 30 and 31 are taken from the register's description;
+  they were not measured.
+* `GROUP_PROGRAM_FLOW` comes with every load, store and vector instruction too, not only with `jl` and `ret`. A `j` raises none of its members. Members
+  of one bundle whose [cycles](#when-a-trace-shows-an-event) differ count as two: a bundle with a vector instruction and a load gives 2.
 
 ## Counting
 
@@ -144,7 +161,7 @@ A trace shows an event in a fixed cycle of the instruction that raises it. With 
 | event of | cycle |
 |---|---|
 | `event #0`, `#1`, `event.warning`, `event.error`; calls, returns; vector instructions | 1 |
-| loads, `lda.tm`, `st.tm`; stream writes; cascade sends; the requests of `acq` and `rel` | 2 |
+| loads, those of `vlda.fill`, `vldb.fill`, `vlda.pop` and `vldb.pop` too, `lda.tm`, `st.tm`; stream writes; cascade sends; the requests of `acq` and `rel`; the access to a lock that does not exist (67) | 2 |
 | stream reads; a cascade receive that finds its word | 6 |
 | an arithmetic flag | the cycle of the flag's result, one before the first in which an instruction can read the flag |
 
@@ -153,7 +170,8 @@ timer's last reset, not from the start of the program ([mov from cntr](../instru
 
 ![The cycle of an instruction in which each of its events shows. Cycle 1: user events, calls and returns, vector instructions. Cycle 2: loads, st and vst, stream writes, cascade sends, lock requests. The store event comes in cycle 3 for vst.flush, 4 for vst.srs, 5 for vst.push with a conversion and 8 for st.s8. Cycle 5: a lock request is served, and a memory stall or lock stall begins. Cycle 6: stream reads, cascade receives, and the start of a cascade stall.](../figures/events-cycles.svg)
 
-The rule for the flags is measured for `inv`, `sqrt`, `mov .flt2fx`, `vadd.f`, `vmac.f`, the conversion from fp32, `vfloor` and `vsrs`.
+The rule for the flags is measured for `inv`, `sqrt`, `mov .flt2fx`, `vadd.f`, `vmac.f`, the conversion from fp32, `vfloor`, `vsrs`, `vst.srs` (cycle 4),
+`vups` (3), `vlda.ups` (9), and for event 70: `vmul` with a compressed operand, pops that find too few bytes and pushes that leave too many (all 2).
 
 The **store event** shows 3 cycles before the store uses the memory:
 
@@ -176,9 +194,6 @@ A **stall event** shows in the cycles in which the core stands:
 
 When a lock *serves* a request shows only in the events of the memory module: in cycle 5 of an `acq` or `rel` that is served at once, and for an `acq`
 that waits, one cycle after the event of the release that lets it go on.
-
-Not measured: the cycle of `UPS_OVERFLOW` (49), of `SPARSITY_OVERFLOW` (70), of `LOCK_ACCESS_TO_UNAVAILABLE` (67) and of the loads of the FIFO
-instructions.
 
 ## What events can do
 

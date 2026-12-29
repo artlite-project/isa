@@ -124,8 +124,21 @@ Slot `lda`.
 
 ### Conflicts
 
+Of the forms `LDA_s16_idx`, `LDA_s8_idx`, `LDA_u16_idx`, `LDA_u8_idx`, `LDA_s16_idx_imm`, `LDA_s8_idx_imm`, `LDA_u16_idx_imm`, `LDA_u8_idx_imm` of `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`:
+
 | the other issues | conflicts with | wrong result |
 |---|---|---|
+| in the same bundle | `paddxm`, `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
+| 3 cycles later | `inv`, `invsqrt`, `sqrt` | this one |
+| 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
+| 6 cycles later | `mova` | this one |
+
+Of the forms `LDA_s16_pstm_nrm`, `LDA_s8_pstm_nrm`, `LDA_u16_pstm_nrm`, `LDA_u8_pstm_nrm`, `LDA_s16_pstm_nrm_imm`, `LDA_s8_pstm_nrm_imm`, `LDA_u16_pstm_nrm_imm`, `LDA_u8_pstm_nrm_imm` of `lda.s16`, `lda.s8`, `lda.u16`, `lda.u8`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| in the same bundle | `paddxm` | both |
+| in the same bundle | `vldb.4x16*`, `vldb.4x32*`, `vldb.4x64*` | this one |
 | 3 cycles later | `inv`, `invsqrt`, `sqrt` | this one |
 | 5 cycles later | `mac`, `msc`, `mul`, some forms of `mov` | this one |
 | 6 cycles later | `mova` | this one |

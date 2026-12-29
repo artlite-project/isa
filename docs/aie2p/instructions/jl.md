@@ -83,6 +83,12 @@ Slot `lng`.
 
 ### Conflicts
 
-Not measured.
+Of the form `JL_alumv_or` of `jl`:
+
+| the other issues | conflicts with | wrong result |
+|---|---|---|
+| in the same bundle | `mov.d1`, `mov.d2`, `mov.d3`, `mov.d4`, `mov.d5`, `mov.d6`, some forms of `mov`, `st`, `st.2d`, `st.3d` | both |
+
+Of the form `JL_lng` of `jl`: none, with any instruction up to 8 cycles before or after.
 
 <!-- end table -->

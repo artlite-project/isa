@@ -83,8 +83,8 @@ Of the form `ADD_NC_mv_add_rr` of `add.nc`:
 | 3 cycles before | `mov.d3` | the other |
 | 2 cycles before | `mov.d2` | the other |
 | 1 cycle before | `mov.d1`, `veqz*`, `vextract*`, `vge*`, `vlt*`, some forms of `mov` | the other |
-| in the same bundle | `mova`, `movs`, some forms of `movx` | both |
-| in the same bundle | some forms of `st`, `st.2d`, `st.3d` | the other |
+| in the same bundle | `mova`, `movs`, some forms of `mov.cph`, `movx` | both |
+| in the same bundle | `mov.cph.nb*`, `mov.cph.tlast`, `mov.ph*`, `mov.tlast`, `st.tm*`, some forms of `mov`, `mov.cph`, `mov.nb`, `st`, `st.2d`, `st.3d` | the other |
 
 Of the form `ADD_NC_mv_add_ri` of `add.nc`:
 

@@ -219,7 +219,7 @@ def conflicts(names: list[str]) -> list[str]:
     ins, hz = load("instructions"), load("hazards")
     known = [n for n in names if ins[n].get("hazards_tested", True)]
     if not known:
-        return ["Not measured."]
+        return ["Not measured: the core stands still after it, and the test needs a core that goes on."]  # (done)
     wrong: dict[tuple[int, str], set[str]] = collections.defaultdict(set)  # (distance, the other) -> whose result is wrong
     for n in known:
         for side, sign in (("then", 1), ("after", -1)):

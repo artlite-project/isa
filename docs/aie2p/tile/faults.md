@@ -54,7 +54,7 @@ this table.
 | broken locks | `Locks_Overflow` (0x1F120), `Locks_Underflow` (0x1F128), one bit per lock |
 
 Every fault of the table with an event of the core module also sets the group events `GROUP_ERRORS_0` (46) and `GROUP_ERRORS_1` (47), bits 14 and 15 of
-0x34204; only for event 67, the lock that does not exist, this was not looked at. If neither is set, the core had none of the others. If one is set, look at the single events: by the
+0x34204. If neither is set, the core had none of them. If one is set, look at the single events: by the
 [register map](registers-core.md), the groups also have the [events of the arithmetic flags](../core/events.md#events-of-the-flags) as members (48 to 53,
 such as a saturation or a float result of 0), and `Event_Group_Errors0_Enable` (0x34510) and `Event_Group_Errors1_Enable` (0x34514) choose the members.
 The faults of the memory module (locks, watchpoints) are not in these groups.
