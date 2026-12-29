@@ -26,8 +26,8 @@ No flag is written and no core event is raised.
 
 The sum wraps at 20 bits. `sp` keeps its low bits: nothing is aligned.
 
-**`paddxm` uses the address unit of the `lda` slot.** In one bundle with an instruction of that slot that has a pointer (a load from memory, `padda`, a FIFO fill
-or pop), or with `st.s8` and `st.s16`, which take their address from the same unit, both get one wrong pointer, the bitwise OR of the two:
+**`paddxm` uses the address unit of the `lda` slot.** In one bundle with an instruction of that slot that has a pointer (a load from memory, `st.s8`,
+`st.s16`, `padda`, a FIFO fill or pop), both get one wrong pointer, the bitwise OR of the two:
 
     base = p | sp
     # the lda slot's instruction accesses memory at base (+ its offset or FIFO position)
@@ -38,7 +38,7 @@ or pop), or with `st.s8` and `st.s16`, which take their address from the same un
 * `step` of two immediates, or of an immediate and an `m` register, is their OR. Of two `m` registers it is the `paddxm`'s, but in a 3D form the access's.
 * An access with an offset (`[p, #imm]`, `[p, dj]`), a fill and a pop without a modifier only read from the wrong place: `p` and `sp` come out right.
 * A pop with a modifier reads at `p | sp` like the others, but adds its bytes before the OR: `p = sp = ((p + size) | sp) + step`.
-* Accesses through `sp` in the same bundle are not disturbed, and neither are those of the `ldb` slot and the other stores. Whether `lda.tm` is
+* Accesses through `sp` in the same bundle are not disturbed, and neither are those of the `ldb` and `st` slots. Whether `lda.tm` is
   disturbed is not settled.
 
 ## Timing

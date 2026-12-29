@@ -262,7 +262,7 @@ The store path and the load ports are shared too. The details are with the memor
 | two lock instructions on the locks of one tile less than 4 bundles apart | [locks](locks.md#two-lock-instructions-close-together) |
 | a `rel` that wakes a core or a DMA, and a store that is issued too close before it or behind it | [locks](locks.md#a-release-and-the-stores-around-it) |
 | `vmov` from `scd` and a cascade accumulator instruction close together take the same word, or the words in swapped order | [streams](streams.md#one-cascade-word-for-two-instructions) |
-| `paddxm` and an instruction of the `lda` slot, `st.s8` or `st.s16` that has a pointer, in one bundle | [paddxm](../instructions/paddxm.md#corner-cases) |
+| `paddxm` and an instruction of the `lda` slot that has a pointer, in one bundle | [paddxm](../instructions/paddxm.md#corner-cases) |
 | a `jl` in delay slot 1 or 2 of a taken jump writes a wrong `lr` | [control flow](control-flow.md#a-jump-in-a-delay-slot) |
 
 ## Where llvm-aie keeps apart what need not be
