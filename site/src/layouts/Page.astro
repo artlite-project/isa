@@ -1,0 +1,95 @@
+---
+import { AUTHOR, BASE, LICENCE, SITE, TITLE } from '../lib/docs'
+import type { Heading } from '../lib/markdown'
+import Sidebar from './Sidebar.astro'
+import '../styles/document.css'
+import '../styles/site.css'
+
+interface Props {
+  title: string
+  description: string
+  /** The id of the page in the list at the left. */
+  current: string
+  headings?: Heading[]
+}
+const { title, description, current, headings = [] } = Astro.props
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
+const fullTitle = title === TITLE ? title : `${title} | ${TITLE}`
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={AUTHOR} />
+    <link rel="canonical" href={SITE + Astro.url.pathname} />
+    <link rel="icon" href="data:," />
+    <script is:inline>
+      document.documentElement.classList.add('js')
+      try {
+        const theme = localStorage.getItem('theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+  </head>
+  <body data-base={BASE}>
+    <a class="skip" href="#content">Skip to the text</a>
+    <header class="bar">
+      <button type="button" class="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+      <a class="name" href={`${BASE}aie2p/`}><span class="long">The </span>AIE2P instruction set</a>
+      <button type="button" class="search-open" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+      <button type="button" class="theme" aria-label="Theme: auto" title="Theme: follows the system">
+        <span class="long">Theme: </span><span class="value">Auto</span>
+      </button>
+    </header>
+    <div class="shell">
+      <Sidebar current={current} />
+      <div class:list={['page', { 'has-toc': toc.length > 1 }]}>
+        <main id="content">
+          <slot />
+          <footer>{AUTHOR}. {LICENCE}.</footer>
+        </main>
+        {
+          toc.length > 1 && (
+            <nav class="toc" aria-label="On this page">
+              <p>On this page</p>
+              <ul>
+                {toc.map((h) => (
+                  <li>
+                    <a class={`depth-${h.depth}`} href={`#${h.id}`} set:html={h.html.replace(/<\/?a\b[^>]*>/g, '')} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+      </div>
+    </div>
+    <dialog class="search" aria-label="Search">
+      <div class="search-head">
+        <input
+          type="text"
+          role="combobox"
+          aria-label="Search"
+          aria-expanded="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="go"
+          placeholder="Instruction, register, address, event, builtin or words"
+        />
+        <button type="button" class="search-close">Close</button>
+      </div>
+      <div id="search-results" role="listbox" aria-label="Results"></div>
+      <p class="search-status" aria-live="polite"></p>
+    </dialog>
+    <script>
+      import '../client/main'
+    </script>
+  </body>
+</html>

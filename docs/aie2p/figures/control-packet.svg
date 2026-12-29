@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="746" height="282" viewBox="0 0 746 282" role="img" aria-label="The bits of a control packet and of the response to it">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<rect width="746" height="282" class="paper" rx="4"/>
+<text x="14" y="24" class="t w">request</text>
+<text x="722.2" y="24" class="xs q" text-anchor="middle">0</text>
+<text x="702.8" y="24" class="xs q" text-anchor="middle">1</text>
+<text x="683.2" y="24" class="xs q" text-anchor="middle">2</text>
+<text x="663.8" y="24" class="xs q" text-anchor="middle">3</text>
+<text x="644.2" y="24" class="xs q" text-anchor="middle">4</text>
+<text x="624.8" y="24" class="xs q" text-anchor="middle">5</text>
+<text x="605.2" y="24" class="xs q" text-anchor="middle">6</text>
+<text x="585.8" y="24" class="xs q" text-anchor="middle">7</text>
+<text x="566.2" y="24" class="xs q" text-anchor="middle">8</text>
+<text x="546.8" y="24" class="xs q" text-anchor="middle">9</text>
+<text x="527.2" y="24" class="xs q" text-anchor="middle">10</text>
+<text x="507.8" y="24" class="xs q" text-anchor="middle">11</text>
+<text x="488.2" y="24" class="xs q" text-anchor="middle">12</text>
+<text x="468.8" y="24" class="xs q" text-anchor="middle">13</text>
+<text x="449.2" y="24" class="xs q" text-anchor="middle">14</text>
+<text x="429.8" y="24" class="xs q" text-anchor="middle">15</text>
+<text x="410.2" y="24" class="xs q" text-anchor="middle">16</text>
+<text x="390.8" y="24" class="xs q" text-anchor="middle">17</text>
+<text x="371.2" y="24" class="xs q" text-anchor="middle">18</text>
+<text x="351.8" y="24" class="xs q" text-anchor="middle">19</text>
+<text x="332.2" y="24" class="xs q" text-anchor="middle">20</text>
+<text x="312.8" y="24" class="xs q" text-anchor="middle">21</text>
+<text x="293.2" y="24" class="xs q" text-anchor="middle">22</text>
+<text x="273.8" y="24" class="xs q" text-anchor="middle">23</text>
+<text x="254.2" y="24" class="xs q" text-anchor="middle">24</text>
+<text x="234.8" y="24" class="xs q" text-anchor="middle">25</text>
+<text x="215.2" y="24" class="xs q" text-anchor="middle">26</text>
+<text x="195.8" y="24" class="xs q" text-anchor="middle">27</text>
+<text x="176.2" y="24" class="xs q" text-anchor="middle">28</text>
+<text x="156.8" y="24" class="xs q" text-anchor="middle">29</text>
+<text x="137.2" y="24" class="xs q" text-anchor="middle">30</text>
+<text x="117.8" y="24" class="xs q" text-anchor="middle">31</text>
+<text x="14" y="44" class="t">stream header</text>
+<rect x="615" y="30" width="19.5" height="20" class="none k"/>
+<text x="624.8" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="595.5" y="30" width="19.5" height="20" class="none k"/>
+<text x="605.2" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="576" y="30" width="19.5" height="20" class="none k"/>
+<text x="585.8" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="556.5" y="30" width="19.5" height="20" class="none k"/>
+<text x="566.2" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="537" y="30" width="19.5" height="20" class="none k"/>
+<text x="546.8" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="517.5" y="30" width="19.5" height="20" class="none k"/>
+<text x="527.2" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="498" y="30" width="19.5" height="20" class="none k"/>
+<text x="507.8" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="420" y="30" width="19.5" height="20" class="none k"/>
+<text x="429.8" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="166.5" y="30" width="19.5" height="20" class="none k"/>
+<text x="176.2" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="147" y="30" width="19.5" height="20" class="none k"/>
+<text x="156.8" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="127.5" y="30" width="19.5" height="20" class="none k"/>
+<text x="137.2" y="43.5" class="s" text-anchor="middle">0</text>
+<rect x="108" y="30" width="19.5" height="20" class="h k"/>
+<path d="M117.8 50L117.8 54" class="lq"/>
+<text x="115" y="63" class="s">odd parity</text>
+<rect x="186" y="30" width="136.5" height="20" class="a k"/>
+<text x="254.2" y="44.2" text-anchor="middle">sender&#x27;s column</text>
+<rect x="322.5" y="30" width="97.5" height="20" class="a k"/>
+<text x="371.2" y="44.2" text-anchor="middle">sender&#x27;s row</text>
+<rect x="439.5" y="30" width="58.5" height="20" class="d k"/>
+<text x="468.8" y="44.2" text-anchor="middle">type</text>
+<rect x="634.5" y="30" width="97.5" height="20" class="a k"/>
+<text x="683.2" y="44.2" text-anchor="middle">stream id</text>
+<text x="14" y="82" class="t">control header</text>
+<rect x="147" y="68" width="19.5" height="20" class="none k"/>
+<text x="156.8" y="81.5" class="s" text-anchor="middle">0</text>
+<rect x="127.5" y="68" width="19.5" height="20" class="none k"/>
+<text x="137.2" y="81.5" class="s" text-anchor="middle">0</text>
+<rect x="108" y="68" width="19.5" height="20" class="h k"/>
+<path d="M117.8 88L117.8 92" class="lq"/>
+<text x="115" y="101" class="s">odd parity</text>
+<rect x="166.5" y="68" width="97.5" height="20" class="e k"/>
+<text x="215.2" y="82.2" text-anchor="middle">response id</text>
+<rect x="264" y="68" width="39" height="20" class="b k"/>
+<path d="M283.5 88L283.5 92" class="lq"/>
+<text x="296" y="101" class="s" text-anchor="end">operation</text>
+<rect x="303" y="68" width="39" height="20" class="b k"/>
+<path d="M322.5 88L322.5 92" class="lq"/>
+<text x="310" y="101" class="s">words - 1</text>
+<rect x="342" y="68" width="390" height="20" class="b k"/>
+<text x="537" y="82.2" text-anchor="middle">address</text>
+<text x="14" y="120" class="t">data of a write</text>
+<rect x="108" y="106" width="624" height="20" class="c k"/>
+<text x="420" y="120.2" text-anchor="middle">data word 0</text>
+<rect x="108" y="130" width="624" height="20" class="c" fill-opacity="0.35"/>
+<path d="M108.0 130.0h624.0v20h-624.0z" class="lq dash"/>
+<text x="420" y="144.2" text-anchor="middle">up to data word 3</text>
+<text x="14" y="180" class="t w">response</text>
+<text x="722.2" y="180" class="xs q" text-anchor="middle">0</text>
+<text x="702.8" y="180" class="xs q" text-anchor="middle">1</text>
+<text x="683.2" y="180" class="xs q" text-anchor="middle">2</text>
+<text x="663.8" y="180" class="xs q" text-anchor="middle">3</text>
+<text x="644.2" y="180" class="xs q" text-anchor="middle">4</text>
+<text x="624.8" y="180" class="xs q" text-anchor="middle">5</text>
+<text x="605.2" y="180" class="xs q" text-anchor="middle">6</text>
+<text x="585.8" y="180" class="xs q" text-anchor="middle">7</text>
+<text x="566.2" y="180" class="xs q" text-anchor="middle">8</text>
+<text x="546.8" y="180" class="xs q" text-anchor="middle">9</text>
+<text x="527.2" y="180" class="xs q" text-anchor="middle">10</text>
+<text x="507.8" y="180" class="xs q" text-anchor="middle">11</text>
+<text x="488.2" y="180" class="xs q" text-anchor="middle">12</text>
+<text x="468.8" y="180" class="xs q" text-anchor="middle">13</text>
+<text x="449.2" y="180" class="xs q" text-anchor="middle">14</text>
+<text x="429.8" y="180" class="xs q" text-anchor="middle">15</text>
+<text x="410.2" y="180" class="xs q" text-anchor="middle">16</text>
+<text x="390.8" y="180" class="xs q" text-anchor="middle">17</text>
+<text x="371.2" y="180" class="xs q" text-anchor="middle">18</text>
+<text x="351.8" y="180" class="xs q" text-anchor="middle">19</text>
+<text x="332.2" y="180" class="xs q" text-anchor="middle">20</text>
+<text x="312.8" y="180" class="xs q" text-anchor="middle">21</text>
+<text x="293.2" y="180" class="xs q" text-anchor="middle">22</text>
+<text x="273.8" y="180" class="xs q" text-anchor="middle">23</text>
+<text x="254.2" y="180" class="xs q" text-anchor="middle">24</text>
+<text x="234.8" y="180" class="xs q" text-anchor="middle">25</text>
+<text x="215.2" y="180" class="xs q" text-anchor="middle">26</text>
+<text x="195.8" y="180" class="xs q" text-anchor="middle">27</text>
+<text x="176.2" y="180" class="xs q" text-anchor="middle">28</text>
+<text x="156.8" y="180" class="xs q" text-anchor="middle">29</text>
+<text x="137.2" y="180" class="xs q" text-anchor="middle">30</text>
+<text x="117.8" y="180" class="xs q" text-anchor="middle">31</text>
+<text x="14" y="200" class="t">stream header</text>
+<rect x="615" y="186" width="19.5" height="20" class="none k"/>
+<text x="624.8" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="595.5" y="186" width="19.5" height="20" class="none k"/>
+<text x="605.2" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="576" y="186" width="19.5" height="20" class="none k"/>
+<text x="585.8" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="556.5" y="186" width="19.5" height="20" class="none k"/>
+<text x="566.2" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="537" y="186" width="19.5" height="20" class="none k"/>
+<text x="546.8" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="517.5" y="186" width="19.5" height="20" class="none k"/>
+<text x="527.2" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="498" y="186" width="19.5" height="20" class="none k"/>
+<text x="507.8" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="420" y="186" width="19.5" height="20" class="none k"/>
+<text x="429.8" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="166.5" y="186" width="19.5" height="20" class="none k"/>
+<text x="176.2" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="147" y="186" width="19.5" height="20" class="none k"/>
+<text x="156.8" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="127.5" y="186" width="19.5" height="20" class="none k"/>
+<text x="137.2" y="199.5" class="s" text-anchor="middle">0</text>
+<rect x="108" y="186" width="19.5" height="20" class="h k"/>
+<path d="M117.8 206L117.8 210" class="lq"/>
+<text x="115" y="219" class="s">odd parity</text>
+<rect x="186" y="186" width="136.5" height="20" class="a k"/>
+<text x="254.2" y="200.2" text-anchor="middle">tile&#x27;s column</text>
+<rect x="322.5" y="186" width="97.5" height="20" class="a k"/>
+<text x="371.2" y="200.2" text-anchor="middle">tile&#x27;s row</text>
+<rect x="439.5" y="186" width="58.5" height="20" class="d k"/>
+<text x="468.8" y="199.5" class="s" text-anchor="middle">type or 7</text>
+<rect x="634.5" y="186" width="97.5" height="20" class="e k"/>
+<text x="683.2" y="200.2" text-anchor="middle">response id</text>
+<text x="14" y="238" class="t">data of a read</text>
+<rect x="108" y="224" width="624" height="20" class="c k"/>
+<text x="420" y="238.2" text-anchor="middle">data word 0</text>
+<rect x="108" y="248" width="624" height="20" class="c" fill-opacity="0.35"/>
+<path d="M108.0 248.0h624.0v20h-624.0z" class="lq dash"/>
+<text x="420" y="262.2" text-anchor="middle">up to data word 3</text>
+</svg>

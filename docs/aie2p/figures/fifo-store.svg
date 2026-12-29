@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="720" height="330" viewBox="0 0 720 330" role="img" aria-label="Two pushes and a flush of an unaligned stream: FIFO and memory">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="m"/></marker></defs>
+<rect width="720" height="330" class="paper" rx="4"/>
+<text x="14" y="28" class="w">vst.push.512 x0</text>
+<text x="14" y="48" class="t">sf and data</text>
+<rect x="130" y="34" width="312" height="20" class="none k"/>
+<rect x="130" y="34" width="120" height="20" class="none k"/>
+<rect x="250" y="34" width="72" height="20" class="a k"/>
+<text x="286" y="47.5" class="s" text-anchor="middle">x0</text>
+<rect x="322" y="34" width="120" height="20" class="a k"/>
+<text x="382" y="47.5" class="s" text-anchor="middle">x0</text>
+<rect x="528" y="39" width="14" height="10" class="none"/>
+<path d="M528 39.0h14v10h-14z" class="o"/>
+<text x="550" y="48" class="t s">to memory</text>
+<path d="M130 25V31M322 25V31M130 28H322" class="lq"/>
+<text x="226" y="23" class="s q" text-anchor="middle">line 0x70000</text>
+<path d="M322 34.0v20h-72v-20z" class="o"/>
+<path d="M382 55V66H190V77" class="l" marker-end="url(#arrow)"/>
+<text x="390" y="68" class="t s q">stays</text>
+<text x="14" y="92">sf</text>
+<rect x="130" y="78" width="384" height="20" class="none k"/>
+<rect x="130" y="78" width="120" height="20" class="a k"/>
+<text x="190" y="91.5" class="s" text-anchor="middle">x0</text>
+<text x="528" y="92" class="s">p2 = 0x70068, r26 = -40</text>
+<text x="14" y="126" class="w">vst.push.512 x1</text>
+<text x="14" y="146" class="t">sf and data</text>
+<rect x="130" y="132" width="312" height="20" class="none k"/>
+<rect x="130" y="132" width="120" height="20" class="a k"/>
+<text x="190" y="145.5" class="s" text-anchor="middle">x0</text>
+<rect x="250" y="132" width="72" height="20" class="b k"/>
+<text x="286" y="145.5" class="s" text-anchor="middle">x1</text>
+<rect x="322" y="132" width="120" height="20" class="b k"/>
+<text x="382" y="145.5" class="s" text-anchor="middle">x1</text>
+<rect x="528" y="137" width="14" height="10" class="none"/>
+<path d="M528 137.0h14v10h-14z" class="o"/>
+<text x="550" y="146" class="t s">to memory</text>
+<path d="M130 123V129M322 123V129M130 126H322" class="lq"/>
+<text x="226" y="121" class="s q" text-anchor="middle">line 0x70040</text>
+<path d="M322 132.0v20h-192v-20z" class="o"/>
+<path d="M382 153V164H190V175" class="l" marker-end="url(#arrow)"/>
+<text x="390" y="166" class="t s q">stays</text>
+<text x="14" y="190">sf</text>
+<rect x="130" y="176" width="384" height="20" class="none k"/>
+<rect x="130" y="176" width="120" height="20" class="b k"/>
+<text x="190" y="189.5" class="s" text-anchor="middle">x1</text>
+<text x="528" y="190" class="s">p2 = 0x700A8, r26 = -40</text>
+<text x="14" y="224" class="w">vst.flush.512</text>
+<text x="14" y="244">sf</text>
+<rect x="130" y="230" width="384" height="20" class="none k"/>
+<rect x="130" y="230" width="120" height="20" class="b k"/>
+<text x="190" y="243.5" class="s" text-anchor="middle">x1</text>
+<path d="M130 230.0h120v20h-120z" class="o"/>
+<rect x="528" y="211" width="14" height="10" class="none"/>
+<path d="M528 211.0h14v10h-14z" class="o"/>
+<text x="550" y="220" class="t s">to memory</text>
+<path d="M130 221V227M322 221V227M130 224H322" class="lq"/>
+<text x="226" y="219" class="s q" text-anchor="middle">line 0x70080</text>
+<text x="528" y="244" class="s">p2 = 0x700A8, r26 = 0</text>
+<text x="130" y="290" class="s q">0x70000</text>
+<text x="327" y="290" class="s q">0x70040</text>
+<text x="519" y="290" class="s q">0x70080</text>
+<text x="14" y="310" class="t">memory</text>
+<rect x="130" y="296" width="576" height="20" class="none k"/>
+<rect x="130" y="296" width="120" height="20" class="none k"/>
+<rect x="250" y="296" width="192" height="20" class="a k"/>
+<text x="346" y="309.5" class="s" text-anchor="middle">x0</text>
+<rect x="442" y="296" width="192" height="20" class="b k"/>
+<text x="538" y="309.5" class="s" text-anchor="middle">x1</text>
+<path d="M322 282L322 320" class="lq dash"/>
+<path d="M514 282L514 320" class="lq dash"/>
+</svg>

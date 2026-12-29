@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="758" height="112" viewBox="0 0 758 112" role="img" aria-label="A loopback as four queues: 3 words in the output port, 2 in the pairing register, 31 double words in the stream switch, 4 words in the input port; a core reset leaves the middle 27 double words">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="m"/></marker></defs>
+<rect width="758" height="112" class="paper" rx="4"/>
+<text x="14" y="57">mov ms</text>
+<path d="M63 53L83 53" class="l" marker-end="url(#arrow)"/>
+<rect x="84" y="40" width="21" height="26" class="a k"/>
+<rect x="105" y="40" width="21" height="26" class="a k"/>
+<rect x="126" y="40" width="21" height="26" class="a k"/>
+<text x="115.5" y="20" class="t w" text-anchor="middle">output port</text>
+<text x="115.5" y="33" class="t s q" text-anchor="middle">3 words</text>
+<path d="M147 53L170 53" class="l" marker-end="url(#arrow)"/>
+<rect x="171" y="40" width="21" height="26" class="a k"/>
+<rect x="192" y="40" width="21" height="26" class="a k"/>
+<text x="192" y="20" class="t w" text-anchor="middle">pairing</text>
+<text x="192" y="33" class="t s q" text-anchor="middle">2 words</text>
+<path d="M213 53L236 53" class="l" marker-end="url(#arrow)"/>
+<rect x="237" y="40" width="42" height="26" class="a k"/>
+<rect x="279" y="40" width="42" height="26" class="a k"/>
+<rect x="321" y="40" width="134" height="26" class="h k"/>
+<path d="M363 40L363 66" class="k"/>
+<path d="M413 40L413 66" class="k"/>
+<rect x="381" y="52" width="2" height="2" class="mq"/>
+<rect x="387" y="52" width="2" height="2" class="mq"/>
+<rect x="393" y="52" width="2" height="2" class="mq"/>
+<rect x="455" y="40" width="42" height="26" class="a k"/>
+<rect x="497" y="40" width="42" height="26" class="a k"/>
+<text x="388" y="20" class="t w" text-anchor="middle">stream switch</text>
+<text x="388" y="33" class="t s q" text-anchor="middle">31 double words</text>
+<path d="M539 53L562 53" class="l" marker-end="url(#arrow)"/>
+<rect x="563" y="40" width="21" height="26" class="a k"/>
+<rect x="584" y="40" width="21" height="26" class="a k"/>
+<rect x="605" y="40" width="21" height="26" class="a k"/>
+<rect x="626" y="40" width="21" height="26" class="a k"/>
+<text x="605" y="20" class="t w" text-anchor="middle">input port</text>
+<text x="605" y="33" class="t s q" text-anchor="middle">4 words</text>
+<path d="M647 53L666 53" class="l" marker-end="url(#arrow)"/>
+<text x="671" y="57">mov .., ss</text>
+<path d="M84 91V97M317 91V97M84 94H317" class="lq"/>
+<text x="200.5" y="89" class="t s q" text-anchor="middle">emptied by a core reset</text>
+<path d="M321 91V97M455 91V97M321 94H455" class="lq"/>
+<text x="388" y="89" class="t s q" text-anchor="middle">27 double words stay</text>
+<path d="M459 91V97M647 91V97M459 94H647" class="lq"/>
+<text x="553" y="89" class="t s q" text-anchor="middle">emptied by a core reset</text>
+</svg>

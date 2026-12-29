@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="746" height="288" viewBox="0 0 746 288" role="img" aria-label="A copy that a core starts: it writes the stream switch, two descriptors and two task queues; the data goes from data memory through MM2S 0, the stream switch and S2MM 0 back to data memory">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="m"/></marker></defs>
+<rect width="746" height="288" class="paper" rx="4"/>
+<rect x="14" y="14" width="718" height="26" class="none k"/>
+<text x="373" y="31" class="t w" text-anchor="middle">core</text>
+<rect x="14" y="134" width="206" height="76" class="none k"/>
+<path d="M70 40L70 69" class="l" marker-end="url(#arrow)"/>
+<text x="77" y="60" class="s w">2</text>
+<rect x="22" y="70" width="96" height="18" class="b k"/>
+<text x="70" y="82.5" class="s" text-anchor="middle">0x1D000 + 32 n</text>
+<rect x="22" y="88" width="96" height="18" class="c k"/>
+<text x="70" y="100.5" class="s" text-anchor="middle">words 0 to 5</text>
+<path d="M70 106L70 143" class="l" marker-end="url(#arrow)"/>
+<rect x="22" y="144" width="96" height="22" class="paper k"/>
+<text x="70" y="158.5" class="t s" text-anchor="middle">descriptor n</text>
+<path d="M170 40L170 69" class="l" marker-end="url(#arrow)"/>
+<text x="177" y="60" class="s w">3</text>
+<rect x="128" y="70" width="84" height="18" class="b k"/>
+<text x="170" y="82.5" class="s" text-anchor="middle">0x1DE14</text>
+<rect x="128" y="88" width="84" height="18" class="c k"/>
+<text x="170" y="100.5" class="s" text-anchor="middle">n</text>
+<path d="M170 106L170 143" class="l" marker-end="url(#arrow)"/>
+<rect x="128" y="144" width="84" height="22" class="paper k"/>
+<text x="170" y="158.5" class="t s" text-anchor="middle">task queue</text>
+<text x="117" y="196" class="w" text-anchor="middle">MM2S 0</text>
+<rect x="268" y="134" width="210" height="76" class="none k"/>
+<path d="M318 40L318 69" class="l" marker-end="url(#arrow)"/>
+<text x="325" y="60" class="s w">1</text>
+<rect x="276" y="70" width="84" height="18" class="b k"/>
+<text x="318" y="82.5" class="s" text-anchor="middle">0x3F104</text>
+<rect x="276" y="88" width="84" height="18" class="c k"/>
+<text x="318" y="100.5" class="s" text-anchor="middle">0x80000000</text>
+<path d="M318 106L318 143" class="l" marker-end="url(#arrow)"/>
+<rect x="276" y="144" width="84" height="22" class="paper k"/>
+<text x="318" y="158.5" class="t s" text-anchor="middle">slave DMA_0</text>
+<path d="M428 40L428 69" class="l" marker-end="url(#arrow)"/>
+<text x="435" y="60" class="s w">1</text>
+<rect x="386" y="70" width="84" height="18" class="b k"/>
+<text x="428" y="82.5" class="s" text-anchor="middle">0x3F004</text>
+<rect x="386" y="88" width="84" height="18" class="c k"/>
+<text x="428" y="100.5" class="s" text-anchor="middle">0x80000001</text>
+<path d="M428 106L428 143" class="l" marker-end="url(#arrow)"/>
+<rect x="386" y="144" width="84" height="22" class="paper k"/>
+<text x="428" y="158.5" class="t s" text-anchor="middle">master DMA0</text>
+<text x="373" y="196" class="t w" text-anchor="middle">stream switch</text>
+<rect x="526" y="134" width="206" height="76" class="none k"/>
+<path d="M582 40L582 69" class="l" marker-end="url(#arrow)"/>
+<text x="589" y="60" class="s w">2</text>
+<rect x="534" y="70" width="96" height="18" class="b k"/>
+<text x="582" y="82.5" class="s" text-anchor="middle">0x1D000 + 32 m</text>
+<rect x="534" y="88" width="96" height="18" class="c k"/>
+<text x="582" y="100.5" class="s" text-anchor="middle">words 0 to 5</text>
+<path d="M582 106L582 143" class="l" marker-end="url(#arrow)"/>
+<rect x="534" y="144" width="96" height="22" class="paper k"/>
+<text x="582" y="158.5" class="t s" text-anchor="middle">descriptor m</text>
+<path d="M682 40L682 69" class="l" marker-end="url(#arrow)"/>
+<text x="689" y="60" class="s w">3</text>
+<rect x="640" y="70" width="84" height="18" class="b k"/>
+<text x="682" y="82.5" class="s" text-anchor="middle">0x1DE04</text>
+<rect x="640" y="88" width="84" height="18" class="c k"/>
+<text x="682" y="100.5" class="s" text-anchor="middle">m</text>
+<path d="M682 106L682 143" class="l" marker-end="url(#arrow)"/>
+<rect x="640" y="144" width="84" height="22" class="paper k"/>
+<text x="682" y="158.5" class="t s" text-anchor="middle">task queue</text>
+<text x="629" y="196" class="w" text-anchor="middle">S2MM 0</text>
+<rect x="14" y="236" width="718" height="38" class="none k"/>
+<text x="373" y="259" class="t w" text-anchor="middle">data memory</text>
+<rect x="52" y="244" width="130" height="22" class="f k"/>
+<text x="117" y="258.5" class="s" text-anchor="middle">source</text>
+<rect x="564" y="244" width="130" height="22" class="f k"/>
+<text x="629" y="258.5" class="s" text-anchor="middle">destination</text>
+<path d="M117 244L117 211" class="l" marker-end="url(#arrow)"/>
+<path d="M629 210L629 243" class="l" marker-end="url(#arrow)"/>
+<path d="M220 192H318V167" class="l" marker-end="url(#arrow)"/>
+<path d="M428 166V192H525" class="l" marker-end="url(#arrow)"/>
+<path d="M360 155L385 155" class="l" marker-end="url(#arrow)"/>
+</svg>

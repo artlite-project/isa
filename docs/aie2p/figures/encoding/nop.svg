@@ -1,0 +1,524 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="782.5" height="450" viewBox="0 0 782.5 450" role="img" aria-label="Bit by bit, the encoding of each form of nop, nopa, nopb, nopm, nops, nopv, nopx, nopxm">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<rect width="782.5" height="450" class="paper" rx="4"/>
+<text x="14" y="20" class="t s q">slot nop</text>
+<text x="22.5" y="32" class="xs q" text-anchor="middle">0</text>
+<rect x="14" y="36" width="17" height="18" class="none k"/>
+<text x="22.5" y="48.5" class="s" text-anchor="middle">0</text>
+<text x="39" y="49" class="s">NOP</text>
+<text x="14" y="75" class="t s q">slot lda</text>
+<text x="345.5" y="87" class="xs q" text-anchor="middle">0</text>
+<text x="328.5" y="87" class="xs q" text-anchor="middle">1</text>
+<text x="311.5" y="87" class="xs q" text-anchor="middle">2</text>
+<text x="294.5" y="87" class="xs q" text-anchor="middle">3</text>
+<text x="277.5" y="87" class="xs q" text-anchor="middle">4</text>
+<text x="260.5" y="87" class="xs q" text-anchor="middle">5</text>
+<text x="243.5" y="87" class="xs q" text-anchor="middle">6</text>
+<text x="226.5" y="87" class="xs q" text-anchor="middle">7</text>
+<text x="209.5" y="87" class="xs q" text-anchor="middle">8</text>
+<text x="192.5" y="87" class="xs q" text-anchor="middle">9</text>
+<text x="175.5" y="87" class="xs q" text-anchor="middle">10</text>
+<text x="158.5" y="87" class="xs q" text-anchor="middle">11</text>
+<text x="141.5" y="87" class="xs q" text-anchor="middle">12</text>
+<text x="124.5" y="87" class="xs q" text-anchor="middle">13</text>
+<text x="107.5" y="87" class="xs q" text-anchor="middle">14</text>
+<text x="90.5" y="87" class="xs q" text-anchor="middle">15</text>
+<text x="73.5" y="87" class="xs q" text-anchor="middle">16</text>
+<text x="56.5" y="87" class="xs q" text-anchor="middle">17</text>
+<text x="39.5" y="87" class="xs q" text-anchor="middle">18</text>
+<text x="22.5" y="87" class="xs q" text-anchor="middle">19</text>
+<rect x="14" y="91" width="17" height="18" class="none k"/>
+<path d="M17 106L28 94" class="lq"/>
+<rect x="31" y="91" width="17" height="18" class="none k"/>
+<path d="M34 106L45 94" class="lq"/>
+<rect x="48" y="91" width="17" height="18" class="none k"/>
+<path d="M51 106L62 94" class="lq"/>
+<rect x="65" y="91" width="17" height="18" class="none k"/>
+<path d="M68 106L79 94" class="lq"/>
+<rect x="82" y="91" width="17" height="18" class="none k"/>
+<path d="M85 106L96 94" class="lq"/>
+<rect x="99" y="91" width="17" height="18" class="none k"/>
+<path d="M102 106L113 94" class="lq"/>
+<rect x="116" y="91" width="17" height="18" class="none k"/>
+<path d="M119 106L130 94" class="lq"/>
+<rect x="133" y="91" width="17" height="18" class="none k"/>
+<path d="M136 106L147 94" class="lq"/>
+<rect x="150" y="91" width="17" height="18" class="none k"/>
+<path d="M153 106L164 94" class="lq"/>
+<rect x="167" y="91" width="17" height="18" class="none k"/>
+<path d="M170 106L181 94" class="lq"/>
+<rect x="184" y="91" width="17" height="18" class="none k"/>
+<text x="192.5" y="103.5" class="s" text-anchor="middle">1</text>
+<rect x="201" y="91" width="17" height="18" class="none k"/>
+<text x="209.5" y="103.5" class="s" text-anchor="middle">0</text>
+<rect x="218" y="91" width="17" height="18" class="none k"/>
+<text x="226.5" y="103.5" class="s" text-anchor="middle">1</text>
+<rect x="235" y="91" width="17" height="18" class="none k"/>
+<text x="243.5" y="103.5" class="s" text-anchor="middle">1</text>
+<rect x="252" y="91" width="17" height="18" class="none k"/>
+<text x="260.5" y="103.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="91" width="17" height="18" class="none k"/>
+<text x="277.5" y="103.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="91" width="17" height="18" class="none k"/>
+<text x="294.5" y="103.5" class="s" text-anchor="middle">1</text>
+<rect x="303" y="91" width="17" height="18" class="none k"/>
+<text x="311.5" y="103.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="91" width="17" height="18" class="none k"/>
+<text x="328.5" y="103.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="91" width="17" height="18" class="none k"/>
+<text x="345.5" y="103.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="104" class="s">NOPA</text>
+<text x="14" y="130" class="t s q">slot ldb</text>
+<text x="294.5" y="142" class="xs q" text-anchor="middle">0</text>
+<text x="277.5" y="142" class="xs q" text-anchor="middle">1</text>
+<text x="260.5" y="142" class="xs q" text-anchor="middle">2</text>
+<text x="243.5" y="142" class="xs q" text-anchor="middle">3</text>
+<text x="226.5" y="142" class="xs q" text-anchor="middle">4</text>
+<text x="209.5" y="142" class="xs q" text-anchor="middle">5</text>
+<text x="192.5" y="142" class="xs q" text-anchor="middle">6</text>
+<text x="175.5" y="142" class="xs q" text-anchor="middle">7</text>
+<text x="158.5" y="142" class="xs q" text-anchor="middle">8</text>
+<text x="141.5" y="142" class="xs q" text-anchor="middle">9</text>
+<text x="124.5" y="142" class="xs q" text-anchor="middle">10</text>
+<text x="107.5" y="142" class="xs q" text-anchor="middle">11</text>
+<text x="90.5" y="142" class="xs q" text-anchor="middle">12</text>
+<text x="73.5" y="142" class="xs q" text-anchor="middle">13</text>
+<text x="56.5" y="142" class="xs q" text-anchor="middle">14</text>
+<text x="39.5" y="142" class="xs q" text-anchor="middle">15</text>
+<text x="22.5" y="142" class="xs q" text-anchor="middle">16</text>
+<rect x="14" y="146" width="17" height="18" class="none k"/>
+<path d="M17 161L28 149" class="lq"/>
+<rect x="31" y="146" width="17" height="18" class="none k"/>
+<path d="M34 161L45 149" class="lq"/>
+<rect x="48" y="146" width="17" height="18" class="none k"/>
+<path d="M51 161L62 149" class="lq"/>
+<rect x="65" y="146" width="17" height="18" class="none k"/>
+<path d="M68 161L79 149" class="lq"/>
+<rect x="82" y="146" width="17" height="18" class="none k"/>
+<path d="M85 161L96 149" class="lq"/>
+<rect x="99" y="146" width="17" height="18" class="none k"/>
+<path d="M102 161L113 149" class="lq"/>
+<rect x="116" y="146" width="17" height="18" class="none k"/>
+<path d="M119 161L130 149" class="lq"/>
+<rect x="133" y="146" width="17" height="18" class="none k"/>
+<text x="141.5" y="158.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="146" width="17" height="18" class="none k"/>
+<text x="158.5" y="158.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="146" width="17" height="18" class="none k"/>
+<text x="175.5" y="158.5" class="s" text-anchor="middle">0</text>
+<rect x="184" y="146" width="17" height="18" class="none k"/>
+<text x="192.5" y="158.5" class="s" text-anchor="middle">0</text>
+<rect x="201" y="146" width="17" height="18" class="none k"/>
+<text x="209.5" y="158.5" class="s" text-anchor="middle">0</text>
+<rect x="218" y="146" width="17" height="18" class="none k"/>
+<text x="226.5" y="158.5" class="s" text-anchor="middle">0</text>
+<rect x="235" y="146" width="17" height="18" class="none k"/>
+<path d="M238 161L249 149" class="lq"/>
+<rect x="252" y="146" width="17" height="18" class="none k"/>
+<text x="260.5" y="158.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="146" width="17" height="18" class="none k"/>
+<text x="277.5" y="158.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="146" width="17" height="18" class="none k"/>
+<text x="294.5" y="158.5" class="s" text-anchor="middle">0</text>
+<text x="311" y="159" class="s">NOPB</text>
+<text x="14" y="185" class="t s q">slot mv</text>
+<text x="379.5" y="197" class="xs q" text-anchor="middle">0</text>
+<text x="362.5" y="197" class="xs q" text-anchor="middle">1</text>
+<text x="345.5" y="197" class="xs q" text-anchor="middle">2</text>
+<text x="328.5" y="197" class="xs q" text-anchor="middle">3</text>
+<text x="311.5" y="197" class="xs q" text-anchor="middle">4</text>
+<text x="294.5" y="197" class="xs q" text-anchor="middle">5</text>
+<text x="277.5" y="197" class="xs q" text-anchor="middle">6</text>
+<text x="260.5" y="197" class="xs q" text-anchor="middle">7</text>
+<text x="243.5" y="197" class="xs q" text-anchor="middle">8</text>
+<text x="226.5" y="197" class="xs q" text-anchor="middle">9</text>
+<text x="209.5" y="197" class="xs q" text-anchor="middle">10</text>
+<text x="192.5" y="197" class="xs q" text-anchor="middle">11</text>
+<text x="175.5" y="197" class="xs q" text-anchor="middle">12</text>
+<text x="158.5" y="197" class="xs q" text-anchor="middle">13</text>
+<text x="141.5" y="197" class="xs q" text-anchor="middle">14</text>
+<text x="124.5" y="197" class="xs q" text-anchor="middle">15</text>
+<text x="107.5" y="197" class="xs q" text-anchor="middle">16</text>
+<text x="90.5" y="197" class="xs q" text-anchor="middle">17</text>
+<text x="73.5" y="197" class="xs q" text-anchor="middle">18</text>
+<text x="56.5" y="197" class="xs q" text-anchor="middle">19</text>
+<text x="39.5" y="197" class="xs q" text-anchor="middle">20</text>
+<text x="22.5" y="197" class="xs q" text-anchor="middle">21</text>
+<rect x="14" y="201" width="17" height="18" class="none k"/>
+<path d="M17 216L28 204" class="lq"/>
+<rect x="31" y="201" width="17" height="18" class="none k"/>
+<path d="M34 216L45 204" class="lq"/>
+<rect x="48" y="201" width="17" height="18" class="none k"/>
+<path d="M51 216L62 204" class="lq"/>
+<rect x="65" y="201" width="17" height="18" class="none k"/>
+<path d="M68 216L79 204" class="lq"/>
+<rect x="82" y="201" width="17" height="18" class="none k"/>
+<path d="M85 216L96 204" class="lq"/>
+<rect x="99" y="201" width="17" height="18" class="none k"/>
+<path d="M102 216L113 204" class="lq"/>
+<rect x="116" y="201" width="17" height="18" class="none k"/>
+<path d="M119 216L130 204" class="lq"/>
+<rect x="133" y="201" width="17" height="18" class="none k"/>
+<path d="M136 216L147 204" class="lq"/>
+<rect x="150" y="201" width="17" height="18" class="none k"/>
+<path d="M153 216L164 204" class="lq"/>
+<rect x="167" y="201" width="17" height="18" class="none k"/>
+<text x="175.5" y="213.5" class="s" text-anchor="middle">1</text>
+<rect x="184" y="201" width="17" height="18" class="none k"/>
+<text x="192.5" y="213.5" class="s" text-anchor="middle">1</text>
+<rect x="201" y="201" width="17" height="18" class="none k"/>
+<text x="209.5" y="213.5" class="s" text-anchor="middle">0</text>
+<rect x="218" y="201" width="17" height="18" class="none k"/>
+<text x="226.5" y="213.5" class="s" text-anchor="middle">1</text>
+<rect x="235" y="201" width="17" height="18" class="none k"/>
+<text x="243.5" y="213.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="201" width="17" height="18" class="none k"/>
+<text x="260.5" y="213.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="201" width="17" height="18" class="none k"/>
+<text x="277.5" y="213.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="201" width="17" height="18" class="none k"/>
+<text x="294.5" y="213.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="201" width="17" height="18" class="none k"/>
+<text x="311.5" y="213.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="201" width="17" height="18" class="none k"/>
+<text x="328.5" y="213.5" class="s" text-anchor="middle">0</text>
+<rect x="337" y="201" width="17" height="18" class="none k"/>
+<text x="345.5" y="213.5" class="s" text-anchor="middle">1</text>
+<rect x="354" y="201" width="17" height="18" class="none k"/>
+<text x="362.5" y="213.5" class="s" text-anchor="middle">1</text>
+<rect x="371" y="201" width="17" height="18" class="none k"/>
+<text x="379.5" y="213.5" class="s" text-anchor="middle">1</text>
+<text x="396" y="214" class="s">NOPM</text>
+<text x="14" y="240" class="t s q">slot st</text>
+<text x="345.5" y="252" class="xs q" text-anchor="middle">0</text>
+<text x="328.5" y="252" class="xs q" text-anchor="middle">1</text>
+<text x="311.5" y="252" class="xs q" text-anchor="middle">2</text>
+<text x="294.5" y="252" class="xs q" text-anchor="middle">3</text>
+<text x="277.5" y="252" class="xs q" text-anchor="middle">4</text>
+<text x="260.5" y="252" class="xs q" text-anchor="middle">5</text>
+<text x="243.5" y="252" class="xs q" text-anchor="middle">6</text>
+<text x="226.5" y="252" class="xs q" text-anchor="middle">7</text>
+<text x="209.5" y="252" class="xs q" text-anchor="middle">8</text>
+<text x="192.5" y="252" class="xs q" text-anchor="middle">9</text>
+<text x="175.5" y="252" class="xs q" text-anchor="middle">10</text>
+<text x="158.5" y="252" class="xs q" text-anchor="middle">11</text>
+<text x="141.5" y="252" class="xs q" text-anchor="middle">12</text>
+<text x="124.5" y="252" class="xs q" text-anchor="middle">13</text>
+<text x="107.5" y="252" class="xs q" text-anchor="middle">14</text>
+<text x="90.5" y="252" class="xs q" text-anchor="middle">15</text>
+<text x="73.5" y="252" class="xs q" text-anchor="middle">16</text>
+<text x="56.5" y="252" class="xs q" text-anchor="middle">17</text>
+<text x="39.5" y="252" class="xs q" text-anchor="middle">18</text>
+<text x="22.5" y="252" class="xs q" text-anchor="middle">19</text>
+<rect x="14" y="256" width="17" height="18" class="none k"/>
+<path d="M17 271L28 259" class="lq"/>
+<rect x="31" y="256" width="17" height="18" class="none k"/>
+<path d="M34 271L45 259" class="lq"/>
+<rect x="48" y="256" width="17" height="18" class="none k"/>
+<path d="M51 271L62 259" class="lq"/>
+<rect x="65" y="256" width="17" height="18" class="none k"/>
+<path d="M68 271L79 259" class="lq"/>
+<rect x="82" y="256" width="17" height="18" class="none k"/>
+<path d="M85 271L96 259" class="lq"/>
+<rect x="99" y="256" width="17" height="18" class="none k"/>
+<path d="M102 271L113 259" class="lq"/>
+<rect x="116" y="256" width="17" height="18" class="none k"/>
+<path d="M119 271L130 259" class="lq"/>
+<rect x="133" y="256" width="17" height="18" class="none k"/>
+<path d="M136 271L147 259" class="lq"/>
+<rect x="150" y="256" width="17" height="18" class="none k"/>
+<path d="M153 271L164 259" class="lq"/>
+<rect x="167" y="256" width="17" height="18" class="none k"/>
+<path d="M170 271L181 259" class="lq"/>
+<rect x="184" y="256" width="17" height="18" class="none k"/>
+<text x="192.5" y="268.5" class="s" text-anchor="middle">1</text>
+<rect x="201" y="256" width="17" height="18" class="none k"/>
+<text x="209.5" y="268.5" class="s" text-anchor="middle">0</text>
+<rect x="218" y="256" width="17" height="18" class="none k"/>
+<text x="226.5" y="268.5" class="s" text-anchor="middle">1</text>
+<rect x="235" y="256" width="17" height="18" class="none k"/>
+<text x="243.5" y="268.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="256" width="17" height="18" class="none k"/>
+<text x="260.5" y="268.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="256" width="17" height="18" class="none k"/>
+<text x="277.5" y="268.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="256" width="17" height="18" class="none k"/>
+<text x="294.5" y="268.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="256" width="17" height="18" class="none k"/>
+<text x="311.5" y="268.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="256" width="17" height="18" class="none k"/>
+<text x="328.5" y="268.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="256" width="17" height="18" class="none k"/>
+<text x="345.5" y="268.5" class="s" text-anchor="middle">0</text>
+<text x="362" y="269" class="s">NOPS</text>
+<text x="14" y="295" class="t s q">slot vec</text>
+<text x="447.5" y="307" class="xs q" text-anchor="middle">0</text>
+<text x="430.5" y="307" class="xs q" text-anchor="middle">1</text>
+<text x="413.5" y="307" class="xs q" text-anchor="middle">2</text>
+<text x="396.5" y="307" class="xs q" text-anchor="middle">3</text>
+<text x="379.5" y="307" class="xs q" text-anchor="middle">4</text>
+<text x="362.5" y="307" class="xs q" text-anchor="middle">5</text>
+<text x="345.5" y="307" class="xs q" text-anchor="middle">6</text>
+<text x="328.5" y="307" class="xs q" text-anchor="middle">7</text>
+<text x="311.5" y="307" class="xs q" text-anchor="middle">8</text>
+<text x="294.5" y="307" class="xs q" text-anchor="middle">9</text>
+<text x="277.5" y="307" class="xs q" text-anchor="middle">10</text>
+<text x="260.5" y="307" class="xs q" text-anchor="middle">11</text>
+<text x="243.5" y="307" class="xs q" text-anchor="middle">12</text>
+<text x="226.5" y="307" class="xs q" text-anchor="middle">13</text>
+<text x="209.5" y="307" class="xs q" text-anchor="middle">14</text>
+<text x="192.5" y="307" class="xs q" text-anchor="middle">15</text>
+<text x="175.5" y="307" class="xs q" text-anchor="middle">16</text>
+<text x="158.5" y="307" class="xs q" text-anchor="middle">17</text>
+<text x="141.5" y="307" class="xs q" text-anchor="middle">18</text>
+<text x="124.5" y="307" class="xs q" text-anchor="middle">19</text>
+<text x="107.5" y="307" class="xs q" text-anchor="middle">20</text>
+<text x="90.5" y="307" class="xs q" text-anchor="middle">21</text>
+<text x="73.5" y="307" class="xs q" text-anchor="middle">22</text>
+<text x="56.5" y="307" class="xs q" text-anchor="middle">23</text>
+<text x="39.5" y="307" class="xs q" text-anchor="middle">24</text>
+<text x="22.5" y="307" class="xs q" text-anchor="middle">25</text>
+<rect x="14" y="311" width="17" height="18" class="none k"/>
+<path d="M17 326L28 314" class="lq"/>
+<rect x="31" y="311" width="17" height="18" class="none k"/>
+<path d="M34 326L45 314" class="lq"/>
+<rect x="48" y="311" width="17" height="18" class="none k"/>
+<path d="M51 326L62 314" class="lq"/>
+<rect x="65" y="311" width="17" height="18" class="none k"/>
+<path d="M68 326L79 314" class="lq"/>
+<rect x="82" y="311" width="17" height="18" class="none k"/>
+<path d="M85 326L96 314" class="lq"/>
+<rect x="99" y="311" width="17" height="18" class="none k"/>
+<path d="M102 326L113 314" class="lq"/>
+<rect x="116" y="311" width="17" height="18" class="none k"/>
+<path d="M119 326L130 314" class="lq"/>
+<rect x="133" y="311" width="17" height="18" class="none k"/>
+<path d="M136 326L147 314" class="lq"/>
+<rect x="150" y="311" width="17" height="18" class="none k"/>
+<path d="M153 326L164 314" class="lq"/>
+<rect x="167" y="311" width="17" height="18" class="none k"/>
+<path d="M170 326L181 314" class="lq"/>
+<rect x="184" y="311" width="17" height="18" class="none k"/>
+<path d="M187 326L198 314" class="lq"/>
+<rect x="201" y="311" width="17" height="18" class="none k"/>
+<path d="M204 326L215 314" class="lq"/>
+<rect x="218" y="311" width="17" height="18" class="none k"/>
+<path d="M221 326L232 314" class="lq"/>
+<rect x="235" y="311" width="17" height="18" class="none k"/>
+<path d="M238 326L249 314" class="lq"/>
+<rect x="252" y="311" width="17" height="18" class="none k"/>
+<path d="M255 326L266 314" class="lq"/>
+<rect x="269" y="311" width="17" height="18" class="none k"/>
+<text x="277.5" y="323.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="311" width="17" height="18" class="none k"/>
+<text x="294.5" y="323.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="311" width="17" height="18" class="none k"/>
+<text x="311.5" y="323.5" class="s" text-anchor="middle">0</text>
+<rect x="320" y="311" width="17" height="18" class="none k"/>
+<text x="328.5" y="323.5" class="s" text-anchor="middle">0</text>
+<rect x="337" y="311" width="17" height="18" class="none k"/>
+<text x="345.5" y="323.5" class="s" text-anchor="middle">1</text>
+<rect x="354" y="311" width="17" height="18" class="none k"/>
+<text x="362.5" y="323.5" class="s" text-anchor="middle">1</text>
+<rect x="371" y="311" width="17" height="18" class="none k"/>
+<text x="379.5" y="323.5" class="s" text-anchor="middle">1</text>
+<rect x="388" y="311" width="17" height="18" class="none k"/>
+<text x="396.5" y="323.5" class="s" text-anchor="middle">0</text>
+<rect x="405" y="311" width="17" height="18" class="none k"/>
+<text x="413.5" y="323.5" class="s" text-anchor="middle">0</text>
+<rect x="422" y="311" width="17" height="18" class="none k"/>
+<text x="430.5" y="323.5" class="s" text-anchor="middle">0</text>
+<rect x="439" y="311" width="17" height="18" class="none k"/>
+<text x="447.5" y="323.5" class="s" text-anchor="middle">0</text>
+<text x="464" y="324" class="s">NOPV</text>
+<text x="14" y="350" class="t s q">slot alu</text>
+<text x="345.5" y="362" class="xs q" text-anchor="middle">0</text>
+<text x="328.5" y="362" class="xs q" text-anchor="middle">1</text>
+<text x="311.5" y="362" class="xs q" text-anchor="middle">2</text>
+<text x="294.5" y="362" class="xs q" text-anchor="middle">3</text>
+<text x="277.5" y="362" class="xs q" text-anchor="middle">4</text>
+<text x="260.5" y="362" class="xs q" text-anchor="middle">5</text>
+<text x="243.5" y="362" class="xs q" text-anchor="middle">6</text>
+<text x="226.5" y="362" class="xs q" text-anchor="middle">7</text>
+<text x="209.5" y="362" class="xs q" text-anchor="middle">8</text>
+<text x="192.5" y="362" class="xs q" text-anchor="middle">9</text>
+<text x="175.5" y="362" class="xs q" text-anchor="middle">10</text>
+<text x="158.5" y="362" class="xs q" text-anchor="middle">11</text>
+<text x="141.5" y="362" class="xs q" text-anchor="middle">12</text>
+<text x="124.5" y="362" class="xs q" text-anchor="middle">13</text>
+<text x="107.5" y="362" class="xs q" text-anchor="middle">14</text>
+<text x="90.5" y="362" class="xs q" text-anchor="middle">15</text>
+<text x="73.5" y="362" class="xs q" text-anchor="middle">16</text>
+<text x="56.5" y="362" class="xs q" text-anchor="middle">17</text>
+<text x="39.5" y="362" class="xs q" text-anchor="middle">18</text>
+<text x="22.5" y="362" class="xs q" text-anchor="middle">19</text>
+<rect x="14" y="366" width="17" height="18" class="none k"/>
+<path d="M17 381L28 369" class="lq"/>
+<rect x="31" y="366" width="17" height="18" class="none k"/>
+<path d="M34 381L45 369" class="lq"/>
+<rect x="48" y="366" width="17" height="18" class="none k"/>
+<path d="M51 381L62 369" class="lq"/>
+<rect x="65" y="366" width="17" height="18" class="none k"/>
+<path d="M68 381L79 369" class="lq"/>
+<rect x="82" y="366" width="17" height="18" class="none k"/>
+<path d="M85 381L96 369" class="lq"/>
+<rect x="99" y="366" width="17" height="18" class="none k"/>
+<text x="107.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="116" y="366" width="17" height="18" class="none k"/>
+<text x="124.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="366" width="17" height="18" class="none k"/>
+<text x="141.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="366" width="17" height="18" class="none k"/>
+<path d="M153 381L164 369" class="lq"/>
+<rect x="167" y="366" width="17" height="18" class="none k"/>
+<path d="M170 381L181 369" class="lq"/>
+<rect x="184" y="366" width="17" height="18" class="none k"/>
+<path d="M187 381L198 369" class="lq"/>
+<rect x="201" y="366" width="17" height="18" class="none k"/>
+<path d="M204 381L215 369" class="lq"/>
+<rect x="218" y="366" width="17" height="18" class="none k"/>
+<text x="226.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="235" y="366" width="17" height="18" class="none k"/>
+<text x="243.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="366" width="17" height="18" class="none k"/>
+<text x="260.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="366" width="17" height="18" class="none k"/>
+<text x="277.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="366" width="17" height="18" class="none k"/>
+<text x="294.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="366" width="17" height="18" class="none k"/>
+<text x="311.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="320" y="366" width="17" height="18" class="none k"/>
+<text x="328.5" y="378.5" class="s" text-anchor="middle">0</text>
+<rect x="337" y="366" width="17" height="18" class="none k"/>
+<text x="345.5" y="378.5" class="s" text-anchor="middle">0</text>
+<text x="362" y="379" class="s">NOPX</text>
+<text x="14" y="405" class="t s q">slot lng</text>
+<text x="719.5" y="417" class="xs q" text-anchor="middle">0</text>
+<text x="702.5" y="417" class="xs q" text-anchor="middle">1</text>
+<text x="685.5" y="417" class="xs q" text-anchor="middle">2</text>
+<text x="668.5" y="417" class="xs q" text-anchor="middle">3</text>
+<text x="651.5" y="417" class="xs q" text-anchor="middle">4</text>
+<text x="634.5" y="417" class="xs q" text-anchor="middle">5</text>
+<text x="617.5" y="417" class="xs q" text-anchor="middle">6</text>
+<text x="600.5" y="417" class="xs q" text-anchor="middle">7</text>
+<text x="583.5" y="417" class="xs q" text-anchor="middle">8</text>
+<text x="566.5" y="417" class="xs q" text-anchor="middle">9</text>
+<text x="549.5" y="417" class="xs q" text-anchor="middle">10</text>
+<text x="532.5" y="417" class="xs q" text-anchor="middle">11</text>
+<text x="515.5" y="417" class="xs q" text-anchor="middle">12</text>
+<text x="498.5" y="417" class="xs q" text-anchor="middle">13</text>
+<text x="481.5" y="417" class="xs q" text-anchor="middle">14</text>
+<text x="464.5" y="417" class="xs q" text-anchor="middle">15</text>
+<text x="447.5" y="417" class="xs q" text-anchor="middle">16</text>
+<text x="430.5" y="417" class="xs q" text-anchor="middle">17</text>
+<text x="413.5" y="417" class="xs q" text-anchor="middle">18</text>
+<text x="396.5" y="417" class="xs q" text-anchor="middle">19</text>
+<text x="379.5" y="417" class="xs q" text-anchor="middle">20</text>
+<text x="362.5" y="417" class="xs q" text-anchor="middle">21</text>
+<text x="345.5" y="417" class="xs q" text-anchor="middle">22</text>
+<text x="328.5" y="417" class="xs q" text-anchor="middle">23</text>
+<text x="311.5" y="417" class="xs q" text-anchor="middle">24</text>
+<text x="294.5" y="417" class="xs q" text-anchor="middle">25</text>
+<text x="277.5" y="417" class="xs q" text-anchor="middle">26</text>
+<text x="260.5" y="417" class="xs q" text-anchor="middle">27</text>
+<text x="243.5" y="417" class="xs q" text-anchor="middle">28</text>
+<text x="226.5" y="417" class="xs q" text-anchor="middle">29</text>
+<text x="209.5" y="417" class="xs q" text-anchor="middle">30</text>
+<text x="192.5" y="417" class="xs q" text-anchor="middle">31</text>
+<text x="175.5" y="417" class="xs q" text-anchor="middle">32</text>
+<text x="158.5" y="417" class="xs q" text-anchor="middle">33</text>
+<text x="141.5" y="417" class="xs q" text-anchor="middle">34</text>
+<text x="124.5" y="417" class="xs q" text-anchor="middle">35</text>
+<text x="107.5" y="417" class="xs q" text-anchor="middle">36</text>
+<text x="90.5" y="417" class="xs q" text-anchor="middle">37</text>
+<text x="73.5" y="417" class="xs q" text-anchor="middle">38</text>
+<text x="56.5" y="417" class="xs q" text-anchor="middle">39</text>
+<text x="39.5" y="417" class="xs q" text-anchor="middle">40</text>
+<text x="22.5" y="417" class="xs q" text-anchor="middle">41</text>
+<rect x="14" y="421" width="17" height="18" class="none k"/>
+<path d="M17 436L28 424" class="lq"/>
+<rect x="31" y="421" width="17" height="18" class="none k"/>
+<path d="M34 436L45 424" class="lq"/>
+<rect x="48" y="421" width="17" height="18" class="none k"/>
+<path d="M51 436L62 424" class="lq"/>
+<rect x="65" y="421" width="17" height="18" class="none k"/>
+<path d="M68 436L79 424" class="lq"/>
+<rect x="82" y="421" width="17" height="18" class="none k"/>
+<path d="M85 436L96 424" class="lq"/>
+<rect x="99" y="421" width="17" height="18" class="none k"/>
+<path d="M102 436L113 424" class="lq"/>
+<rect x="116" y="421" width="17" height="18" class="none k"/>
+<path d="M119 436L130 424" class="lq"/>
+<rect x="133" y="421" width="17" height="18" class="none k"/>
+<path d="M136 436L147 424" class="lq"/>
+<rect x="150" y="421" width="17" height="18" class="none k"/>
+<path d="M153 436L164 424" class="lq"/>
+<rect x="167" y="421" width="17" height="18" class="none k"/>
+<path d="M170 436L181 424" class="lq"/>
+<rect x="184" y="421" width="17" height="18" class="none k"/>
+<path d="M187 436L198 424" class="lq"/>
+<rect x="201" y="421" width="17" height="18" class="none k"/>
+<path d="M204 436L215 424" class="lq"/>
+<rect x="218" y="421" width="17" height="18" class="none k"/>
+<path d="M221 436L232 424" class="lq"/>
+<rect x="235" y="421" width="17" height="18" class="none k"/>
+<path d="M238 436L249 424" class="lq"/>
+<rect x="252" y="421" width="17" height="18" class="none k"/>
+<path d="M255 436L266 424" class="lq"/>
+<rect x="269" y="421" width="17" height="18" class="none k"/>
+<path d="M272 436L283 424" class="lq"/>
+<rect x="286" y="421" width="17" height="18" class="none k"/>
+<path d="M289 436L300 424" class="lq"/>
+<rect x="303" y="421" width="17" height="18" class="none k"/>
+<path d="M306 436L317 424" class="lq"/>
+<rect x="320" y="421" width="17" height="18" class="none k"/>
+<path d="M323 436L334 424" class="lq"/>
+<rect x="337" y="421" width="17" height="18" class="none k"/>
+<path d="M340 436L351 424" class="lq"/>
+<rect x="354" y="421" width="17" height="18" class="none k"/>
+<path d="M357 436L368 424" class="lq"/>
+<rect x="371" y="421" width="17" height="18" class="none k"/>
+<path d="M374 436L385 424" class="lq"/>
+<rect x="388" y="421" width="17" height="18" class="none k"/>
+<path d="M391 436L402 424" class="lq"/>
+<rect x="405" y="421" width="17" height="18" class="none k"/>
+<path d="M408 436L419 424" class="lq"/>
+<rect x="422" y="421" width="17" height="18" class="none k"/>
+<path d="M425 436L436 424" class="lq"/>
+<rect x="439" y="421" width="17" height="18" class="none k"/>
+<path d="M442 436L453 424" class="lq"/>
+<rect x="456" y="421" width="17" height="18" class="none k"/>
+<path d="M459 436L470 424" class="lq"/>
+<rect x="473" y="421" width="17" height="18" class="none k"/>
+<path d="M476 436L487 424" class="lq"/>
+<rect x="490" y="421" width="17" height="18" class="none k"/>
+<path d="M493 436L504 424" class="lq"/>
+<rect x="507" y="421" width="17" height="18" class="none k"/>
+<path d="M510 436L521 424" class="lq"/>
+<rect x="524" y="421" width="17" height="18" class="none k"/>
+<path d="M527 436L538 424" class="lq"/>
+<rect x="541" y="421" width="17" height="18" class="none k"/>
+<path d="M544 436L555 424" class="lq"/>
+<rect x="558" y="421" width="17" height="18" class="none k"/>
+<path d="M561 436L572 424" class="lq"/>
+<rect x="575" y="421" width="17" height="18" class="none k"/>
+<path d="M578 436L589 424" class="lq"/>
+<rect x="592" y="421" width="17" height="18" class="none k"/>
+<path d="M595 436L606 424" class="lq"/>
+<rect x="609" y="421" width="17" height="18" class="none k"/>
+<path d="M612 436L623 424" class="lq"/>
+<rect x="626" y="421" width="17" height="18" class="none k"/>
+<path d="M629 436L640 424" class="lq"/>
+<rect x="643" y="421" width="17" height="18" class="none k"/>
+<path d="M646 436L657 424" class="lq"/>
+<rect x="660" y="421" width="17" height="18" class="none k"/>
+<path d="M663 436L674 424" class="lq"/>
+<rect x="677" y="421" width="17" height="18" class="none k"/>
+<text x="685.5" y="433.5" class="s" text-anchor="middle">0</text>
+<rect x="694" y="421" width="17" height="18" class="none k"/>
+<text x="702.5" y="433.5" class="s" text-anchor="middle">0</text>
+<rect x="711" y="421" width="17" height="18" class="none k"/>
+<text x="719.5" y="433.5" class="s" text-anchor="middle">0</text>
+<text x="736" y="434" class="s">NOPXM</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="746" height="238" viewBox="0 0 746 238" role="img" aria-label="A bad read of the host: from columns 0 to 3 the bus error goes back to the firmware&#x27;s thread that made the read, where it costs the dispatch or halts the firmware; columns 4 to 7 answer 0">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="m"/></marker></defs>
+<rect width="746" height="238" class="paper" rx="4"/>
+<text x="80" y="24" class="t w" text-anchor="middle">host</text>
+<text x="256" y="24" class="t w" text-anchor="middle">NPU&#x27;s processor</text>
+<text x="632" y="24" class="t w" text-anchor="middle">array</text>
+<rect x="174" y="34" width="164" height="162" class="none k"/>
+<rect x="14" y="56" width="132" height="34" class="none k"/>
+<text x="80" y="77" class="t" text-anchor="middle">transaction</text>
+<path d="M146 73L185 73" class="l" marker-end="url(#arrow)"/>
+<rect x="186" y="48" width="140" height="58" class="paper k"/>
+<text x="256" y="66" class="t" text-anchor="middle">context&#x27;s thread</text>
+<rect x="196" y="76" width="120" height="22" class="e k"/>
+<text x="256" y="91" class="t" text-anchor="middle">dispatch lost</text>
+<path d="M326 62L531 62" class="l" marker-end="url(#arrow)"/>
+<text x="429" y="57" class="t s" text-anchor="middle">bad read</text>
+<path d="M532 87L317 87" class="l" marker-end="url(#arrow)"/>
+<text x="429" y="82" class="t s" text-anchor="middle">bus error</text>
+<rect x="14" y="134" width="132" height="34" class="none k"/>
+<text x="80" y="155" class="t" text-anchor="middle">driver&#x27;s register read</text>
+<path d="M146 151L185 151" class="l" marker-end="url(#arrow)"/>
+<rect x="186" y="126" width="140" height="58" class="paper k"/>
+<text x="256" y="144" class="t" text-anchor="middle">management thread</text>
+<rect x="196" y="154" width="120" height="22" class="e k"/>
+<text x="256" y="169" class="t" text-anchor="middle">firmware halts</text>
+<path d="M326 140L531 140" class="l" marker-end="url(#arrow)"/>
+<text x="429" y="135" class="t s" text-anchor="middle">bad read</text>
+<path d="M532 165L317 165" class="l" marker-end="url(#arrow)"/>
+<text x="429" y="160" class="t s" text-anchor="middle">bus error</text>
+<rect x="532" y="40" width="25" height="24" class="e k"/>
+<rect x="557" y="40" width="25" height="24" class="e k"/>
+<rect x="582" y="40" width="25" height="24" class="e k"/>
+<rect x="607" y="40" width="25" height="24" class="e k"/>
+<rect x="632" y="40" width="25" height="24" class="h k"/>
+<rect x="657" y="40" width="25" height="24" class="h k"/>
+<rect x="682" y="40" width="25" height="24" class="h k"/>
+<rect x="707" y="40" width="25" height="24" class="h k"/>
+<rect x="532" y="64" width="25" height="24" class="e k"/>
+<rect x="557" y="64" width="25" height="24" class="e k"/>
+<rect x="582" y="64" width="25" height="24" class="e k"/>
+<rect x="607" y="64" width="25" height="24" class="e k"/>
+<rect x="632" y="64" width="25" height="24" class="h k"/>
+<rect x="657" y="64" width="25" height="24" class="h k"/>
+<rect x="682" y="64" width="25" height="24" class="h k"/>
+<rect x="707" y="64" width="25" height="24" class="h k"/>
+<rect x="532" y="88" width="25" height="24" class="e k"/>
+<rect x="557" y="88" width="25" height="24" class="e k"/>
+<rect x="582" y="88" width="25" height="24" class="e k"/>
+<rect x="607" y="88" width="25" height="24" class="e k"/>
+<rect x="632" y="88" width="25" height="24" class="h k"/>
+<rect x="657" y="88" width="25" height="24" class="h k"/>
+<rect x="682" y="88" width="25" height="24" class="h k"/>
+<rect x="707" y="88" width="25" height="24" class="h k"/>
+<rect x="532" y="112" width="25" height="24" class="e k"/>
+<rect x="557" y="112" width="25" height="24" class="e k"/>
+<rect x="582" y="112" width="25" height="24" class="e k"/>
+<rect x="607" y="112" width="25" height="24" class="e k"/>
+<rect x="632" y="112" width="25" height="24" class="h k"/>
+<rect x="657" y="112" width="25" height="24" class="h k"/>
+<rect x="682" y="112" width="25" height="24" class="h k"/>
+<rect x="707" y="112" width="25" height="24" class="h k"/>
+<rect x="532" y="136" width="25" height="24" class="e k"/>
+<rect x="557" y="136" width="25" height="24" class="e k"/>
+<rect x="582" y="136" width="25" height="24" class="e k"/>
+<rect x="607" y="136" width="25" height="24" class="e k"/>
+<rect x="632" y="136" width="25" height="24" class="h k"/>
+<rect x="657" y="136" width="25" height="24" class="h k"/>
+<rect x="682" y="136" width="25" height="24" class="h k"/>
+<rect x="707" y="136" width="25" height="24" class="h k"/>
+<rect x="532" y="160" width="25" height="24" class="e k"/>
+<rect x="557" y="160" width="25" height="24" class="e k"/>
+<rect x="582" y="160" width="25" height="24" class="e k"/>
+<rect x="607" y="160" width="25" height="24" class="e k"/>
+<rect x="632" y="160" width="25" height="24" class="h k"/>
+<rect x="657" y="160" width="25" height="24" class="h k"/>
+<rect x="682" y="160" width="25" height="24" class="h k"/>
+<rect x="707" y="160" width="25" height="24" class="h k"/>
+<text x="544.5" y="197" class="s q" text-anchor="middle">0</text>
+<text x="569.5" y="197" class="s q" text-anchor="middle">1</text>
+<text x="594.5" y="197" class="s q" text-anchor="middle">2</text>
+<text x="619.5" y="197" class="s q" text-anchor="middle">3</text>
+<text x="644.5" y="197" class="s q" text-anchor="middle">4</text>
+<text x="669.5" y="197" class="s q" text-anchor="middle">5</text>
+<text x="694.5" y="197" class="s q" text-anchor="middle">6</text>
+<text x="719.5" y="197" class="s q" text-anchor="middle">7</text>
+<text x="524" y="197" class="t s q" text-anchor="end">column</text>
+<path d="M533 217V223M629 217V223M533 220H629" class="lq"/>
+<text x="581" y="215" class="t s" text-anchor="middle">bus error</text>
+<path d="M635 217V223M731 217V223M635 220H731" class="lq"/>
+<text x="683" y="215" class="t s" text-anchor="middle">reads 0</text>
+</svg>

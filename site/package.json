@@ -1,0 +1,29 @@
+{
+  "name": "aie2p-isa-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist --silent && node scripts/sizes.mjs",
+    "pdf": "node scripts/pdf.mjs && node scripts/sizes.mjs",
+    "check": "node scripts/check.mjs",
+    "test:search": "node scripts/test-search.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "github-slugger": "^2.0.0",
+    "marked": "^18.4.4",
+    "pagefind": "^1.6.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "axe-core": "^4.14.1",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.66.1"
+  }
+}

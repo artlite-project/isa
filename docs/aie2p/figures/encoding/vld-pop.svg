@@ -1,0 +1,1287 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="524.4" height="918" viewBox="0 0 524.4 918" role="img" aria-label="Bit by bit, the encoding of each form of vlda.pop.512, vlda.pop.512.2d, vlda.pop.512.3d, vlda.pop.544, vlda.pop.544.2d, vlda.pop.544.3d, vlda.pop.576, vlda.pop.576.2d, vlda.pop.576.3d, vlda.pop.640, vlda.pop.640.2d, vlda.pop.640.3d, vlda.pop.704, vlda.pop.704.2d, vlda.pop.704.3d, vldb.pop.512, vldb.pop.512.2d, vldb.pop.512.3d, vldb.pop.544, vldb.pop.544.2d, vldb.pop.544.3d, vldb.pop.576, vldb.pop.576.2d, vldb.pop.576.3d, vldb.pop.640, vldb.pop.640.2d, vldb.pop.640.3d, vldb.pop.704, vldb.pop.704.2d, vldb.pop.704.3d">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<rect width="524.4" height="918" class="paper" rx="4"/>
+<text x="14" y="20" class="t s q">slot lda</text>
+<text x="345.5" y="32" class="xs q" text-anchor="middle">0</text>
+<text x="328.5" y="32" class="xs q" text-anchor="middle">1</text>
+<text x="311.5" y="32" class="xs q" text-anchor="middle">2</text>
+<text x="294.5" y="32" class="xs q" text-anchor="middle">3</text>
+<text x="277.5" y="32" class="xs q" text-anchor="middle">4</text>
+<text x="260.5" y="32" class="xs q" text-anchor="middle">5</text>
+<text x="243.5" y="32" class="xs q" text-anchor="middle">6</text>
+<text x="226.5" y="32" class="xs q" text-anchor="middle">7</text>
+<text x="209.5" y="32" class="xs q" text-anchor="middle">8</text>
+<text x="192.5" y="32" class="xs q" text-anchor="middle">9</text>
+<text x="175.5" y="32" class="xs q" text-anchor="middle">10</text>
+<text x="158.5" y="32" class="xs q" text-anchor="middle">11</text>
+<text x="141.5" y="32" class="xs q" text-anchor="middle">12</text>
+<text x="124.5" y="32" class="xs q" text-anchor="middle">13</text>
+<text x="107.5" y="32" class="xs q" text-anchor="middle">14</text>
+<text x="90.5" y="32" class="xs q" text-anchor="middle">15</text>
+<text x="73.5" y="32" class="xs q" text-anchor="middle">16</text>
+<text x="56.5" y="32" class="xs q" text-anchor="middle">17</text>
+<text x="39.5" y="32" class="xs q" text-anchor="middle">18</text>
+<text x="22.5" y="32" class="xs q" text-anchor="middle">19</text>
+<rect x="14" y="36" width="17" height="18" class="none k"/>
+<text x="22.5" y="48.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="36" width="17" height="18" class="none k"/>
+<text x="39.5" y="48.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="36" width="17" height="18" class="a k"/>
+<text x="56.5" y="47.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="36" width="51" height="18" class="b k"/>
+<text x="90.5" y="48.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="36" width="17" height="18" class="none k"/>
+<text x="124.5" y="48.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="36" width="17" height="18" class="none k"/>
+<text x="141.5" y="48.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="36" width="17" height="18" class="none k"/>
+<text x="158.5" y="48.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="36" width="68" height="18" class="c k"/>
+<text x="201" y="48.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="36" width="17" height="18" class="none k"/>
+<text x="243.5" y="48.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="36" width="17" height="18" class="none k"/>
+<text x="260.5" y="48.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="36" width="17" height="18" class="none k"/>
+<text x="277.5" y="48.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="36" width="17" height="18" class="none k"/>
+<text x="294.5" y="48.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="36" width="17" height="18" class="none k"/>
+<text x="311.5" y="48.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="36" width="17" height="18" class="none k"/>
+<text x="328.5" y="48.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="36" width="17" height="18" class="none k"/>
+<text x="345.5" y="48.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="49" class="s">VLDA_POP_512_2D</text>
+<rect x="14" y="57" width="17" height="18" class="none k"/>
+<text x="22.5" y="69.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="57" width="17" height="18" class="none k"/>
+<text x="39.5" y="69.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="57" width="17" height="18" class="a k"/>
+<text x="56.5" y="68.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="57" width="17" height="18" class="none k"/>
+<path d="M68 72L79 60" class="lq"/>
+<rect x="82" y="57" width="34" height="18" class="b k"/>
+<text x="99" y="69.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="57" width="17" height="18" class="none k"/>
+<text x="124.5" y="69.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="57" width="17" height="18" class="none k"/>
+<text x="141.5" y="69.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="57" width="17" height="18" class="none k"/>
+<text x="158.5" y="69.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="57" width="68" height="18" class="c k"/>
+<text x="201" y="69.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="57" width="17" height="18" class="none k"/>
+<text x="243.5" y="69.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="57" width="17" height="18" class="none k"/>
+<text x="260.5" y="69.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="57" width="17" height="18" class="none k"/>
+<text x="277.5" y="69.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="57" width="17" height="18" class="none k"/>
+<text x="294.5" y="69.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="57" width="17" height="18" class="none k"/>
+<text x="311.5" y="69.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="57" width="17" height="18" class="none k"/>
+<text x="328.5" y="69.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="57" width="17" height="18" class="none k"/>
+<text x="345.5" y="69.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="70" class="s">VLDA_POP_512_3D</text>
+<rect x="14" y="78" width="17" height="18" class="none k"/>
+<text x="22.5" y="90.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="78" width="17" height="18" class="none k"/>
+<text x="39.5" y="90.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="78" width="17" height="18" class="a k"/>
+<text x="56.5" y="89.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="78" width="51" height="18" class="b k"/>
+<text x="90.5" y="90.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="78" width="17" height="18" class="none k"/>
+<text x="124.5" y="90.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="78" width="17" height="18" class="none k"/>
+<text x="141.5" y="90.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="78" width="17" height="18" class="none k"/>
+<text x="158.5" y="90.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="78" width="68" height="18" class="c k"/>
+<text x="201" y="90.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="78" width="17" height="18" class="none k"/>
+<text x="243.5" y="90.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="78" width="17" height="18" class="none k"/>
+<text x="260.5" y="90.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="78" width="17" height="18" class="none k"/>
+<text x="277.5" y="90.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="78" width="17" height="18" class="none k"/>
+<text x="294.5" y="90.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="78" width="17" height="18" class="none k"/>
+<text x="311.5" y="90.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="78" width="17" height="18" class="none k"/>
+<text x="328.5" y="90.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="78" width="17" height="18" class="none k"/>
+<text x="345.5" y="90.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="91" class="s">VLDA_POP_512_fifo_1d_pop</text>
+<rect x="14" y="99" width="17" height="18" class="none k"/>
+<text x="22.5" y="111.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="99" width="17" height="18" class="none k"/>
+<text x="39.5" y="111.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="99" width="17" height="18" class="a k"/>
+<text x="56.5" y="110.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="99" width="17" height="18" class="none k"/>
+<path d="M68 114L79 102" class="lq"/>
+<rect x="82" y="99" width="17" height="18" class="none k"/>
+<path d="M85 114L96 102" class="lq"/>
+<rect x="99" y="99" width="17" height="18" class="none k"/>
+<path d="M102 114L113 102" class="lq"/>
+<rect x="116" y="99" width="17" height="18" class="none k"/>
+<text x="124.5" y="111.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="99" width="17" height="18" class="none k"/>
+<text x="141.5" y="111.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="99" width="17" height="18" class="none k"/>
+<text x="158.5" y="111.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="99" width="68" height="18" class="c k"/>
+<text x="201" y="111.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="99" width="17" height="18" class="none k"/>
+<text x="243.5" y="111.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="99" width="17" height="18" class="none k"/>
+<text x="260.5" y="111.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="99" width="17" height="18" class="none k"/>
+<text x="277.5" y="111.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="99" width="17" height="18" class="none k"/>
+<text x="294.5" y="111.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="99" width="17" height="18" class="none k"/>
+<text x="311.5" y="111.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="99" width="17" height="18" class="none k"/>
+<text x="328.5" y="111.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="99" width="17" height="18" class="none k"/>
+<text x="345.5" y="111.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="112" class="s">VLDA_POP_512_normal_pop</text>
+<rect x="14" y="120" width="17" height="18" class="none k"/>
+<text x="22.5" y="132.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="120" width="17" height="18" class="none k"/>
+<text x="39.5" y="132.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="120" width="17" height="18" class="a k"/>
+<text x="56.5" y="131.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="120" width="51" height="18" class="b k"/>
+<text x="90.5" y="132.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="120" width="17" height="18" class="none k"/>
+<text x="124.5" y="132.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="120" width="17" height="18" class="none k"/>
+<text x="141.5" y="132.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="120" width="17" height="18" class="none k"/>
+<text x="158.5" y="132.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="120" width="68" height="18" class="c k"/>
+<text x="201" y="132.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="120" width="17" height="18" class="none k"/>
+<text x="243.5" y="132.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="120" width="17" height="18" class="none k"/>
+<text x="260.5" y="132.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="120" width="17" height="18" class="none k"/>
+<text x="277.5" y="132.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="120" width="17" height="18" class="none k"/>
+<text x="294.5" y="132.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="120" width="17" height="18" class="none k"/>
+<text x="311.5" y="132.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="120" width="17" height="18" class="none k"/>
+<text x="328.5" y="132.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="120" width="17" height="18" class="none k"/>
+<text x="345.5" y="132.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="133" class="s">VLDA_POP_544_2D</text>
+<rect x="14" y="141" width="17" height="18" class="none k"/>
+<text x="22.5" y="153.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="141" width="17" height="18" class="none k"/>
+<text x="39.5" y="153.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="141" width="17" height="18" class="a k"/>
+<text x="56.5" y="152.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="141" width="17" height="18" class="none k"/>
+<path d="M68 156L79 144" class="lq"/>
+<rect x="82" y="141" width="34" height="18" class="b k"/>
+<text x="99" y="153.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="141" width="17" height="18" class="none k"/>
+<text x="124.5" y="153.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="141" width="17" height="18" class="none k"/>
+<text x="141.5" y="153.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="141" width="17" height="18" class="none k"/>
+<text x="158.5" y="153.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="141" width="68" height="18" class="c k"/>
+<text x="201" y="153.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="141" width="17" height="18" class="none k"/>
+<text x="243.5" y="153.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="141" width="17" height="18" class="none k"/>
+<text x="260.5" y="153.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="141" width="17" height="18" class="none k"/>
+<text x="277.5" y="153.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="141" width="17" height="18" class="none k"/>
+<text x="294.5" y="153.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="141" width="17" height="18" class="none k"/>
+<text x="311.5" y="153.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="141" width="17" height="18" class="none k"/>
+<text x="328.5" y="153.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="141" width="17" height="18" class="none k"/>
+<text x="345.5" y="153.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="154" class="s">VLDA_POP_544_3D</text>
+<rect x="14" y="162" width="17" height="18" class="none k"/>
+<text x="22.5" y="174.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="162" width="17" height="18" class="none k"/>
+<text x="39.5" y="174.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="162" width="17" height="18" class="a k"/>
+<text x="56.5" y="173.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="162" width="51" height="18" class="b k"/>
+<text x="90.5" y="174.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="162" width="17" height="18" class="none k"/>
+<text x="124.5" y="174.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="162" width="17" height="18" class="none k"/>
+<text x="141.5" y="174.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="162" width="17" height="18" class="none k"/>
+<text x="158.5" y="174.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="162" width="68" height="18" class="c k"/>
+<text x="201" y="174.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="162" width="17" height="18" class="none k"/>
+<text x="243.5" y="174.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="162" width="17" height="18" class="none k"/>
+<text x="260.5" y="174.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="162" width="17" height="18" class="none k"/>
+<text x="277.5" y="174.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="162" width="17" height="18" class="none k"/>
+<text x="294.5" y="174.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="162" width="17" height="18" class="none k"/>
+<text x="311.5" y="174.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="162" width="17" height="18" class="none k"/>
+<text x="328.5" y="174.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="162" width="17" height="18" class="none k"/>
+<text x="345.5" y="174.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="175" class="s">VLDA_POP_544_fifo_1d_pop</text>
+<rect x="14" y="183" width="17" height="18" class="none k"/>
+<text x="22.5" y="195.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="183" width="17" height="18" class="none k"/>
+<text x="39.5" y="195.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="183" width="17" height="18" class="a k"/>
+<text x="56.5" y="194.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="183" width="17" height="18" class="none k"/>
+<path d="M68 198L79 186" class="lq"/>
+<rect x="82" y="183" width="17" height="18" class="none k"/>
+<path d="M85 198L96 186" class="lq"/>
+<rect x="99" y="183" width="17" height="18" class="none k"/>
+<path d="M102 198L113 186" class="lq"/>
+<rect x="116" y="183" width="17" height="18" class="none k"/>
+<text x="124.5" y="195.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="183" width="17" height="18" class="none k"/>
+<text x="141.5" y="195.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="183" width="17" height="18" class="none k"/>
+<text x="158.5" y="195.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="183" width="68" height="18" class="c k"/>
+<text x="201" y="195.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="183" width="17" height="18" class="none k"/>
+<text x="243.5" y="195.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="183" width="17" height="18" class="none k"/>
+<text x="260.5" y="195.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="183" width="17" height="18" class="none k"/>
+<text x="277.5" y="195.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="183" width="17" height="18" class="none k"/>
+<text x="294.5" y="195.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="183" width="17" height="18" class="none k"/>
+<text x="311.5" y="195.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="183" width="17" height="18" class="none k"/>
+<text x="328.5" y="195.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="183" width="17" height="18" class="none k"/>
+<text x="345.5" y="195.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="196" class="s">VLDA_POP_544_normal_pop</text>
+<rect x="14" y="204" width="17" height="18" class="none k"/>
+<text x="22.5" y="216.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="204" width="17" height="18" class="none k"/>
+<text x="39.5" y="216.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="204" width="17" height="18" class="a k"/>
+<text x="56.5" y="215.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="204" width="51" height="18" class="b k"/>
+<text x="90.5" y="216.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="204" width="17" height="18" class="none k"/>
+<text x="124.5" y="216.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="204" width="17" height="18" class="none k"/>
+<text x="141.5" y="216.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="204" width="17" height="18" class="none k"/>
+<text x="158.5" y="216.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="204" width="68" height="18" class="c k"/>
+<text x="201" y="216.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="204" width="17" height="18" class="none k"/>
+<text x="243.5" y="216.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="204" width="17" height="18" class="none k"/>
+<text x="260.5" y="216.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="204" width="17" height="18" class="none k"/>
+<text x="277.5" y="216.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="204" width="17" height="18" class="none k"/>
+<text x="294.5" y="216.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="204" width="17" height="18" class="none k"/>
+<text x="311.5" y="216.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="204" width="17" height="18" class="none k"/>
+<text x="328.5" y="216.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="204" width="17" height="18" class="none k"/>
+<text x="345.5" y="216.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="217" class="s">VLDA_POP_576_2D</text>
+<rect x="14" y="225" width="17" height="18" class="none k"/>
+<text x="22.5" y="237.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="225" width="17" height="18" class="none k"/>
+<text x="39.5" y="237.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="225" width="17" height="18" class="a k"/>
+<text x="56.5" y="236.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="225" width="17" height="18" class="none k"/>
+<path d="M68 240L79 228" class="lq"/>
+<rect x="82" y="225" width="34" height="18" class="b k"/>
+<text x="99" y="237.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="225" width="17" height="18" class="none k"/>
+<text x="124.5" y="237.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="225" width="17" height="18" class="none k"/>
+<text x="141.5" y="237.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="225" width="17" height="18" class="none k"/>
+<text x="158.5" y="237.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="225" width="68" height="18" class="c k"/>
+<text x="201" y="237.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="225" width="17" height="18" class="none k"/>
+<text x="243.5" y="237.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="225" width="17" height="18" class="none k"/>
+<text x="260.5" y="237.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="225" width="17" height="18" class="none k"/>
+<text x="277.5" y="237.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="225" width="17" height="18" class="none k"/>
+<text x="294.5" y="237.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="225" width="17" height="18" class="none k"/>
+<text x="311.5" y="237.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="225" width="17" height="18" class="none k"/>
+<text x="328.5" y="237.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="225" width="17" height="18" class="none k"/>
+<text x="345.5" y="237.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="238" class="s">VLDA_POP_576_3D</text>
+<rect x="14" y="246" width="17" height="18" class="none k"/>
+<text x="22.5" y="258.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="246" width="17" height="18" class="none k"/>
+<text x="39.5" y="258.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="246" width="17" height="18" class="a k"/>
+<text x="56.5" y="257.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="246" width="51" height="18" class="b k"/>
+<text x="90.5" y="258.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="246" width="17" height="18" class="none k"/>
+<text x="124.5" y="258.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="246" width="17" height="18" class="none k"/>
+<text x="141.5" y="258.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="246" width="17" height="18" class="none k"/>
+<text x="158.5" y="258.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="246" width="68" height="18" class="c k"/>
+<text x="201" y="258.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="246" width="17" height="18" class="none k"/>
+<text x="243.5" y="258.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="246" width="17" height="18" class="none k"/>
+<text x="260.5" y="258.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="246" width="17" height="18" class="none k"/>
+<text x="277.5" y="258.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="246" width="17" height="18" class="none k"/>
+<text x="294.5" y="258.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="246" width="17" height="18" class="none k"/>
+<text x="311.5" y="258.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="246" width="17" height="18" class="none k"/>
+<text x="328.5" y="258.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="246" width="17" height="18" class="none k"/>
+<text x="345.5" y="258.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="259" class="s">VLDA_POP_576_fifo_1d_pop</text>
+<rect x="14" y="267" width="17" height="18" class="none k"/>
+<text x="22.5" y="279.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="267" width="17" height="18" class="none k"/>
+<text x="39.5" y="279.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="267" width="17" height="18" class="a k"/>
+<text x="56.5" y="278.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="267" width="17" height="18" class="none k"/>
+<path d="M68 282L79 270" class="lq"/>
+<rect x="82" y="267" width="17" height="18" class="none k"/>
+<path d="M85 282L96 270" class="lq"/>
+<rect x="99" y="267" width="17" height="18" class="none k"/>
+<path d="M102 282L113 270" class="lq"/>
+<rect x="116" y="267" width="17" height="18" class="none k"/>
+<text x="124.5" y="279.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="267" width="17" height="18" class="none k"/>
+<text x="141.5" y="279.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="267" width="17" height="18" class="none k"/>
+<text x="158.5" y="279.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="267" width="68" height="18" class="c k"/>
+<text x="201" y="279.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="267" width="17" height="18" class="none k"/>
+<text x="243.5" y="279.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="267" width="17" height="18" class="none k"/>
+<text x="260.5" y="279.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="267" width="17" height="18" class="none k"/>
+<text x="277.5" y="279.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="267" width="17" height="18" class="none k"/>
+<text x="294.5" y="279.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="267" width="17" height="18" class="none k"/>
+<text x="311.5" y="279.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="267" width="17" height="18" class="none k"/>
+<text x="328.5" y="279.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="267" width="17" height="18" class="none k"/>
+<text x="345.5" y="279.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="280" class="s">VLDA_POP_576_normal_pop</text>
+<rect x="14" y="288" width="17" height="18" class="none k"/>
+<text x="22.5" y="300.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="288" width="17" height="18" class="none k"/>
+<text x="39.5" y="300.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="288" width="17" height="18" class="a k"/>
+<text x="56.5" y="299.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="288" width="51" height="18" class="b k"/>
+<text x="90.5" y="300.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="288" width="17" height="18" class="none k"/>
+<text x="124.5" y="300.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="288" width="17" height="18" class="none k"/>
+<text x="141.5" y="300.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="288" width="17" height="18" class="none k"/>
+<text x="158.5" y="300.5" class="s" text-anchor="middle">1</text>
+<rect x="167" y="288" width="34" height="18" class="c k"/>
+<text x="184" y="300.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="288" width="17" height="18" class="none k"/>
+<path d="M204 303L215 291" class="lq"/>
+<rect x="218" y="288" width="17" height="18" class="none k"/>
+<path d="M221 303L232 291" class="lq"/>
+<rect x="235" y="288" width="17" height="18" class="none k"/>
+<text x="243.5" y="300.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="288" width="17" height="18" class="none k"/>
+<text x="260.5" y="300.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="288" width="17" height="18" class="none k"/>
+<text x="277.5" y="300.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="288" width="17" height="18" class="none k"/>
+<text x="294.5" y="300.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="288" width="17" height="18" class="none k"/>
+<text x="311.5" y="300.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="288" width="17" height="18" class="none k"/>
+<text x="328.5" y="300.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="288" width="17" height="18" class="none k"/>
+<text x="345.5" y="300.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="301" class="s">VLDA_POP_640_2D</text>
+<rect x="14" y="309" width="17" height="18" class="none k"/>
+<text x="22.5" y="321.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="309" width="17" height="18" class="none k"/>
+<text x="39.5" y="321.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="309" width="17" height="18" class="a k"/>
+<text x="56.5" y="320.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="309" width="17" height="18" class="none k"/>
+<path d="M68 324L79 312" class="lq"/>
+<rect x="82" y="309" width="34" height="18" class="b k"/>
+<text x="99" y="321.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="309" width="17" height="18" class="none k"/>
+<text x="124.5" y="321.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="309" width="17" height="18" class="none k"/>
+<text x="141.5" y="321.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="309" width="17" height="18" class="none k"/>
+<text x="158.5" y="321.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="309" width="34" height="18" class="c k"/>
+<text x="184" y="321.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="309" width="17" height="18" class="none k"/>
+<path d="M204 324L215 312" class="lq"/>
+<rect x="218" y="309" width="17" height="18" class="none k"/>
+<path d="M221 324L232 312" class="lq"/>
+<rect x="235" y="309" width="17" height="18" class="none k"/>
+<text x="243.5" y="321.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="309" width="17" height="18" class="none k"/>
+<text x="260.5" y="321.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="309" width="17" height="18" class="none k"/>
+<text x="277.5" y="321.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="309" width="17" height="18" class="none k"/>
+<text x="294.5" y="321.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="309" width="17" height="18" class="none k"/>
+<text x="311.5" y="321.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="309" width="17" height="18" class="none k"/>
+<text x="328.5" y="321.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="309" width="17" height="18" class="none k"/>
+<text x="345.5" y="321.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="322" class="s">VLDA_POP_640_3D</text>
+<rect x="14" y="330" width="17" height="18" class="none k"/>
+<text x="22.5" y="342.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="330" width="17" height="18" class="none k"/>
+<text x="39.5" y="342.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="330" width="17" height="18" class="a k"/>
+<text x="56.5" y="341.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="330" width="51" height="18" class="b k"/>
+<text x="90.5" y="342.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="330" width="17" height="18" class="none k"/>
+<text x="124.5" y="342.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="330" width="17" height="18" class="none k"/>
+<text x="141.5" y="342.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="330" width="17" height="18" class="none k"/>
+<text x="158.5" y="342.5" class="s" text-anchor="middle">1</text>
+<rect x="167" y="330" width="34" height="18" class="c k"/>
+<text x="184" y="342.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="330" width="17" height="18" class="none k"/>
+<path d="M204 345L215 333" class="lq"/>
+<rect x="218" y="330" width="17" height="18" class="none k"/>
+<path d="M221 345L232 333" class="lq"/>
+<rect x="235" y="330" width="17" height="18" class="none k"/>
+<text x="243.5" y="342.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="330" width="17" height="18" class="none k"/>
+<text x="260.5" y="342.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="330" width="17" height="18" class="none k"/>
+<text x="277.5" y="342.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="330" width="17" height="18" class="none k"/>
+<text x="294.5" y="342.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="330" width="17" height="18" class="none k"/>
+<text x="311.5" y="342.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="330" width="17" height="18" class="none k"/>
+<text x="328.5" y="342.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="330" width="17" height="18" class="none k"/>
+<text x="345.5" y="342.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="343" class="s">VLDA_POP_640_fifo_1d_pop</text>
+<rect x="14" y="351" width="17" height="18" class="none k"/>
+<text x="22.5" y="363.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="351" width="17" height="18" class="none k"/>
+<text x="39.5" y="363.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="351" width="17" height="18" class="a k"/>
+<text x="56.5" y="362.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="351" width="17" height="18" class="none k"/>
+<path d="M68 366L79 354" class="lq"/>
+<rect x="82" y="351" width="17" height="18" class="none k"/>
+<path d="M85 366L96 354" class="lq"/>
+<rect x="99" y="351" width="17" height="18" class="none k"/>
+<path d="M102 366L113 354" class="lq"/>
+<rect x="116" y="351" width="17" height="18" class="none k"/>
+<text x="124.5" y="363.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="351" width="17" height="18" class="none k"/>
+<text x="141.5" y="363.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="351" width="17" height="18" class="none k"/>
+<text x="158.5" y="363.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="351" width="34" height="18" class="c k"/>
+<text x="184" y="363.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="351" width="17" height="18" class="none k"/>
+<path d="M204 366L215 354" class="lq"/>
+<rect x="218" y="351" width="17" height="18" class="none k"/>
+<path d="M221 366L232 354" class="lq"/>
+<rect x="235" y="351" width="17" height="18" class="none k"/>
+<text x="243.5" y="363.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="351" width="17" height="18" class="none k"/>
+<text x="260.5" y="363.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="351" width="17" height="18" class="none k"/>
+<text x="277.5" y="363.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="351" width="17" height="18" class="none k"/>
+<text x="294.5" y="363.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="351" width="17" height="18" class="none k"/>
+<text x="311.5" y="363.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="351" width="17" height="18" class="none k"/>
+<text x="328.5" y="363.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="351" width="17" height="18" class="none k"/>
+<text x="345.5" y="363.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="364" class="s">VLDA_POP_640_normal_pop</text>
+<rect x="14" y="372" width="17" height="18" class="none k"/>
+<text x="22.5" y="384.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="372" width="17" height="18" class="none k"/>
+<text x="39.5" y="384.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="372" width="17" height="18" class="a k"/>
+<text x="56.5" y="383.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="372" width="51" height="18" class="b k"/>
+<text x="90.5" y="384.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="372" width="17" height="18" class="none k"/>
+<text x="124.5" y="384.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="372" width="17" height="18" class="none k"/>
+<text x="141.5" y="384.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="372" width="17" height="18" class="none k"/>
+<text x="158.5" y="384.5" class="s" text-anchor="middle">1</text>
+<rect x="167" y="372" width="34" height="18" class="c k"/>
+<text x="184" y="384.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="372" width="17" height="18" class="none k"/>
+<path d="M204 387L215 375" class="lq"/>
+<rect x="218" y="372" width="17" height="18" class="none k"/>
+<path d="M221 387L232 375" class="lq"/>
+<rect x="235" y="372" width="17" height="18" class="none k"/>
+<text x="243.5" y="384.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="372" width="17" height="18" class="none k"/>
+<text x="260.5" y="384.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="372" width="17" height="18" class="none k"/>
+<text x="277.5" y="384.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="372" width="17" height="18" class="none k"/>
+<text x="294.5" y="384.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="372" width="17" height="18" class="none k"/>
+<text x="311.5" y="384.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="372" width="17" height="18" class="none k"/>
+<text x="328.5" y="384.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="372" width="17" height="18" class="none k"/>
+<text x="345.5" y="384.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="385" class="s">VLDA_POP_704_2D</text>
+<rect x="14" y="393" width="17" height="18" class="none k"/>
+<text x="22.5" y="405.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="393" width="17" height="18" class="none k"/>
+<text x="39.5" y="405.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="393" width="17" height="18" class="a k"/>
+<text x="56.5" y="404.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="393" width="17" height="18" class="none k"/>
+<path d="M68 408L79 396" class="lq"/>
+<rect x="82" y="393" width="34" height="18" class="b k"/>
+<text x="99" y="405.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="393" width="17" height="18" class="none k"/>
+<text x="124.5" y="405.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="393" width="17" height="18" class="none k"/>
+<text x="141.5" y="405.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="393" width="17" height="18" class="none k"/>
+<text x="158.5" y="405.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="393" width="34" height="18" class="c k"/>
+<text x="184" y="405.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="393" width="17" height="18" class="none k"/>
+<path d="M204 408L215 396" class="lq"/>
+<rect x="218" y="393" width="17" height="18" class="none k"/>
+<path d="M221 408L232 396" class="lq"/>
+<rect x="235" y="393" width="17" height="18" class="none k"/>
+<text x="243.5" y="405.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="393" width="17" height="18" class="none k"/>
+<text x="260.5" y="405.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="393" width="17" height="18" class="none k"/>
+<text x="277.5" y="405.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="393" width="17" height="18" class="none k"/>
+<text x="294.5" y="405.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="393" width="17" height="18" class="none k"/>
+<text x="311.5" y="405.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="393" width="17" height="18" class="none k"/>
+<text x="328.5" y="405.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="393" width="17" height="18" class="none k"/>
+<text x="345.5" y="405.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="406" class="s">VLDA_POP_704_3D</text>
+<rect x="14" y="414" width="17" height="18" class="none k"/>
+<text x="22.5" y="426.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="414" width="17" height="18" class="none k"/>
+<text x="39.5" y="426.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="414" width="17" height="18" class="a k"/>
+<text x="56.5" y="425.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="414" width="51" height="18" class="b k"/>
+<text x="90.5" y="426.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="414" width="17" height="18" class="none k"/>
+<text x="124.5" y="426.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="414" width="17" height="18" class="none k"/>
+<text x="141.5" y="426.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="414" width="17" height="18" class="none k"/>
+<text x="158.5" y="426.5" class="s" text-anchor="middle">1</text>
+<rect x="167" y="414" width="34" height="18" class="c k"/>
+<text x="184" y="426.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="414" width="17" height="18" class="none k"/>
+<path d="M204 429L215 417" class="lq"/>
+<rect x="218" y="414" width="17" height="18" class="none k"/>
+<path d="M221 429L232 417" class="lq"/>
+<rect x="235" y="414" width="17" height="18" class="none k"/>
+<text x="243.5" y="426.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="414" width="17" height="18" class="none k"/>
+<text x="260.5" y="426.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="414" width="17" height="18" class="none k"/>
+<text x="277.5" y="426.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="414" width="17" height="18" class="none k"/>
+<text x="294.5" y="426.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="414" width="17" height="18" class="none k"/>
+<text x="311.5" y="426.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="414" width="17" height="18" class="none k"/>
+<text x="328.5" y="426.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="414" width="17" height="18" class="none k"/>
+<text x="345.5" y="426.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="427" class="s">VLDA_POP_704_fifo_1d_pop</text>
+<rect x="14" y="435" width="17" height="18" class="none k"/>
+<text x="22.5" y="447.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="435" width="17" height="18" class="none k"/>
+<text x="39.5" y="447.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="435" width="17" height="18" class="a k"/>
+<text x="56.5" y="446.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="435" width="17" height="18" class="none k"/>
+<path d="M68 450L79 438" class="lq"/>
+<rect x="82" y="435" width="17" height="18" class="none k"/>
+<path d="M85 450L96 438" class="lq"/>
+<rect x="99" y="435" width="17" height="18" class="none k"/>
+<path d="M102 450L113 438" class="lq"/>
+<rect x="116" y="435" width="17" height="18" class="none k"/>
+<text x="124.5" y="447.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="435" width="17" height="18" class="none k"/>
+<text x="141.5" y="447.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="435" width="17" height="18" class="none k"/>
+<text x="158.5" y="447.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="435" width="34" height="18" class="c k"/>
+<text x="184" y="447.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="435" width="17" height="18" class="none k"/>
+<path d="M204 450L215 438" class="lq"/>
+<rect x="218" y="435" width="17" height="18" class="none k"/>
+<path d="M221 450L232 438" class="lq"/>
+<rect x="235" y="435" width="17" height="18" class="none k"/>
+<text x="243.5" y="447.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="435" width="17" height="18" class="none k"/>
+<text x="260.5" y="447.5" class="s" text-anchor="middle">0</text>
+<rect x="269" y="435" width="17" height="18" class="none k"/>
+<text x="277.5" y="447.5" class="s" text-anchor="middle">1</text>
+<rect x="286" y="435" width="17" height="18" class="none k"/>
+<text x="294.5" y="447.5" class="s" text-anchor="middle">0</text>
+<rect x="303" y="435" width="17" height="18" class="none k"/>
+<text x="311.5" y="447.5" class="s" text-anchor="middle">1</text>
+<rect x="320" y="435" width="17" height="18" class="none k"/>
+<text x="328.5" y="447.5" class="s" text-anchor="middle">1</text>
+<rect x="337" y="435" width="17" height="18" class="none k"/>
+<text x="345.5" y="447.5" class="s" text-anchor="middle">1</text>
+<text x="362" y="448" class="s">VLDA_POP_704_normal_pop</text>
+<text x="14" y="474" class="t s q">slot ldb</text>
+<text x="294.5" y="486" class="xs q" text-anchor="middle">0</text>
+<text x="277.5" y="486" class="xs q" text-anchor="middle">1</text>
+<text x="260.5" y="486" class="xs q" text-anchor="middle">2</text>
+<text x="243.5" y="486" class="xs q" text-anchor="middle">3</text>
+<text x="226.5" y="486" class="xs q" text-anchor="middle">4</text>
+<text x="209.5" y="486" class="xs q" text-anchor="middle">5</text>
+<text x="192.5" y="486" class="xs q" text-anchor="middle">6</text>
+<text x="175.5" y="486" class="xs q" text-anchor="middle">7</text>
+<text x="158.5" y="486" class="xs q" text-anchor="middle">8</text>
+<text x="141.5" y="486" class="xs q" text-anchor="middle">9</text>
+<text x="124.5" y="486" class="xs q" text-anchor="middle">10</text>
+<text x="107.5" y="486" class="xs q" text-anchor="middle">11</text>
+<text x="90.5" y="486" class="xs q" text-anchor="middle">12</text>
+<text x="73.5" y="486" class="xs q" text-anchor="middle">13</text>
+<text x="56.5" y="486" class="xs q" text-anchor="middle">14</text>
+<text x="39.5" y="486" class="xs q" text-anchor="middle">15</text>
+<text x="22.5" y="486" class="xs q" text-anchor="middle">16</text>
+<rect x="14" y="490" width="17" height="18" class="none k"/>
+<text x="22.5" y="502.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="490" width="17" height="18" class="none k"/>
+<text x="39.5" y="502.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="490" width="17" height="18" class="a k"/>
+<text x="56.5" y="501.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="490" width="51" height="18" class="b k"/>
+<text x="90.5" y="502.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="490" width="17" height="18" class="none k"/>
+<text x="124.5" y="502.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="490" width="17" height="18" class="none k"/>
+<text x="141.5" y="502.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="490" width="17" height="18" class="none k"/>
+<text x="158.5" y="502.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="490" width="68" height="18" class="c k"/>
+<text x="201" y="502.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="490" width="17" height="18" class="none k"/>
+<text x="243.5" y="502.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="490" width="17" height="18" class="none k"/>
+<text x="260.5" y="502.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="490" width="17" height="18" class="none k"/>
+<text x="277.5" y="502.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="490" width="17" height="18" class="none k"/>
+<text x="294.5" y="502.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="503" class="s">VLDB_POP_512_2D</text>
+<rect x="14" y="511" width="17" height="18" class="none k"/>
+<text x="22.5" y="523.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="511" width="17" height="18" class="none k"/>
+<text x="39.5" y="523.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="511" width="17" height="18" class="a k"/>
+<text x="56.5" y="522.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="511" width="17" height="18" class="none k"/>
+<path d="M68 526L79 514" class="lq"/>
+<rect x="82" y="511" width="34" height="18" class="b k"/>
+<text x="99" y="523.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="511" width="17" height="18" class="none k"/>
+<text x="124.5" y="523.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="511" width="17" height="18" class="none k"/>
+<text x="141.5" y="523.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="511" width="17" height="18" class="none k"/>
+<text x="158.5" y="523.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="511" width="68" height="18" class="c k"/>
+<text x="201" y="523.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="511" width="17" height="18" class="none k"/>
+<text x="243.5" y="523.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="511" width="17" height="18" class="none k"/>
+<text x="260.5" y="523.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="511" width="17" height="18" class="none k"/>
+<text x="277.5" y="523.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="511" width="17" height="18" class="none k"/>
+<text x="294.5" y="523.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="524" class="s">VLDB_POP_512_3D</text>
+<rect x="14" y="532" width="17" height="18" class="none k"/>
+<text x="22.5" y="544.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="532" width="17" height="18" class="none k"/>
+<text x="39.5" y="544.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="532" width="17" height="18" class="a k"/>
+<text x="56.5" y="543.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="532" width="51" height="18" class="b k"/>
+<text x="90.5" y="544.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="532" width="17" height="18" class="none k"/>
+<text x="124.5" y="544.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="532" width="17" height="18" class="none k"/>
+<text x="141.5" y="544.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="532" width="17" height="18" class="none k"/>
+<text x="158.5" y="544.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="532" width="68" height="18" class="c k"/>
+<text x="201" y="544.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="532" width="17" height="18" class="none k"/>
+<text x="243.5" y="544.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="532" width="17" height="18" class="none k"/>
+<text x="260.5" y="544.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="532" width="17" height="18" class="none k"/>
+<text x="277.5" y="544.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="532" width="17" height="18" class="none k"/>
+<text x="294.5" y="544.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="545" class="s">VLDB_POP_512_fifo_1d_pop</text>
+<rect x="14" y="553" width="17" height="18" class="none k"/>
+<text x="22.5" y="565.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="553" width="17" height="18" class="none k"/>
+<text x="39.5" y="565.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="553" width="17" height="18" class="a k"/>
+<text x="56.5" y="564.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="553" width="17" height="18" class="none k"/>
+<path d="M68 568L79 556" class="lq"/>
+<rect x="82" y="553" width="17" height="18" class="none k"/>
+<path d="M85 568L96 556" class="lq"/>
+<rect x="99" y="553" width="17" height="18" class="none k"/>
+<path d="M102 568L113 556" class="lq"/>
+<rect x="116" y="553" width="17" height="18" class="none k"/>
+<text x="124.5" y="565.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="553" width="17" height="18" class="none k"/>
+<text x="141.5" y="565.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="553" width="17" height="18" class="none k"/>
+<text x="158.5" y="565.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="553" width="68" height="18" class="c k"/>
+<text x="201" y="565.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="553" width="17" height="18" class="none k"/>
+<text x="243.5" y="565.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="553" width="17" height="18" class="none k"/>
+<text x="260.5" y="565.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="553" width="17" height="18" class="none k"/>
+<text x="277.5" y="565.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="553" width="17" height="18" class="none k"/>
+<text x="294.5" y="565.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="566" class="s">VLDB_POP_512_normal_pop</text>
+<rect x="14" y="574" width="17" height="18" class="none k"/>
+<text x="22.5" y="586.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="574" width="17" height="18" class="none k"/>
+<text x="39.5" y="586.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="574" width="17" height="18" class="a k"/>
+<text x="56.5" y="585.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="574" width="51" height="18" class="b k"/>
+<text x="90.5" y="586.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="574" width="17" height="18" class="none k"/>
+<text x="124.5" y="586.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="574" width="17" height="18" class="none k"/>
+<text x="141.5" y="586.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="574" width="17" height="18" class="none k"/>
+<text x="158.5" y="586.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="574" width="68" height="18" class="c k"/>
+<text x="201" y="586.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="574" width="17" height="18" class="none k"/>
+<text x="243.5" y="586.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="574" width="17" height="18" class="none k"/>
+<text x="260.5" y="586.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="574" width="17" height="18" class="none k"/>
+<text x="277.5" y="586.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="574" width="17" height="18" class="none k"/>
+<text x="294.5" y="586.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="587" class="s">VLDB_POP_544_2D</text>
+<rect x="14" y="595" width="17" height="18" class="none k"/>
+<text x="22.5" y="607.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="595" width="17" height="18" class="none k"/>
+<text x="39.5" y="607.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="595" width="17" height="18" class="a k"/>
+<text x="56.5" y="606.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="595" width="17" height="18" class="none k"/>
+<path d="M68 610L79 598" class="lq"/>
+<rect x="82" y="595" width="34" height="18" class="b k"/>
+<text x="99" y="607.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="595" width="17" height="18" class="none k"/>
+<text x="124.5" y="607.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="595" width="17" height="18" class="none k"/>
+<text x="141.5" y="607.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="595" width="17" height="18" class="none k"/>
+<text x="158.5" y="607.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="595" width="68" height="18" class="c k"/>
+<text x="201" y="607.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="595" width="17" height="18" class="none k"/>
+<text x="243.5" y="607.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="595" width="17" height="18" class="none k"/>
+<text x="260.5" y="607.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="595" width="17" height="18" class="none k"/>
+<text x="277.5" y="607.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="595" width="17" height="18" class="none k"/>
+<text x="294.5" y="607.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="608" class="s">VLDB_POP_544_3D</text>
+<rect x="14" y="616" width="17" height="18" class="none k"/>
+<text x="22.5" y="628.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="616" width="17" height="18" class="none k"/>
+<text x="39.5" y="628.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="616" width="17" height="18" class="a k"/>
+<text x="56.5" y="627.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="616" width="51" height="18" class="b k"/>
+<text x="90.5" y="628.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="616" width="17" height="18" class="none k"/>
+<text x="124.5" y="628.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="616" width="17" height="18" class="none k"/>
+<text x="141.5" y="628.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="616" width="17" height="18" class="none k"/>
+<text x="158.5" y="628.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="616" width="68" height="18" class="c k"/>
+<text x="201" y="628.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="616" width="17" height="18" class="none k"/>
+<text x="243.5" y="628.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="616" width="17" height="18" class="none k"/>
+<text x="260.5" y="628.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="616" width="17" height="18" class="none k"/>
+<text x="277.5" y="628.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="616" width="17" height="18" class="none k"/>
+<text x="294.5" y="628.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="629" class="s">VLDB_POP_544_fifo_1d_pop</text>
+<rect x="14" y="637" width="17" height="18" class="none k"/>
+<text x="22.5" y="649.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="637" width="17" height="18" class="none k"/>
+<text x="39.5" y="649.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="637" width="17" height="18" class="a k"/>
+<text x="56.5" y="648.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="637" width="17" height="18" class="none k"/>
+<path d="M68 652L79 640" class="lq"/>
+<rect x="82" y="637" width="17" height="18" class="none k"/>
+<path d="M85 652L96 640" class="lq"/>
+<rect x="99" y="637" width="17" height="18" class="none k"/>
+<path d="M102 652L113 640" class="lq"/>
+<rect x="116" y="637" width="17" height="18" class="none k"/>
+<text x="124.5" y="649.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="637" width="17" height="18" class="none k"/>
+<text x="141.5" y="649.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="637" width="17" height="18" class="none k"/>
+<text x="158.5" y="649.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="637" width="68" height="18" class="c k"/>
+<text x="201" y="649.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="637" width="17" height="18" class="none k"/>
+<text x="243.5" y="649.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="637" width="17" height="18" class="none k"/>
+<text x="260.5" y="649.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="637" width="17" height="18" class="none k"/>
+<text x="277.5" y="649.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="637" width="17" height="18" class="none k"/>
+<text x="294.5" y="649.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="650" class="s">VLDB_POP_544_normal_pop</text>
+<rect x="14" y="658" width="17" height="18" class="none k"/>
+<text x="22.5" y="670.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="658" width="17" height="18" class="none k"/>
+<text x="39.5" y="670.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="658" width="17" height="18" class="a k"/>
+<text x="56.5" y="669.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="658" width="51" height="18" class="b k"/>
+<text x="90.5" y="670.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="658" width="17" height="18" class="none k"/>
+<text x="124.5" y="670.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="658" width="17" height="18" class="none k"/>
+<text x="141.5" y="670.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="658" width="17" height="18" class="none k"/>
+<text x="158.5" y="670.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="658" width="68" height="18" class="c k"/>
+<text x="201" y="670.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="658" width="17" height="18" class="none k"/>
+<text x="243.5" y="670.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="658" width="17" height="18" class="none k"/>
+<text x="260.5" y="670.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="658" width="17" height="18" class="none k"/>
+<text x="277.5" y="670.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="658" width="17" height="18" class="none k"/>
+<text x="294.5" y="670.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="671" class="s">VLDB_POP_576_2D</text>
+<rect x="14" y="679" width="17" height="18" class="none k"/>
+<text x="22.5" y="691.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="679" width="17" height="18" class="none k"/>
+<text x="39.5" y="691.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="679" width="17" height="18" class="a k"/>
+<text x="56.5" y="690.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="679" width="17" height="18" class="none k"/>
+<path d="M68 694L79 682" class="lq"/>
+<rect x="82" y="679" width="34" height="18" class="b k"/>
+<text x="99" y="691.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="679" width="17" height="18" class="none k"/>
+<text x="124.5" y="691.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="679" width="17" height="18" class="none k"/>
+<text x="141.5" y="691.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="679" width="17" height="18" class="none k"/>
+<text x="158.5" y="691.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="679" width="68" height="18" class="c k"/>
+<text x="201" y="691.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="679" width="17" height="18" class="none k"/>
+<text x="243.5" y="691.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="679" width="17" height="18" class="none k"/>
+<text x="260.5" y="691.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="679" width="17" height="18" class="none k"/>
+<text x="277.5" y="691.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="679" width="17" height="18" class="none k"/>
+<text x="294.5" y="691.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="692" class="s">VLDB_POP_576_3D</text>
+<rect x="14" y="700" width="17" height="18" class="none k"/>
+<text x="22.5" y="712.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="700" width="17" height="18" class="none k"/>
+<text x="39.5" y="712.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="700" width="17" height="18" class="a k"/>
+<text x="56.5" y="711.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="700" width="51" height="18" class="b k"/>
+<text x="90.5" y="712.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="700" width="17" height="18" class="none k"/>
+<text x="124.5" y="712.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="700" width="17" height="18" class="none k"/>
+<text x="141.5" y="712.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="700" width="17" height="18" class="none k"/>
+<text x="158.5" y="712.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="700" width="68" height="18" class="c k"/>
+<text x="201" y="712.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="700" width="17" height="18" class="none k"/>
+<text x="243.5" y="712.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="700" width="17" height="18" class="none k"/>
+<text x="260.5" y="712.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="700" width="17" height="18" class="none k"/>
+<text x="277.5" y="712.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="700" width="17" height="18" class="none k"/>
+<text x="294.5" y="712.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="713" class="s">VLDB_POP_576_fifo_1d_pop</text>
+<rect x="14" y="721" width="17" height="18" class="none k"/>
+<text x="22.5" y="733.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="721" width="17" height="18" class="none k"/>
+<text x="39.5" y="733.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="721" width="17" height="18" class="a k"/>
+<text x="56.5" y="732.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="721" width="17" height="18" class="none k"/>
+<path d="M68 736L79 724" class="lq"/>
+<rect x="82" y="721" width="17" height="18" class="none k"/>
+<path d="M85 736L96 724" class="lq"/>
+<rect x="99" y="721" width="17" height="18" class="none k"/>
+<path d="M102 736L113 724" class="lq"/>
+<rect x="116" y="721" width="17" height="18" class="none k"/>
+<text x="124.5" y="733.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="721" width="17" height="18" class="none k"/>
+<text x="141.5" y="733.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="721" width="17" height="18" class="none k"/>
+<text x="158.5" y="733.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="721" width="68" height="18" class="c k"/>
+<text x="201" y="733.5" class="s" text-anchor="middle">dst</text>
+<rect x="235" y="721" width="17" height="18" class="none k"/>
+<text x="243.5" y="733.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="721" width="17" height="18" class="none k"/>
+<text x="260.5" y="733.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="721" width="17" height="18" class="none k"/>
+<text x="277.5" y="733.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="721" width="17" height="18" class="none k"/>
+<text x="294.5" y="733.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="734" class="s">VLDB_POP_576_normal_pop</text>
+<rect x="14" y="742" width="17" height="18" class="none k"/>
+<text x="22.5" y="754.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="742" width="17" height="18" class="none k"/>
+<text x="39.5" y="754.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="742" width="17" height="18" class="a k"/>
+<text x="56.5" y="753.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="742" width="51" height="18" class="b k"/>
+<text x="90.5" y="754.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="742" width="17" height="18" class="none k"/>
+<text x="124.5" y="754.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="742" width="17" height="18" class="none k"/>
+<text x="141.5" y="754.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="742" width="17" height="18" class="none k"/>
+<text x="158.5" y="754.5" class="s" text-anchor="middle">1</text>
+<rect x="167" y="742" width="34" height="18" class="c k"/>
+<text x="184" y="754.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="742" width="17" height="18" class="none k"/>
+<path d="M204 757L215 745" class="lq"/>
+<rect x="218" y="742" width="17" height="18" class="none k"/>
+<path d="M221 757L232 745" class="lq"/>
+<rect x="235" y="742" width="17" height="18" class="none k"/>
+<text x="243.5" y="754.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="742" width="17" height="18" class="none k"/>
+<text x="260.5" y="754.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="742" width="17" height="18" class="none k"/>
+<text x="277.5" y="754.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="742" width="17" height="18" class="none k"/>
+<text x="294.5" y="754.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="755" class="s">VLDB_POP_640_2D</text>
+<rect x="14" y="763" width="17" height="18" class="none k"/>
+<text x="22.5" y="775.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="763" width="17" height="18" class="none k"/>
+<text x="39.5" y="775.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="763" width="17" height="18" class="a k"/>
+<text x="56.5" y="774.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="763" width="17" height="18" class="none k"/>
+<path d="M68 778L79 766" class="lq"/>
+<rect x="82" y="763" width="34" height="18" class="b k"/>
+<text x="99" y="775.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="763" width="17" height="18" class="none k"/>
+<text x="124.5" y="775.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="763" width="17" height="18" class="none k"/>
+<text x="141.5" y="775.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="763" width="17" height="18" class="none k"/>
+<text x="158.5" y="775.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="763" width="34" height="18" class="c k"/>
+<text x="184" y="775.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="763" width="17" height="18" class="none k"/>
+<path d="M204 778L215 766" class="lq"/>
+<rect x="218" y="763" width="17" height="18" class="none k"/>
+<path d="M221 778L232 766" class="lq"/>
+<rect x="235" y="763" width="17" height="18" class="none k"/>
+<text x="243.5" y="775.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="763" width="17" height="18" class="none k"/>
+<text x="260.5" y="775.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="763" width="17" height="18" class="none k"/>
+<text x="277.5" y="775.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="763" width="17" height="18" class="none k"/>
+<text x="294.5" y="775.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="776" class="s">VLDB_POP_640_3D</text>
+<rect x="14" y="784" width="17" height="18" class="none k"/>
+<text x="22.5" y="796.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="784" width="17" height="18" class="none k"/>
+<text x="39.5" y="796.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="784" width="17" height="18" class="a k"/>
+<text x="56.5" y="795.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="784" width="51" height="18" class="b k"/>
+<text x="90.5" y="796.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="784" width="17" height="18" class="none k"/>
+<text x="124.5" y="796.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="784" width="17" height="18" class="none k"/>
+<text x="141.5" y="796.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="784" width="17" height="18" class="none k"/>
+<text x="158.5" y="796.5" class="s" text-anchor="middle">1</text>
+<rect x="167" y="784" width="34" height="18" class="c k"/>
+<text x="184" y="796.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="784" width="17" height="18" class="none k"/>
+<path d="M204 799L215 787" class="lq"/>
+<rect x="218" y="784" width="17" height="18" class="none k"/>
+<path d="M221 799L232 787" class="lq"/>
+<rect x="235" y="784" width="17" height="18" class="none k"/>
+<text x="243.5" y="796.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="784" width="17" height="18" class="none k"/>
+<text x="260.5" y="796.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="784" width="17" height="18" class="none k"/>
+<text x="277.5" y="796.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="784" width="17" height="18" class="none k"/>
+<text x="294.5" y="796.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="797" class="s">VLDB_POP_640_fifo_1d_pop</text>
+<rect x="14" y="805" width="17" height="18" class="none k"/>
+<text x="22.5" y="817.5" class="s" text-anchor="middle">1</text>
+<rect x="31" y="805" width="17" height="18" class="none k"/>
+<text x="39.5" y="817.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="805" width="17" height="18" class="a k"/>
+<text x="56.5" y="816.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="805" width="17" height="18" class="none k"/>
+<path d="M68 820L79 808" class="lq"/>
+<rect x="82" y="805" width="17" height="18" class="none k"/>
+<path d="M85 820L96 808" class="lq"/>
+<rect x="99" y="805" width="17" height="18" class="none k"/>
+<path d="M102 820L113 808" class="lq"/>
+<rect x="116" y="805" width="17" height="18" class="none k"/>
+<text x="124.5" y="817.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="805" width="17" height="18" class="none k"/>
+<text x="141.5" y="817.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="805" width="17" height="18" class="none k"/>
+<text x="158.5" y="817.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="805" width="34" height="18" class="c k"/>
+<text x="184" y="817.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="805" width="17" height="18" class="none k"/>
+<path d="M204 820L215 808" class="lq"/>
+<rect x="218" y="805" width="17" height="18" class="none k"/>
+<path d="M221 820L232 808" class="lq"/>
+<rect x="235" y="805" width="17" height="18" class="none k"/>
+<text x="243.5" y="817.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="805" width="17" height="18" class="none k"/>
+<text x="260.5" y="817.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="805" width="17" height="18" class="none k"/>
+<text x="277.5" y="817.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="805" width="17" height="18" class="none k"/>
+<text x="294.5" y="817.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="818" class="s">VLDB_POP_640_normal_pop</text>
+<rect x="14" y="826" width="17" height="18" class="none k"/>
+<text x="22.5" y="838.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="826" width="17" height="18" class="none k"/>
+<text x="39.5" y="838.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="826" width="17" height="18" class="a k"/>
+<text x="56.5" y="837.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="826" width="51" height="18" class="b k"/>
+<text x="90.5" y="838.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="826" width="17" height="18" class="none k"/>
+<text x="124.5" y="838.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="826" width="17" height="18" class="none k"/>
+<text x="141.5" y="838.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="826" width="17" height="18" class="none k"/>
+<text x="158.5" y="838.5" class="s" text-anchor="middle">1</text>
+<rect x="167" y="826" width="34" height="18" class="c k"/>
+<text x="184" y="838.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="826" width="17" height="18" class="none k"/>
+<path d="M204 841L215 829" class="lq"/>
+<rect x="218" y="826" width="17" height="18" class="none k"/>
+<path d="M221 841L232 829" class="lq"/>
+<rect x="235" y="826" width="17" height="18" class="none k"/>
+<text x="243.5" y="838.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="826" width="17" height="18" class="none k"/>
+<text x="260.5" y="838.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="826" width="17" height="18" class="none k"/>
+<text x="277.5" y="838.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="826" width="17" height="18" class="none k"/>
+<text x="294.5" y="838.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="839" class="s">VLDB_POP_704_2D</text>
+<rect x="14" y="847" width="17" height="18" class="none k"/>
+<text x="22.5" y="859.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="847" width="17" height="18" class="none k"/>
+<text x="39.5" y="859.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="847" width="17" height="18" class="a k"/>
+<text x="56.5" y="858.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="847" width="17" height="18" class="none k"/>
+<path d="M68 862L79 850" class="lq"/>
+<rect x="82" y="847" width="34" height="18" class="b k"/>
+<text x="99" y="859.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="847" width="17" height="18" class="none k"/>
+<text x="124.5" y="859.5" class="s" text-anchor="middle">0</text>
+<rect x="133" y="847" width="17" height="18" class="none k"/>
+<text x="141.5" y="859.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="847" width="17" height="18" class="none k"/>
+<text x="158.5" y="859.5" class="s" text-anchor="middle">1</text>
+<rect x="167" y="847" width="34" height="18" class="c k"/>
+<text x="184" y="859.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="847" width="17" height="18" class="none k"/>
+<path d="M204 862L215 850" class="lq"/>
+<rect x="218" y="847" width="17" height="18" class="none k"/>
+<path d="M221 862L232 850" class="lq"/>
+<rect x="235" y="847" width="17" height="18" class="none k"/>
+<text x="243.5" y="859.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="847" width="17" height="18" class="none k"/>
+<text x="260.5" y="859.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="847" width="17" height="18" class="none k"/>
+<text x="277.5" y="859.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="847" width="17" height="18" class="none k"/>
+<text x="294.5" y="859.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="860" class="s">VLDB_POP_704_3D</text>
+<rect x="14" y="868" width="17" height="18" class="none k"/>
+<text x="22.5" y="880.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="868" width="17" height="18" class="none k"/>
+<text x="39.5" y="880.5" class="s" text-anchor="middle">0</text>
+<rect x="48" y="868" width="17" height="18" class="a k"/>
+<text x="56.5" y="879.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="868" width="51" height="18" class="b k"/>
+<text x="90.5" y="880.5" class="s" text-anchor="middle">mod</text>
+<rect x="116" y="868" width="17" height="18" class="none k"/>
+<text x="124.5" y="880.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="868" width="17" height="18" class="none k"/>
+<text x="141.5" y="880.5" class="s" text-anchor="middle">0</text>
+<rect x="150" y="868" width="17" height="18" class="none k"/>
+<text x="158.5" y="880.5" class="s" text-anchor="middle">1</text>
+<rect x="167" y="868" width="34" height="18" class="c k"/>
+<text x="184" y="880.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="868" width="17" height="18" class="none k"/>
+<path d="M204 883L215 871" class="lq"/>
+<rect x="218" y="868" width="17" height="18" class="none k"/>
+<path d="M221 883L232 871" class="lq"/>
+<rect x="235" y="868" width="17" height="18" class="none k"/>
+<text x="243.5" y="880.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="868" width="17" height="18" class="none k"/>
+<text x="260.5" y="880.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="868" width="17" height="18" class="none k"/>
+<text x="277.5" y="880.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="868" width="17" height="18" class="none k"/>
+<text x="294.5" y="880.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="881" class="s">VLDB_POP_704_fifo_1d_pop</text>
+<rect x="14" y="889" width="17" height="18" class="none k"/>
+<text x="22.5" y="901.5" class="s" text-anchor="middle">0</text>
+<rect x="31" y="889" width="17" height="18" class="none k"/>
+<text x="39.5" y="901.5" class="s" text-anchor="middle">1</text>
+<rect x="48" y="889" width="17" height="18" class="a k"/>
+<text x="56.5" y="900.9" class="xs" text-anchor="middle">ptr</text>
+<rect x="65" y="889" width="17" height="18" class="none k"/>
+<path d="M68 904L79 892" class="lq"/>
+<rect x="82" y="889" width="17" height="18" class="none k"/>
+<path d="M85 904L96 892" class="lq"/>
+<rect x="99" y="889" width="17" height="18" class="none k"/>
+<path d="M102 904L113 892" class="lq"/>
+<rect x="116" y="889" width="17" height="18" class="none k"/>
+<text x="124.5" y="901.5" class="s" text-anchor="middle">1</text>
+<rect x="133" y="889" width="17" height="18" class="none k"/>
+<text x="141.5" y="901.5" class="s" text-anchor="middle">1</text>
+<rect x="150" y="889" width="17" height="18" class="none k"/>
+<text x="158.5" y="901.5" class="s" text-anchor="middle">0</text>
+<rect x="167" y="889" width="34" height="18" class="c k"/>
+<text x="184" y="901.5" class="s" text-anchor="middle">dst</text>
+<rect x="201" y="889" width="17" height="18" class="none k"/>
+<path d="M204 904L215 892" class="lq"/>
+<rect x="218" y="889" width="17" height="18" class="none k"/>
+<path d="M221 904L232 892" class="lq"/>
+<rect x="235" y="889" width="17" height="18" class="none k"/>
+<text x="243.5" y="901.5" class="s" text-anchor="middle">0</text>
+<rect x="252" y="889" width="17" height="18" class="none k"/>
+<text x="260.5" y="901.5" class="s" text-anchor="middle">1</text>
+<rect x="269" y="889" width="17" height="18" class="none k"/>
+<text x="277.5" y="901.5" class="s" text-anchor="middle">0</text>
+<rect x="286" y="889" width="17" height="18" class="none k"/>
+<text x="294.5" y="901.5" class="s" text-anchor="middle">1</text>
+<text x="311" y="902" class="s">VLDB_POP_704_normal_pop</text>
+</svg>

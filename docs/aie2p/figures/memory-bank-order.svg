@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="746" height="122" viewBox="0 0 746 122" role="img" aria-label="A load in lda and a store in st at one bank, six bundles in a row: the arbiter&#x27;s states and who is served first">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<rect width="746" height="122" class="paper" rx="4"/>
+<text x="14" y="41" class="t s q">arbiter&#x27;s state</text>
+<text x="14" y="74" class="t s q">served</text>
+<text x="14" y="104" class="t s q">lda reads</text>
+<text x="182" y="20" class="t s q" text-anchor="middle">bundle 1</text>
+<rect x="132" y="28" width="50" height="20" class="none k"/>
+<text x="157" y="42.2" text-anchor="middle">0</text>
+<rect x="132" y="58" width="50" height="24" class="a k"/>
+<text x="157" y="74.2" text-anchor="middle">lda</text>
+<rect x="182" y="28" width="50" height="20" class="none k"/>
+<text x="207" y="42.2" text-anchor="middle">1</text>
+<rect x="182" y="58" width="50" height="24" class="b k"/>
+<text x="207" y="74.2" text-anchor="middle">st</text>
+<text x="182" y="104" class="w" text-anchor="middle">old</text>
+<text x="282" y="20" class="t s q" text-anchor="middle">bundle 2</text>
+<rect x="232" y="28" width="50" height="20" class="none k"/>
+<text x="257" y="42.2" text-anchor="middle">2</text>
+<rect x="232" y="58" width="50" height="24" class="b k"/>
+<text x="257" y="74.2" text-anchor="middle">st</text>
+<rect x="282" y="28" width="50" height="20" class="none k"/>
+<text x="307" y="42.2" text-anchor="middle">0</text>
+<rect x="282" y="58" width="50" height="24" class="a k"/>
+<text x="307" y="74.2" text-anchor="middle">lda</text>
+<text x="282" y="104" class="w" text-anchor="middle">new</text>
+<path d="M232 12L232 110" class="lq dash"/>
+<text x="382" y="20" class="t s q" text-anchor="middle">bundle 3</text>
+<rect x="332" y="28" width="50" height="20" class="none k"/>
+<text x="357" y="42.2" text-anchor="middle">1</text>
+<rect x="332" y="58" width="50" height="24" class="b k"/>
+<text x="357" y="74.2" text-anchor="middle">st</text>
+<rect x="382" y="28" width="50" height="20" class="none k"/>
+<text x="407" y="42.2" text-anchor="middle">2</text>
+<rect x="382" y="58" width="50" height="24" class="a k"/>
+<text x="407" y="74.2" text-anchor="middle">lda</text>
+<text x="382" y="104" class="w" text-anchor="middle">new</text>
+<path d="M332 12L332 110" class="lq dash"/>
+<text x="482" y="20" class="t s q" text-anchor="middle">bundle 4</text>
+<rect x="432" y="28" width="50" height="20" class="none k"/>
+<text x="457" y="42.2" text-anchor="middle">0</text>
+<rect x="432" y="58" width="50" height="24" class="a k"/>
+<text x="457" y="74.2" text-anchor="middle">lda</text>
+<rect x="482" y="28" width="50" height="20" class="none k"/>
+<text x="507" y="42.2" text-anchor="middle">1</text>
+<rect x="482" y="58" width="50" height="24" class="b k"/>
+<text x="507" y="74.2" text-anchor="middle">st</text>
+<text x="482" y="104" class="w" text-anchor="middle">old</text>
+<path d="M432 12L432 110" class="lq dash"/>
+<text x="582" y="20" class="t s q" text-anchor="middle">bundle 5</text>
+<rect x="532" y="28" width="50" height="20" class="none k"/>
+<text x="557" y="42.2" text-anchor="middle">2</text>
+<rect x="532" y="58" width="50" height="24" class="b k"/>
+<text x="557" y="74.2" text-anchor="middle">st</text>
+<rect x="582" y="28" width="50" height="20" class="none k"/>
+<text x="607" y="42.2" text-anchor="middle">0</text>
+<rect x="582" y="58" width="50" height="24" class="a k"/>
+<text x="607" y="74.2" text-anchor="middle">lda</text>
+<text x="582" y="104" class="w" text-anchor="middle">new</text>
+<path d="M532 12L532 110" class="lq dash"/>
+<text x="682" y="20" class="t s q" text-anchor="middle">bundle 6</text>
+<rect x="632" y="28" width="50" height="20" class="none k"/>
+<text x="657" y="42.2" text-anchor="middle">1</text>
+<rect x="632" y="58" width="50" height="24" class="b k"/>
+<text x="657" y="74.2" text-anchor="middle">st</text>
+<rect x="682" y="28" width="50" height="20" class="none k"/>
+<text x="707" y="42.2" text-anchor="middle">2</text>
+<rect x="682" y="58" width="50" height="24" class="a k"/>
+<text x="707" y="74.2" text-anchor="middle">lda</text>
+<text x="682" y="104" class="w" text-anchor="middle">new</text>
+<path d="M632 12L632 110" class="lq dash"/>
+</svg>

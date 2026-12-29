@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="736" height="258" viewBox="0 0 736 258" role="img" aria-label="The nine places of a lock&#x27;s priority list after each answer: the last one moves to the front, and after nine answers the list is as at the start">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow-q" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="mq"/></marker></defs>
+<rect width="736" height="258" class="paper" rx="4"/>
+<text x="80" y="38" class="t s q" text-anchor="end">answers so far</text>
+<text x="92" y="20" class="t s q">first</text>
+<text x="722" y="20" class="t s q" text-anchor="end">last</text>
+<path d="M122 16.5L694 16.5" class="lq" marker-end="url(#arrow-q)"/>
+<text x="127" y="38" class="s q" text-anchor="middle">1</text>
+<text x="197" y="38" class="s q" text-anchor="middle">2</text>
+<text x="267" y="38" class="s q" text-anchor="middle">3</text>
+<text x="337" y="38" class="s q" text-anchor="middle">4</text>
+<text x="407" y="38" class="s q" text-anchor="middle">5</text>
+<text x="477" y="38" class="s q" text-anchor="middle">6</text>
+<text x="547" y="38" class="s q" text-anchor="middle">7</text>
+<text x="617" y="38" class="s q" text-anchor="middle">8</text>
+<text x="687" y="38" class="s q" text-anchor="middle">9</text>
+<text x="80" y="58" class="s" text-anchor="end">0</text>
+<rect x="92" y="44" width="70" height="20" class="b k"/>
+<text x="127" y="57.5" class="s" text-anchor="middle">south core</text>
+<rect x="162" y="44" width="70" height="20" class="a k"/>
+<text x="197" y="57.5" class="s" text-anchor="middle">own core</text>
+<rect x="232" y="44" width="70" height="20" class="c k"/>
+<text x="267" y="57.5" class="s" text-anchor="middle">north core</text>
+<rect x="302" y="44" width="70" height="20" class="f k"/>
+<text x="337" y="57.5" class="s" text-anchor="middle">east core</text>
+<rect x="372" y="44" width="70" height="20" class="g k"/>
+<text x="407" y="57.5" class="s" text-anchor="middle">S2MM 0</text>
+<rect x="442" y="44" width="70" height="20" class="g k"/>
+<text x="477" y="57.5" class="s" text-anchor="middle">S2MM 1</text>
+<rect x="512" y="44" width="70" height="20" class="g k"/>
+<text x="547" y="57.5" class="s" text-anchor="middle">MM2S 0</text>
+<rect x="582" y="44" width="70" height="20" class="g k"/>
+<text x="617" y="57.5" class="s" text-anchor="middle">MM2S 1</text>
+<rect x="652" y="44" width="70" height="20" class="none k"/>
+<text x="687" y="57.5" class="s" text-anchor="middle">none seen</text>
+<text x="80" y="78" class="s" text-anchor="end">1</text>
+<rect x="92" y="64" width="70" height="20" class="none k"/>
+<text x="127" y="77.5" class="s" text-anchor="middle">none seen</text>
+<rect x="162" y="64" width="70" height="20" class="b k"/>
+<text x="197" y="77.5" class="s" text-anchor="middle">south core</text>
+<rect x="232" y="64" width="70" height="20" class="a k"/>
+<text x="267" y="77.5" class="s" text-anchor="middle">own core</text>
+<rect x="302" y="64" width="70" height="20" class="c k"/>
+<text x="337" y="77.5" class="s" text-anchor="middle">north core</text>
+<rect x="372" y="64" width="70" height="20" class="f k"/>
+<text x="407" y="77.5" class="s" text-anchor="middle">east core</text>
+<rect x="442" y="64" width="70" height="20" class="g k"/>
+<text x="477" y="77.5" class="s" text-anchor="middle">S2MM 0</text>
+<rect x="512" y="64" width="70" height="20" class="g k"/>
+<text x="547" y="77.5" class="s" text-anchor="middle">S2MM 1</text>
+<rect x="582" y="64" width="70" height="20" class="g k"/>
+<text x="617" y="77.5" class="s" text-anchor="middle">MM2S 0</text>
+<rect x="652" y="64" width="70" height="20" class="g k"/>
+<text x="687" y="77.5" class="s" text-anchor="middle">MM2S 1</text>
+<text x="80" y="98" class="s" text-anchor="end">2</text>
+<rect x="92" y="84" width="70" height="20" class="g k"/>
+<text x="127" y="97.5" class="s" text-anchor="middle">MM2S 1</text>
+<rect x="162" y="84" width="70" height="20" class="none k"/>
+<text x="197" y="97.5" class="s" text-anchor="middle">none seen</text>
+<rect x="232" y="84" width="70" height="20" class="b k"/>
+<text x="267" y="97.5" class="s" text-anchor="middle">south core</text>
+<rect x="302" y="84" width="70" height="20" class="a k"/>
+<text x="337" y="97.5" class="s" text-anchor="middle">own core</text>
+<rect x="372" y="84" width="70" height="20" class="c k"/>
+<text x="407" y="97.5" class="s" text-anchor="middle">north core</text>
+<rect x="442" y="84" width="70" height="20" class="f k"/>
+<text x="477" y="97.5" class="s" text-anchor="middle">east core</text>
+<rect x="512" y="84" width="70" height="20" class="g k"/>
+<text x="547" y="97.5" class="s" text-anchor="middle">S2MM 0</text>
+<rect x="582" y="84" width="70" height="20" class="g k"/>
+<text x="617" y="97.5" class="s" text-anchor="middle">S2MM 1</text>
+<rect x="652" y="84" width="70" height="20" class="g k"/>
+<text x="687" y="97.5" class="s" text-anchor="middle">MM2S 0</text>
+<text x="80" y="118" class="s" text-anchor="end">3</text>
+<rect x="92" y="104" width="70" height="20" class="g k"/>
+<text x="127" y="117.5" class="s" text-anchor="middle">MM2S 0</text>
+<rect x="162" y="104" width="70" height="20" class="g k"/>
+<text x="197" y="117.5" class="s" text-anchor="middle">MM2S 1</text>
+<rect x="232" y="104" width="70" height="20" class="none k"/>
+<text x="267" y="117.5" class="s" text-anchor="middle">none seen</text>
+<rect x="302" y="104" width="70" height="20" class="b k"/>
+<text x="337" y="117.5" class="s" text-anchor="middle">south core</text>
+<rect x="372" y="104" width="70" height="20" class="a k"/>
+<text x="407" y="117.5" class="s" text-anchor="middle">own core</text>
+<rect x="442" y="104" width="70" height="20" class="c k"/>
+<text x="477" y="117.5" class="s" text-anchor="middle">north core</text>
+<rect x="512" y="104" width="70" height="20" class="f k"/>
+<text x="547" y="117.5" class="s" text-anchor="middle">east core</text>
+<rect x="582" y="104" width="70" height="20" class="g k"/>
+<text x="617" y="117.5" class="s" text-anchor="middle">S2MM 0</text>
+<rect x="652" y="104" width="70" height="20" class="g k"/>
+<text x="687" y="117.5" class="s" text-anchor="middle">S2MM 1</text>
+<text x="80" y="138" class="s" text-anchor="end">4</text>
+<rect x="92" y="124" width="70" height="20" class="g k"/>
+<text x="127" y="137.5" class="s" text-anchor="middle">S2MM 1</text>
+<rect x="162" y="124" width="70" height="20" class="g k"/>
+<text x="197" y="137.5" class="s" text-anchor="middle">MM2S 0</text>
+<rect x="232" y="124" width="70" height="20" class="g k"/>
+<text x="267" y="137.5" class="s" text-anchor="middle">MM2S 1</text>
+<rect x="302" y="124" width="70" height="20" class="none k"/>
+<text x="337" y="137.5" class="s" text-anchor="middle">none seen</text>
+<rect x="372" y="124" width="70" height="20" class="b k"/>
+<text x="407" y="137.5" class="s" text-anchor="middle">south core</text>
+<rect x="442" y="124" width="70" height="20" class="a k"/>
+<text x="477" y="137.5" class="s" text-anchor="middle">own core</text>
+<rect x="512" y="124" width="70" height="20" class="c k"/>
+<text x="547" y="137.5" class="s" text-anchor="middle">north core</text>
+<rect x="582" y="124" width="70" height="20" class="f k"/>
+<text x="617" y="137.5" class="s" text-anchor="middle">east core</text>
+<rect x="652" y="124" width="70" height="20" class="g k"/>
+<text x="687" y="137.5" class="s" text-anchor="middle">S2MM 0</text>
+<text x="80" y="158" class="s" text-anchor="end">5</text>
+<rect x="92" y="144" width="70" height="20" class="g k"/>
+<text x="127" y="157.5" class="s" text-anchor="middle">S2MM 0</text>
+<rect x="162" y="144" width="70" height="20" class="g k"/>
+<text x="197" y="157.5" class="s" text-anchor="middle">S2MM 1</text>
+<rect x="232" y="144" width="70" height="20" class="g k"/>
+<text x="267" y="157.5" class="s" text-anchor="middle">MM2S 0</text>
+<rect x="302" y="144" width="70" height="20" class="g k"/>
+<text x="337" y="157.5" class="s" text-anchor="middle">MM2S 1</text>
+<rect x="372" y="144" width="70" height="20" class="none k"/>
+<text x="407" y="157.5" class="s" text-anchor="middle">none seen</text>
+<rect x="442" y="144" width="70" height="20" class="b k"/>
+<text x="477" y="157.5" class="s" text-anchor="middle">south core</text>
+<rect x="512" y="144" width="70" height="20" class="a k"/>
+<text x="547" y="157.5" class="s" text-anchor="middle">own core</text>
+<rect x="582" y="144" width="70" height="20" class="c k"/>
+<text x="617" y="157.5" class="s" text-anchor="middle">north core</text>
+<rect x="652" y="144" width="70" height="20" class="f k"/>
+<text x="687" y="157.5" class="s" text-anchor="middle">east core</text>
+<text x="80" y="178" class="s" text-anchor="end">6</text>
+<rect x="92" y="164" width="70" height="20" class="f k"/>
+<text x="127" y="177.5" class="s" text-anchor="middle">east core</text>
+<rect x="162" y="164" width="70" height="20" class="g k"/>
+<text x="197" y="177.5" class="s" text-anchor="middle">S2MM 0</text>
+<rect x="232" y="164" width="70" height="20" class="g k"/>
+<text x="267" y="177.5" class="s" text-anchor="middle">S2MM 1</text>
+<rect x="302" y="164" width="70" height="20" class="g k"/>
+<text x="337" y="177.5" class="s" text-anchor="middle">MM2S 0</text>
+<rect x="372" y="164" width="70" height="20" class="g k"/>
+<text x="407" y="177.5" class="s" text-anchor="middle">MM2S 1</text>
+<rect x="442" y="164" width="70" height="20" class="none k"/>
+<text x="477" y="177.5" class="s" text-anchor="middle">none seen</text>
+<rect x="512" y="164" width="70" height="20" class="b k"/>
+<text x="547" y="177.5" class="s" text-anchor="middle">south core</text>
+<rect x="582" y="164" width="70" height="20" class="a k"/>
+<text x="617" y="177.5" class="s" text-anchor="middle">own core</text>
+<rect x="652" y="164" width="70" height="20" class="c k"/>
+<text x="687" y="177.5" class="s" text-anchor="middle">north core</text>
+<text x="80" y="198" class="s" text-anchor="end">7</text>
+<rect x="92" y="184" width="70" height="20" class="c k"/>
+<text x="127" y="197.5" class="s" text-anchor="middle">north core</text>
+<rect x="162" y="184" width="70" height="20" class="f k"/>
+<text x="197" y="197.5" class="s" text-anchor="middle">east core</text>
+<rect x="232" y="184" width="70" height="20" class="g k"/>
+<text x="267" y="197.5" class="s" text-anchor="middle">S2MM 0</text>
+<rect x="302" y="184" width="70" height="20" class="g k"/>
+<text x="337" y="197.5" class="s" text-anchor="middle">S2MM 1</text>
+<rect x="372" y="184" width="70" height="20" class="g k"/>
+<text x="407" y="197.5" class="s" text-anchor="middle">MM2S 0</text>
+<rect x="442" y="184" width="70" height="20" class="g k"/>
+<text x="477" y="197.5" class="s" text-anchor="middle">MM2S 1</text>
+<rect x="512" y="184" width="70" height="20" class="none k"/>
+<text x="547" y="197.5" class="s" text-anchor="middle">none seen</text>
+<rect x="582" y="184" width="70" height="20" class="b k"/>
+<text x="617" y="197.5" class="s" text-anchor="middle">south core</text>
+<rect x="652" y="184" width="70" height="20" class="a k"/>
+<text x="687" y="197.5" class="s" text-anchor="middle">own core</text>
+<text x="80" y="218" class="s" text-anchor="end">8</text>
+<rect x="92" y="204" width="70" height="20" class="a k"/>
+<text x="127" y="217.5" class="s" text-anchor="middle">own core</text>
+<rect x="162" y="204" width="70" height="20" class="c k"/>
+<text x="197" y="217.5" class="s" text-anchor="middle">north core</text>
+<rect x="232" y="204" width="70" height="20" class="f k"/>
+<text x="267" y="217.5" class="s" text-anchor="middle">east core</text>
+<rect x="302" y="204" width="70" height="20" class="g k"/>
+<text x="337" y="217.5" class="s" text-anchor="middle">S2MM 0</text>
+<rect x="372" y="204" width="70" height="20" class="g k"/>
+<text x="407" y="217.5" class="s" text-anchor="middle">S2MM 1</text>
+<rect x="442" y="204" width="70" height="20" class="g k"/>
+<text x="477" y="217.5" class="s" text-anchor="middle">MM2S 0</text>
+<rect x="512" y="204" width="70" height="20" class="g k"/>
+<text x="547" y="217.5" class="s" text-anchor="middle">MM2S 1</text>
+<rect x="582" y="204" width="70" height="20" class="none k"/>
+<text x="617" y="217.5" class="s" text-anchor="middle">none seen</text>
+<rect x="652" y="204" width="70" height="20" class="b k"/>
+<text x="687" y="217.5" class="s" text-anchor="middle">south core</text>
+<text x="80" y="238" class="s" text-anchor="end">9</text>
+<rect x="92" y="224" width="70" height="20" class="b k"/>
+<text x="127" y="237.5" class="s" text-anchor="middle">south core</text>
+<rect x="162" y="224" width="70" height="20" class="a k"/>
+<text x="197" y="237.5" class="s" text-anchor="middle">own core</text>
+<rect x="232" y="224" width="70" height="20" class="c k"/>
+<text x="267" y="237.5" class="s" text-anchor="middle">north core</text>
+<rect x="302" y="224" width="70" height="20" class="f k"/>
+<text x="337" y="237.5" class="s" text-anchor="middle">east core</text>
+<rect x="372" y="224" width="70" height="20" class="g k"/>
+<text x="407" y="237.5" class="s" text-anchor="middle">S2MM 0</text>
+<rect x="442" y="224" width="70" height="20" class="g k"/>
+<text x="477" y="237.5" class="s" text-anchor="middle">S2MM 1</text>
+<rect x="512" y="224" width="70" height="20" class="g k"/>
+<text x="547" y="237.5" class="s" text-anchor="middle">MM2S 0</text>
+<rect x="582" y="224" width="70" height="20" class="g k"/>
+<text x="617" y="237.5" class="s" text-anchor="middle">MM2S 1</text>
+<rect x="652" y="224" width="70" height="20" class="none k"/>
+<text x="687" y="237.5" class="s" text-anchor="middle">none seen</text>
+</svg>

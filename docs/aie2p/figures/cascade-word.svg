@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="672" height="232" viewBox="0 0 672 232" role="img" aria-label="A cascade word sent in cycle 4 and taken in cycle 5: by a vmov issued 3 cycles before the send, which takes it in its cycle 5, or by a vadd with scd issued in the cycle of the send, which takes it in its cycle 2">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="m"/></marker></defs>
+<rect width="672" height="232" class="paper" rx="4"/>
+<text x="14" y="23" class="t s w">received by vmov</text>
+<text x="216" y="23" class="s q" text-anchor="middle">1</text>
+<text x="268" y="23" class="s q" text-anchor="middle">2</text>
+<text x="320" y="23" class="s q" text-anchor="middle">3</text>
+<text x="372" y="23" class="s q" text-anchor="middle">4</text>
+<text x="424" y="23" class="s q" text-anchor="middle">5</text>
+<text x="476" y="23" class="s q" text-anchor="middle">6</text>
+<text x="528" y="23" class="s q" text-anchor="middle">7</text>
+<text x="580" y="23" class="s q" text-anchor="middle">8</text>
+<text x="632" y="23" class="s q" text-anchor="middle">9</text>
+<text x="14" y="45">vmov mcd, x0</text>
+<rect x="346" y="30" width="52" height="22" class="d k"/>
+<text x="372" y="44.5" class="s" text-anchor="middle">send</text>
+<text x="338" y="45" class="t s q" text-anchor="end">sending core</text>
+<path d="M387.6 52L418.8 70" class="l" marker-end="url(#arrow)"/>
+<text x="14" y="85">vmov x1, scd</text>
+<rect x="190" y="70" width="52" height="22" class="none k"/>
+<text x="216" y="84.5" class="s" text-anchor="middle">issue</text>
+<rect x="242" y="70" width="52" height="22" class="none k"/>
+<text x="268" y="84.5" class="s q" text-anchor="middle">2</text>
+<rect x="294" y="70" width="52" height="22" class="none k"/>
+<text x="320" y="84.5" class="s q" text-anchor="middle">3</text>
+<rect x="346" y="70" width="52" height="22" class="none k"/>
+<text x="372" y="84.5" class="s q" text-anchor="middle">4</text>
+<rect x="398" y="70" width="52" height="22" class="d k"/>
+<text x="424" y="84.5" class="s" text-anchor="middle">take</text>
+<rect x="450" y="70" width="52" height="22" class="none k"/>
+<text x="476" y="84.5" class="s q" text-anchor="middle">6</text>
+<rect x="502" y="70" width="52" height="22" class="b k"/>
+<text x="528" y="84.5" class="s" text-anchor="middle">result</text>
+<text x="182" y="85" class="t s q" text-anchor="end">receiving core</text>
+<text x="14" y="113">vst x1, [p0]</text>
+<rect x="554" y="98" width="52" height="22" class="c k"/>
+<text x="580" y="112.5" class="s" text-anchor="middle">new</text>
+<text x="546" y="113" class="t s q" text-anchor="end">7 behind</text>
+<text x="14" y="149" class="t s w">received by vadd</text>
+<text x="216" y="149" class="s q" text-anchor="middle">1</text>
+<text x="268" y="149" class="s q" text-anchor="middle">2</text>
+<text x="320" y="149" class="s q" text-anchor="middle">3</text>
+<text x="372" y="149" class="s q" text-anchor="middle">4</text>
+<text x="424" y="149" class="s q" text-anchor="middle">5</text>
+<text x="476" y="149" class="s q" text-anchor="middle">6</text>
+<text x="528" y="149" class="s q" text-anchor="middle">7</text>
+<text x="580" y="149" class="s q" text-anchor="middle">8</text>
+<text x="632" y="149" class="s q" text-anchor="middle">9</text>
+<text x="14" y="171">vmov mcd, x0</text>
+<rect x="346" y="156" width="52" height="22" class="d k"/>
+<text x="372" y="170.5" class="s" text-anchor="middle">send</text>
+<text x="338" y="171" class="t s q" text-anchor="end">sending core</text>
+<path d="M387.6 178L418.8 196" class="l" marker-end="url(#arrow)"/>
+<text x="14" y="211">vadd dm0, dm1, scd[r31]</text>
+<rect x="346" y="196" width="52" height="22" class="none k"/>
+<text x="372" y="210.5" class="s" text-anchor="middle">issue</text>
+<rect x="398" y="196" width="52" height="22" class="d k"/>
+<text x="424" y="210.5" class="s" text-anchor="middle">take</text>
+<rect x="450" y="196" width="52" height="22" class="none k"/>
+<text x="476" y="210.5" class="s q" text-anchor="middle">3</text>
+<rect x="502" y="196" width="52" height="22" class="none k"/>
+<text x="528" y="210.5" class="s q" text-anchor="middle">4</text>
+<rect x="554" y="196" width="52" height="22" class="none k"/>
+<text x="580" y="210.5" class="s q" text-anchor="middle">5</text>
+<rect x="606" y="196" width="52" height="22" class="b k"/>
+<text x="632" y="210.5" class="s" text-anchor="middle">result</text>
+<text x="338" y="211" class="t s q" text-anchor="end">receiving core</text>
+</svg>

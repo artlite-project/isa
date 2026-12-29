@@ -1,0 +1,95 @@
+/* The text of a page: used by the site and by the single HTML file. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #131416);
+  --fg: light-dark(#1c1e21, #e2e3e6);
+  --muted: light-dark(#545a62, #a5aab3);
+  --link: light-dark(#0a53a8, #8cbaf7);
+  --line: light-dark(#e4e6ea, #2b2e33);
+  --edge: light-dark(#c4c8cf, #454951);
+  --soft: light-dark(#f3f4f6, #1d1f23);
+  --mark: light-dark(#ffec99, #5c4d00);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --bar: 0px;
+}
+@media screen {
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+}
+@media print { :root { color-scheme: light; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--link); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+h1, h2, h3, h4, h5 { line-height: 1.3; overflow-wrap: anywhere; }
+h1 { font-size: 1.6rem; margin: 0 0 0.6rem; }
+h2 { font-size: 1.25rem; margin: 2rem 0 0.8rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 1.6rem 0 0.6rem; }
+h4, h5 { font-size: 1rem; margin: 1.2rem 0 0.5rem; }
+p, ul, ol, pre, .table-wrap, .facts, .figure { margin: 0 0 0.8rem; }
+article > p, article > ul, article > ol { max-width: 46rem; }
+ul, ol { padding-left: 1.4rem; }
+li { margin-bottom: 0.2rem; }
+[id] { scroll-margin-top: calc(var(--bar) + 0.8rem); }
+h2:target, h3:target, h4:target { background: var(--mark); }
+
+code, pre, kbd { font-family: var(--mono); font-size: 0.9em; }
+code { overflow-wrap: anywhere; }
+:is(p, li, dd) code { background: var(--soft); border-radius: 3px; padding: 0.05em 0.25em; }
+pre {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.7rem 0.9rem;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.45;
+  tab-size: 4;
+}
+pre code { font-size: inherit; overflow-wrap: normal; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 0; font-size: 13.5px; line-height: 1.4; }
+[data-big] table { width: 100%; }
+th, td { min-width: 9rem; border-bottom: 1px solid var(--line); padding: 0.25rem 0.5rem; text-align: left; vertical-align: baseline; }
+th, thead td { background: var(--soft); border-bottom-color: var(--edge); font-weight: 600; vertical-align: bottom; }
+td code { overflow-wrap: normal; white-space: nowrap; }
+td code.long { white-space: normal; }
+td:has(code.long) { min-width: 19rem; }
+@media (max-width: 1200px) { td code.long-name { white-space: normal; } }
+@media screen and (min-width: 1201px) { td wbr { display: none; } }
+th code { white-space: nowrap; }
+td.text { min-width: 13rem; }
+thead td, th.short, td.short { min-width: 0; white-space: nowrap; }
+tr[id], td[id] { scroll-margin-top: calc(var(--bar) + 3.2rem); }
+tr:target > td { background: var(--mark); }
+
+img { max-width: 100%; height: auto; }
+/* A figure shrinks with the page down to a width at which its text can still be read; then it scrolls. */
+.figure { display: block; overflow-x: auto; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; min-width: min(var(--width), 40rem); }
+
+.mnemonics { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+.mnemonics code { border: 1px solid var(--edge); border-radius: 3px; padding: 0 0.4em; }
+.summary { font-size: 1.05rem; }
+.facts { border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); font-size: 14px; margin-bottom: 1.4rem; }
+.facts > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0 1rem; padding: 0.3rem 0; }
+.facts > div + div { border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.facts ul { list-style: none; margin: 0; padding: 0; }
+.facts li { margin: 0; }
+.also span { color: var(--muted); }
+.pending { color: var(--muted); }
+
+@media (max-width: 560px) {
+  .facts > div { grid-template-columns: minmax(0, 1fr); }
+}

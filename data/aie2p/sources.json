@@ -1,0 +1,11 @@
+{
+ "llvm-aie": {"what": "names, assembly, operand classes and encodings of 880 definitions; the cycles of its machine model", "url": "https://github.com/Xilinx/llvm-aie", "commit": "a4c2bbf4fdaff89a184e392cc5132ce492a3235c", "date": "2026-12-21", "path": "llvm/lib/Target/AIE/aie2p"},
+ "aie-codegen": {"what": "registers of the tiles", "url": "https://github.com/Xilinx/aie-codegen", "commit": "95342426953e6bb3b4e5ae8cb1aa5018cf78ae51", "date": "2026-06-15", "path": "aie-regdb/globalparams/xaie2pgbl_params.h"},
+ "aie-rt": {"what": "names and numbers of the tiles' events", "url": "https://github.com/Xilinx/aie-rt", "commit": "8849e208bdcc533b20a0ed3f95c1ce961dee9c3a", "date": "2026-01-06", "path": "driver/src/events/xaie_events_aie2p.h"},
+ "AIE API": {"what": "names of the functions on the instruction pages", "url": "https://github.com/Xilinx/aie_api", "commit": "4b0abcc41499082de953a112d0ab4a389ee303b3", "date": "2026-12-04"},
+ "AM020": {"what": "Versal Adaptive SoC AIE-ML Architecture Manual, the generation before", "version": "1.5", "date": "2026-02-18"},
+ "AM025": {"what": "Versal Adaptive SoC AIE-ML Register Reference", "version": "1.2", "date": "2026-01-29"},
+ "AM027": {"what": "Versal Adaptive SoC AIE-ML v2 Architecture Manual, the generation after", "version": "1.1", "date": "2025-10-23"},
+ "AM029": {"what": "Versal Adaptive SoC AI Engine-ML v2 Register Reference", "version": "1.1", "date": "2026-01-29"},
+ "UG1079": {"what": "AI Engine Kernel and Graph Programming Guide", "version": "2025.2", "date": "2025-11-26"}
+}

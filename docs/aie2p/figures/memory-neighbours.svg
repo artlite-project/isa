@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="696" height="318" viewBox="0 0 696 318" role="img" aria-label="The four data memories that a core reaches, and their addresses">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="m"/></marker></defs>
+<rect width="696" height="318" class="paper" rx="4"/>
+<rect x="248" y="14" width="200" height="74" class="paper k" rx="4"/>
+<text x="256" y="28" class="t s q">north neighbour</text>
+<rect x="14" y="122" width="200" height="74" class="paper k" rx="4"/>
+<text x="22" y="136" class="t s q">west neighbour</text>
+<rect x="248" y="122" width="200" height="74" class="paper k" rx="4"/>
+<text x="256" y="136" class="t s q">own tile</text>
+<rect x="482" y="122" width="200" height="74" class="paper k" rx="4"/>
+<text x="490" y="136" class="t s q">east neighbour</text>
+<rect x="248" y="230" width="200" height="74" class="paper k" rx="4"/>
+<text x="256" y="244" class="t s q">south neighbour</text>
+<rect x="256" y="36" width="86" height="44" class="c k"/>
+<text x="299" y="54" class="t s" text-anchor="middle">data memory</text>
+<text x="299" y="70" text-anchor="middle">0x60000</text>
+<rect x="374" y="36" width="66" height="44" class="none k"/>
+<text x="407" y="62" class="t s" text-anchor="middle">core</text>
+<rect x="22" y="144" width="86" height="44" class="d k"/>
+<text x="65" y="162" class="t s" text-anchor="middle">data memory</text>
+<text x="65" y="178" text-anchor="middle">0x50000</text>
+<rect x="140" y="144" width="66" height="44" class="none k"/>
+<text x="173" y="170" class="t s" text-anchor="middle">core</text>
+<rect x="256" y="144" width="86" height="44" class="a k"/>
+<text x="299" y="162" class="t s" text-anchor="middle">data memory</text>
+<text x="299" y="178" text-anchor="middle">0x70000</text>
+<rect x="374" y="144" width="66" height="44" class="none k"/>
+<text x="407" y="170" class="t s w" text-anchor="middle">core</text>
+<rect x="490" y="144" width="86" height="44" class="none k"/>
+<text x="533" y="170" class="t s" text-anchor="middle">data memory</text>
+<rect x="608" y="144" width="66" height="44" class="none k"/>
+<text x="641" y="170" class="t s" text-anchor="middle">core</text>
+<rect x="256" y="252" width="86" height="44" class="b k"/>
+<text x="299" y="270" class="t s" text-anchor="middle">data memory</text>
+<text x="299" y="286" text-anchor="middle">0x40000</text>
+<rect x="374" y="252" width="66" height="44" class="none k"/>
+<text x="407" y="278" class="t s" text-anchor="middle">core</text>
+<path d="M374 166L343 166" class="l" marker-end="url(#arrow)"/>
+<path d="M388 144V105H358V58H343" class="l" marker-end="url(#arrow)"/>
+<path d="M388 188V207H65V189" class="l" marker-end="url(#arrow)"/>
+<path d="M418 188V219H358V274H343" class="l" marker-end="url(#arrow)"/>
+</svg>

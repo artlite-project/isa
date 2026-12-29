@@ -1,0 +1,58 @@
+---
+import { readdirSync } from 'node:fs'
+import Page from '../../layouts/Page.astro'
+import { BASE, DATA } from '../../lib/docs'
+
+const files = readdirSync(DATA, { recursive: true, encoding: 'utf8' })
+  .map((f) => f.replaceAll('\\', '/'))
+  .filter((f) => f.endsWith('.json'))
+  .sort()
+const whole = [
+  ['download/aie2p.html', 'One HTML file, with styles and figures inside: it works without a network.'],
+  ['download/aie2p.pdf', 'The same, as a PDF with page numbers and an outline.'],
+  ['download/aie2p.md', 'One Markdown file.'],
+  ['llms.txt', 'The list of pages with their summaries and the addresses of their Markdown.'],
+]
+---
+
+<Page title="Downloads" description="The whole documentation as one file, and the data as JSON." current="downloads">
+  <article>
+    <h1>Downloads</h1>
+    <h2 id="the-documentation">The documentation</h2>
+    <p>Every file holds all pages, the tables of registers included.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">file</th><th scope="col">size</th><th scope="col">content</th></tr></thead>
+        <tbody>
+          {
+            whole.map(([file, text]) => (
+              <tr data-file={file}>
+                <td><a href={BASE + file}><code>{file.split('/').pop()}</code></a></td>
+                <td class="short" data-size={file}>-</td>
+                <td class="text">{text}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p>Each page is also there as Markdown, at its own address with <code>.md</code> in place of the last slash.</p>
+    <h2 id="the-data">The data</h2>
+    <p>What the generated tables of the pages are made from.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">file</th><th scope="col">size</th></tr></thead>
+        <tbody>
+          {
+            files.map((file) => (
+              <tr>
+                <td><a href={`${BASE}data/aie2p/${file}`}><code>{file}</code></a></td>
+                <td class="short" data-size={`data/aie2p/${file}`}>-</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+</Page>

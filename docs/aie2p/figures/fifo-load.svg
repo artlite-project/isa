@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="720" height="330" viewBox="0 0 720 330" role="img" aria-label="A fill and two pops of an unaligned stream: memory, FIFO and result">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="m"/></marker></defs>
+<rect width="720" height="330" class="paper" rx="4"/>
+<text x="130" y="28" class="s q">0x70000</text>
+<text x="327" y="28" class="s q">0x70040</text>
+<text x="519" y="28" class="s q">0x70080</text>
+<text x="14" y="48" class="t">memory</text>
+<rect x="130" y="34" width="576" height="20" class="none k"/>
+<rect x="130" y="34" width="120" height="20" class="none k"/>
+<rect x="250" y="34" width="192" height="20" class="a k"/>
+<text x="346" y="47.5" class="s" text-anchor="middle">x0</text>
+<rect x="442" y="34" width="192" height="20" class="b k"/>
+<text x="538" y="47.5" class="s" text-anchor="middle">x1</text>
+<rect x="634" y="34" width="72" height="20" class="c k"/>
+<text x="670" y="47.5" class="s" text-anchor="middle">x2</text>
+<path d="M322 20L322 58" class="lq dash"/>
+<path d="M514 20L514 58" class="lq dash"/>
+<path d="M250 72L250 56" class="l" marker-end="url(#arrow)"/>
+<text x="257" y="70" class="s">p0 = 0x70028</text>
+<text x="14" y="94" class="w">vlda.fill.512</text>
+<path d="M130 91V97M202 91V97M130 94H202" class="lq"/>
+<text x="166" y="89" class="s q" text-anchor="middle"></text>
+<text x="130" y="87" class="s q">end of line 0x70000</text>
+<text x="14" y="114">lf0</text>
+<rect x="130" y="100" width="384" height="20" class="none k"/>
+<rect x="130" y="100" width="72" height="20" class="a k"/>
+<text x="166" y="113.5" class="s" text-anchor="middle">x0</text>
+<text x="528" y="114" class="s">p0 = 0x70028, r24 = 24</text>
+<text x="14" y="148" class="w">vlda.pop.512 x0</text>
+<text x="14" y="168" class="t">lf0 and line</text>
+<rect x="130" y="154" width="264" height="20" class="none k"/>
+<rect x="130" y="154" width="72" height="20" class="a k"/>
+<text x="166" y="167.5" class="s" text-anchor="middle">x0</text>
+<rect x="202" y="154" width="120" height="20" class="a k"/>
+<text x="262" y="167.5" class="s" text-anchor="middle">x0</text>
+<rect x="322" y="154" width="72" height="20" class="b k"/>
+<text x="358" y="167.5" class="s" text-anchor="middle">x1</text>
+<rect x="528" y="159" width="14" height="10" class="none"/>
+<path d="M528 159.0h14v10h-14z" class="o"/>
+<text x="550" y="168" class="t s">to x0</text>
+<path d="M202 145V151M394 145V151M202 148H394" class="lq"/>
+<text x="298" y="143" class="s q" text-anchor="middle">line 0x70040</text>
+<path d="M130 154.0h192v20h-192z" class="o"/>
+<path d="M358 175V186H166V197" class="l" marker-end="url(#arrow)"/>
+<text x="366" y="188" class="t s q">stays</text>
+<text x="14" y="212">lf0</text>
+<rect x="130" y="198" width="384" height="20" class="none k"/>
+<rect x="130" y="198" width="72" height="20" class="b k"/>
+<text x="166" y="211.5" class="s" text-anchor="middle">x1</text>
+<text x="528" y="212" class="s">p0 = 0x70068, r24 = 24</text>
+<text x="14" y="246" class="w">vlda.pop.512 x1</text>
+<text x="14" y="266" class="t">lf0 and line</text>
+<rect x="130" y="252" width="264" height="20" class="none k"/>
+<rect x="130" y="252" width="72" height="20" class="b k"/>
+<text x="166" y="265.5" class="s" text-anchor="middle">x1</text>
+<rect x="202" y="252" width="120" height="20" class="b k"/>
+<text x="262" y="265.5" class="s" text-anchor="middle">x1</text>
+<rect x="322" y="252" width="72" height="20" class="c k"/>
+<text x="358" y="265.5" class="s" text-anchor="middle">x2</text>
+<rect x="528" y="257" width="14" height="10" class="none"/>
+<path d="M528 257.0h14v10h-14z" class="o"/>
+<text x="550" y="266" class="t s">to x1</text>
+<path d="M202 243V249M394 243V249M202 246H394" class="lq"/>
+<text x="298" y="241" class="s q" text-anchor="middle">line 0x70080</text>
+<path d="M130 252.0h192v20h-192z" class="o"/>
+<path d="M358 273V284H166V295" class="l" marker-end="url(#arrow)"/>
+<text x="366" y="286" class="t s q">stays</text>
+<text x="14" y="310">lf0</text>
+<rect x="130" y="296" width="384" height="20" class="none k"/>
+<rect x="130" y="296" width="72" height="20" class="c k"/>
+<text x="166" y="309.5" class="s" text-anchor="middle">x2</text>
+<text x="528" y="310" class="s">p0 = 0x700A8, r24 = 24</text>
+</svg>

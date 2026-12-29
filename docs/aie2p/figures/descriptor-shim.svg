@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="720" height="272" viewBox="0 0 720 272" role="img" aria-label="The words of a buffer descriptor of the shim&#x27;s DMA">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<rect width="720" height="272" class="paper" rx="4"/>
+<text x="14" y="20" class="t s q">offset</text>
+<text x="696.2" y="20" class="xs q" text-anchor="middle">0</text>
+<text x="676.8" y="20" class="xs q" text-anchor="middle">1</text>
+<text x="657.2" y="20" class="xs q" text-anchor="middle">2</text>
+<text x="637.8" y="20" class="xs q" text-anchor="middle">3</text>
+<text x="618.2" y="20" class="xs q" text-anchor="middle">4</text>
+<text x="598.8" y="20" class="xs q" text-anchor="middle">5</text>
+<text x="579.2" y="20" class="xs q" text-anchor="middle">6</text>
+<text x="559.8" y="20" class="xs q" text-anchor="middle">7</text>
+<text x="540.2" y="20" class="xs q" text-anchor="middle">8</text>
+<text x="520.8" y="20" class="xs q" text-anchor="middle">9</text>
+<text x="501.2" y="20" class="xs q" text-anchor="middle">10</text>
+<text x="481.8" y="20" class="xs q" text-anchor="middle">11</text>
+<text x="462.2" y="20" class="xs q" text-anchor="middle">12</text>
+<text x="442.8" y="20" class="xs q" text-anchor="middle">13</text>
+<text x="423.2" y="20" class="xs q" text-anchor="middle">14</text>
+<text x="403.8" y="20" class="xs q" text-anchor="middle">15</text>
+<text x="384.2" y="20" class="xs q" text-anchor="middle">16</text>
+<text x="364.8" y="20" class="xs q" text-anchor="middle">17</text>
+<text x="345.2" y="20" class="xs q" text-anchor="middle">18</text>
+<text x="325.8" y="20" class="xs q" text-anchor="middle">19</text>
+<text x="306.2" y="20" class="xs q" text-anchor="middle">20</text>
+<text x="286.8" y="20" class="xs q" text-anchor="middle">21</text>
+<text x="267.2" y="20" class="xs q" text-anchor="middle">22</text>
+<text x="247.8" y="20" class="xs q" text-anchor="middle">23</text>
+<text x="228.2" y="20" class="xs q" text-anchor="middle">24</text>
+<text x="208.8" y="20" class="xs q" text-anchor="middle">25</text>
+<text x="189.2" y="20" class="xs q" text-anchor="middle">26</text>
+<text x="169.8" y="20" class="xs q" text-anchor="middle">27</text>
+<text x="150.2" y="20" class="xs q" text-anchor="middle">28</text>
+<text x="130.8" y="20" class="xs q" text-anchor="middle">29</text>
+<text x="111.2" y="20" class="xs q" text-anchor="middle">30</text>
+<text x="91.8" y="20" class="xs q" text-anchor="middle">31</text>
+<text x="14" y="40" class="s">+0x00</text>
+<rect x="82" y="26" width="624" height="20" class="c k"/>
+<text x="394" y="40.2" text-anchor="middle">length</text>
+<text x="14" y="66" class="s">+0x04</text>
+<rect x="686.5" y="52" width="19.5" height="20" class="none k"/>
+<rect x="667" y="52" width="19.5" height="20" class="none k"/>
+<rect x="82" y="52" width="585" height="20" class="c k"/>
+<text x="374.5" y="66.2" text-anchor="middle">address 31:2</text>
+<text x="14" y="92" class="s">+0x08</text>
+<rect x="82" y="78" width="19.5" height="20" class="none k"/>
+<rect x="101.5" y="78" width="19.5" height="20" class="a k"/>
+<path d="M111.2 98L111.2 102" class="lq"/>
+<text x="108.5" y="111" class="s">packet</text>
+<rect x="121" y="78" width="117" height="20" class="a k"/>
+<text x="179.5" y="92.2" text-anchor="middle">out-of-order id</text>
+<rect x="238" y="78" width="97.5" height="20" class="a k"/>
+<text x="286.8" y="92.2" text-anchor="middle">stream id</text>
+<rect x="335.5" y="78" width="58.5" height="20" class="a k"/>
+<text x="364.8" y="92.2" text-anchor="middle">type</text>
+<rect x="394" y="78" width="312" height="20" class="c k"/>
+<text x="550" y="92.2" text-anchor="middle">address 47:32</text>
+<text x="14" y="128" class="s">+0x0C</text>
+<rect x="82" y="114" width="19.5" height="20" class="none k"/>
+<rect x="101.5" y="114" width="19.5" height="20" class="none k"/>
+<path d="M111.2 134L111.2 138" class="lq"/>
+<text x="108.5" y="147" class="s">secure</text>
+<rect x="121" y="114" width="195" height="20" class="b k"/>
+<text x="218.5" y="128.2" text-anchor="middle">wrap 0</text>
+<rect x="316" y="114" width="390" height="20" class="b k"/>
+<text x="511" y="128.2" text-anchor="middle">step 0</text>
+<text x="14" y="164" class="s">+0x10</text>
+<rect x="82" y="150" width="39" height="20" class="none k"/>
+<text x="101.5" y="163.5" class="s" text-anchor="middle">burst</text>
+<rect x="121" y="150" width="195" height="20" class="f k"/>
+<text x="218.5" y="164.2" text-anchor="middle">wrap 1</text>
+<rect x="316" y="150" width="390" height="20" class="f k"/>
+<text x="511" y="164.2" text-anchor="middle">step 1</text>
+<text x="14" y="190" class="s">+0x14</text>
+<rect x="82" y="176" width="78" height="20" class="none k"/>
+<text x="121" y="190.2" text-anchor="middle">SMID</text>
+<rect x="160" y="176" width="78" height="20" class="none k"/>
+<text x="199" y="190.2" text-anchor="middle">AxCACHE</text>
+<rect x="238" y="176" width="78" height="20" class="none k"/>
+<text x="277" y="190.2" text-anchor="middle">AxQoS</text>
+<rect x="316" y="176" width="390" height="20" class="g k"/>
+<text x="511" y="190.2" text-anchor="middle">step 2</text>
+<text x="14" y="216" class="s">+0x18</text>
+<rect x="82" y="202" width="117" height="20" class="d k"/>
+<text x="140.5" y="215.5" class="s" text-anchor="middle">iteration current</text>
+<rect x="199" y="202" width="117" height="20" class="d k"/>
+<text x="257.5" y="216.2" text-anchor="middle">iteration wrap</text>
+<rect x="316" y="202" width="390" height="20" class="d k"/>
+<text x="511" y="216.2" text-anchor="middle">iteration step</text>
+<text x="14" y="242" class="s">+0x1C</text>
+<rect x="608.5" y="228" width="19.5" height="20" class="none k"/>
+<rect x="355" y="228" width="19.5" height="20" class="none k"/>
+<rect x="82" y="228" width="19.5" height="20" class="none k"/>
+<path d="M91.8 248L91.8 252" class="lq"/>
+<text x="94.5" y="261" class="s" text-anchor="end">no TLAST</text>
+<rect x="101.5" y="228" width="78" height="20" class="h k"/>
+<text x="140.5" y="242.2" text-anchor="middle">next</text>
+<rect x="179.5" y="228" width="19.5" height="20" class="h k"/>
+<path d="M189.2 248L189.2 252" class="lq"/>
+<text x="192" y="261" class="s" text-anchor="end">use next</text>
+<rect x="199" y="228" width="19.5" height="20" class="h k"/>
+<path d="M208.8 248L208.8 252" class="lq"/>
+<text x="206" y="261" class="s">valid</text>
+<rect x="218.5" y="228" width="136.5" height="20" class="e k"/>
+<text x="286.8" y="242.2" text-anchor="middle">release by</text>
+<rect x="374.5" y="228" width="78" height="20" class="e k"/>
+<text x="413.5" y="242.2" text-anchor="middle">lock</text>
+<rect x="452.5" y="228" width="19.5" height="20" class="e k"/>
+<path d="M462.2 248L462.2 252" class="lq"/>
+<text x="462.2" y="261" class="s" text-anchor="middle">acquire</text>
+<rect x="472" y="228" width="136.5" height="20" class="e k"/>
+<text x="540.2" y="242.2" text-anchor="middle">acquire by</text>
+<rect x="628" y="228" width="78" height="20" class="e k"/>
+<text x="667" y="242.2" text-anchor="middle">lock</text>
+</svg>

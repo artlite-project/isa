@@ -1,0 +1,49 @@
+/* The single HTML file, on screen and on paper (the PDF is printed from it). */
+body { max-width: 62rem; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+.cover { border-bottom: 1px solid var(--edge); padding-bottom: 1rem; }
+.cover .name { font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 2rem 0 0.8rem; }
+.contents ol { list-style: none; padding: 0; }
+.contents > ol > li { margin-bottom: 0.8rem; }
+.contents > ol > li > a { font-weight: 600; }
+.contents ul { columns: 15rem; padding-left: 1rem; list-style: none; }
+.contents li { break-inside: avoid; }
+main h1 { margin: 3rem 0 1rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--edge); }
+main h2 { font-size: 1.35rem; margin-top: 2.2rem; }
+main h3 { font-size: 1.1rem; }
+main h4 { font-size: 1rem; }
+article > h2 + * { margin-top: 0; }
+
+@media print {
+  /* Free fonts that Chrome embeds as outlines: the same PDF wherever it is printed. */
+  :root { --mono: "Liberation Mono", "DejaVu Sans Mono", monospace; --sans: "Liberation Sans", "DejaVu Sans", sans-serif; }
+  body { max-width: none; padding: 0; font: 9.5pt/1.45 var(--sans); }
+  .figure svg text { font-family: var(--mono) !important; }
+  .figure svg text.t { font-family: var(--sans) !important; }
+  a { text-decoration: none; }
+  .cover .name { margin-top: 30mm; font-size: 24pt; }
+  .contents { break-before: page; }
+  main > section { break-before: page; }
+  main h1 { margin-top: 0; font-size: 17pt; }
+  main h2 { font-size: 13pt; }
+  main h3 { font-size: 11pt; }
+  main h4 { font-size: 10pt; }
+  h1, h2, h3, h4, .mnemonics, .summary { break-after: avoid; }
+  pre { font-size: 7.5pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* Nothing scrolls on paper: what is wide wraps. */
+  .table-wrap { overflow: visible; }
+  table { font-size: 7.5pt; width: auto; max-width: 100%; }
+  [data-big] table { width: 100%; }
+  th, td { padding: 1.5pt 3pt; }
+  /* A name in a table stays whole; only what has spaces or is very long breaks. */
+  th code { white-space: normal; }
+  td code:is(.long, .long-name) { white-space: normal; overflow-wrap: break-word; }
+  th, td, td:is(.text, :has(code.long)) { min-width: 0; }
+  th.short { white-space: normal; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  .facts { font-size: 9pt; }
+  .facts > div { grid-template-columns: 32mm minmax(0, 1fr); }
+  .facts, .figure { break-inside: avoid; }
+  .figure { overflow: visible; }
+  .figure svg { min-width: 0; max-height: 250mm; }
+}

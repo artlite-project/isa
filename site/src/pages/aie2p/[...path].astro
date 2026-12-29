@@ -1,0 +1,24 @@
+---
+// A page of docs/aie2p.
+import Page from '../../layouts/Page.astro'
+import { docs } from '../../lib/docs'
+import { facts, lead, rendered } from '../../lib/pages'
+
+export function getStaticPaths() {
+  return [...docs().pages].map(([id, page]) => ({
+    params: { path: id === 'index' ? undefined : id.replace(/\/index$/, '') },
+    props: { page },
+  }))
+}
+
+const { page } = Astro.props
+const content = rendered(page)
+---
+
+<Page title={page.front.title} description={page.front.summary} current={page.id} headings={content.headings}>
+  <article data-pagefind-body>
+    <a class="source" href={page.mdUrl} data-pagefind-ignore>Markdown</a>
+    <h1>{page.front.title}</h1>
+    <Fragment set:html={lead(page) + facts(page) + content.html} />
+  </article>
+</Page>

@@ -1,0 +1,4140 @@
+{
+ "art_tools": "0.1.0",
+ "data": "fbb5dc384d1370e7",
+ "quick": false,
+ "seed": 0,
+ "npu": {
+  "chip": "NPU Strix Halo",
+  "device": "0x17f0",
+  "revision": "0x11",
+  "firmware": "1.1.2.65",
+  "driver": "amdxdna_accel_driver 0.19.0",
+  "driver_source": "A93CABAF8EC35CB58837B1F",
+  "kernel": "7.3.5",
+  "array": "8 columns, 6 rows",
+  "clock of the array": "1810 MHz",
+  "cycles between two cores' starts": "210"
+ },
+ "parts": [
+  {
+   "part": "core/bank_masters:own_order",
+   "verdict": "equal",
+   "tests": 384,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/bank_masters:cores",
+   "verdict": "equal",
+   "tests": 95,
+   "different": 0,
+   "seconds": 8.0
+  },
+  {
+   "part": "core/bank_masters:new_context",
+   "verdict": "equal",
+   "tests": 25,
+   "different": 0,
+   "seconds": 2.9
+  },
+  {
+   "part": "core/bank_masters:core_reset",
+   "verdict": "equal",
+   "tests": 48,
+   "different": 0,
+   "seconds": 5.4
+  },
+  {
+   "part": "core/bank_masters:dma_places",
+   "verdict": "equal",
+   "tests": 336,
+   "different": 0,
+   "seconds": 14.7
+  },
+  {
+   "part": "core/bank_masters:dma_costs",
+   "verdict": "equal",
+   "tests": 256,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/bank_masters:channels_and_packets",
+   "verdict": "equal",
+   "tests": 37,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/bank_masters:other_rules",
+   "verdict": "equal",
+   "tests": 7,
+   "different": 0,
+   "seconds": 2.8
+  },
+  {
+   "part": "core/bank_masters:rates",
+   "verdict": "equal",
+   "tests": 8,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/bank_masters:several_banks",
+   "verdict": "equal",
+   "tests": 484,
+   "different": 0,
+   "seconds": 11.3
+  },
+  {
+   "part": "core/bank_masters:several_banks_three",
+   "verdict": "equal",
+   "tests": 148,
+   "different": 0,
+   "seconds": 5.9
+  },
+  {
+   "part": "core/bank_masters:several_banks_four",
+   "verdict": "equal",
+   "tests": 51,
+   "different": 0,
+   "seconds": 17.6
+  },
+  {
+   "part": "core/bank_masters:several_banks_four_dense",
+   "verdict": "equal",
+   "tests": 26,
+   "different": 0,
+   "seconds": 2.0
+  },
+  {
+   "part": "core/banks:requests",
+   "verdict": "equal",
+   "tests": 6000,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/banks:load_pairs",
+   "verdict": "equal",
+   "tests": 70518,
+   "different": 0,
+   "seconds": 16.9
+  },
+  {
+   "part": "core/banks:store_pairs",
+   "verdict": "equal",
+   "tests": 40128,
+   "different": 0,
+   "seconds": 10.0
+  },
+  {
+   "part": "core/banks:times",
+   "verdict": "equal",
+   "tests": 381,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/banks:counter_gap",
+   "verdict": "equal",
+   "tests": 14,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/banks:arbiter",
+   "verdict": "equal",
+   "tests": 256,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/banks:halves",
+   "verdict": "equal",
+   "tests": 257,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/banks:lookups",
+   "verdict": "equal",
+   "tests": 1024,
+   "different": 0,
+   "seconds": 0.9
+  },
+  {
+   "part": "core/banks:lookup_ports",
+   "verdict": "equal",
+   "tests": 128,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/banks:fifo_loads",
+   "verdict": "equal",
+   "tests": 12768,
+   "different": 0,
+   "seconds": 2.3
+  },
+  {
+   "part": "core/banks:fifo_stores",
+   "verdict": "equal",
+   "tests": 5320,
+   "different": 0,
+   "seconds": 1.0
+  },
+  {
+   "part": "core/bfp_mac:every_mode_field",
+   "verdict": "equal",
+   "tests": 49152,
+   "different": 0,
+   "seconds": 1.5
+  },
+  {
+   "part": "core/bfp_mac:every_exponent_pair",
+   "verdict": "equal",
+   "tests": 12288,
+   "different": 0,
+   "seconds": 1.3
+  },
+  {
+   "part": "core/bfp_mac:every_mantissa_pair",
+   "verdict": "equal",
+   "tests": 98304,
+   "different": 0,
+   "seconds": 3.3
+  },
+  {
+   "part": "core/bfp_mac:alignment_distances",
+   "verdict": "equal",
+   "tests": 185856,
+   "different": 0,
+   "seconds": 2.5
+  },
+  {
+   "part": "core/bfp_mac:every_group_mask",
+   "verdict": "equal",
+   "tests": 147456,
+   "different": 0,
+   "seconds": 4.5
+  },
+  {
+   "part": "core/bfp_mac:cancellations",
+   "verdict": "equal",
+   "tests": 131072,
+   "different": 0,
+   "seconds": 2.6
+  },
+  {
+   "part": "core/bfp_mac:limits_together",
+   "verdict": "equal",
+   "tests": 122880,
+   "different": 0,
+   "seconds": 4.3
+  },
+  {
+   "part": "core/bfp_mac:exponent_byte_per_lane",
+   "verdict": "equal",
+   "tests": 6144,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/bfp_mac:exponent_255_is_nan",
+   "verdict": "equal",
+   "tests": 4096,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/bfp_mac:bmode_in_ex_times_ex",
+   "verdict": "equal",
+   "tests": 4611,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/bfp_mac:zero_sum_still_aligns",
+   "verdict": "equal",
+   "tests": 40,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/bfp_mac:lane_sum_of_19_bits",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/bfp_mac:lanes_of_64_bits_read_16_bit_elements",
+   "verdict": "equal",
+   "tests": 16,
+   "different": 0,
+   "seconds": 1.6
+  },
+  {
+   "part": "core/bfp_mac:sub_bits_without_accumulator",
+   "verdict": "equal",
+   "tests": 8196,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/bfp_mac:compressed_modes_of_inner_length_16",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/bfp_mac:srsparse_of_after_2",
+   "verdict": "equal",
+   "tests": 96,
+   "different": 0,
+   "seconds": 1.5
+  },
+  {
+   "part": "core/bfp_mac:documented_cycles",
+   "verdict": "equal",
+   "tests": 50,
+   "different": 0,
+   "seconds": 0.7
+  },
+  {
+   "part": "core/bundles:lengths",
+   "verdict": "equal",
+   "tests": 32,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/cascade_mac:states",
+   "verdict": "equal",
+   "tests": 2097152,
+   "different": 0,
+   "seconds": 33.2
+  },
+  {
+   "part": "core/cascade_mac:west_to_east",
+   "verdict": "equal",
+   "tests": 1048576,
+   "different": 0,
+   "seconds": 17.7
+  },
+  {
+   "part": "core/cascade_mac:indices",
+   "verdict": "equal",
+   "tests": 73728,
+   "different": 0,
+   "seconds": 7.1
+  },
+  {
+   "part": "core/cascade_mac:modes",
+   "verdict": "equal",
+   "tests": 461824,
+   "different": 0,
+   "seconds": 8.0
+  },
+  {
+   "part": "core/cascade_mac:registers",
+   "verdict": "equal",
+   "tests": 87552,
+   "different": 0,
+   "seconds": 13.0
+  },
+  {
+   "part": "core/cascade_mac:one_register",
+   "verdict": "equal",
+   "tests": 131072,
+   "different": 0,
+   "seconds": 7.2
+  },
+  {
+   "part": "core/cascade_mac:special_values",
+   "verdict": "equal",
+   "tests": 114688,
+   "different": 0,
+   "seconds": 7.3
+  },
+  {
+   "part": "core/cascade_mac:near_magnitudes",
+   "verdict": "equal",
+   "tests": 196608,
+   "different": 0,
+   "seconds": 4.2
+  },
+  {
+   "part": "core/cascade_mac:free_bits",
+   "verdict": "equal",
+   "tests": 16384,
+   "different": 0,
+   "seconds": 6.9
+  },
+  {
+   "part": "core/cascade_mac:absent_part",
+   "verdict": "equal",
+   "tests": 1028,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/cascade_mac:beside_every_instruction",
+   "verdict": "equal",
+   "tests": 145560,
+   "different": 0,
+   "seconds": 6.8
+  },
+  {
+   "part": "core/cascade_mac:scalar_ports",
+   "verdict": "equal",
+   "tests": 101376,
+   "different": 0,
+   "seconds": 4.6
+  },
+  {
+   "part": "core/cascade_mac:register_form_port",
+   "verdict": "equal",
+   "tests": 8,
+   "different": 0,
+   "seconds": 1.5
+  },
+  {
+   "part": "core/cascade_mac:word_order",
+   "verdict": "equal",
+   "tests": 3,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/cascade_mac:shared_word",
+   "verdict": "equal",
+   "tests": 7,
+   "different": 0,
+   "seconds": 0.7
+  },
+  {
+   "part": "core/cascade_mac:shared_index",
+   "verdict": "equal",
+   "tests": 5,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/cascade_mac:stall_between",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/cascade_mac:operand_cycles",
+   "verdict": "equal",
+   "tests": 36,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/cascade_mac:results",
+   "verdict": "equal",
+   "tests": 6,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/cascade_mac:one_register_cycles",
+   "verdict": "equal",
+   "tests": 1,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/cascade_mac:index_chain",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/cascade_mac:index_written",
+   "verdict": "equal",
+   "tests": 5,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/cascade_mac:index_loop",
+   "verdict": "equal",
+   "tests": 1,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/cascade_mac:waiting",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/cascade_mac:rate",
+   "verdict": "equal",
+   "tests": 1,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/collisions:one_register",
+   "verdict": "equal",
+   "tests": 30320,
+   "different": 0,
+   "seconds": 5.1
+  },
+  {
+   "part": "core/collisions:later_result_wins",
+   "verdict": "equal",
+   "tests": 75264,
+   "different": 0,
+   "seconds": 2.1
+  },
+  {
+   "part": "core/collisions:one_bundle_ored",
+   "verdict": "equal",
+   "tests": 94080,
+   "different": 0,
+   "seconds": 1.7
+  },
+  {
+   "part": "core/collisions:vector_ports",
+   "verdict": "equal",
+   "tests": 56624,
+   "different": 0,
+   "seconds": 1.8
+  },
+  {
+   "part": "core/collisions:accumulator_port",
+   "verdict": "equal",
+   "tests": 38016,
+   "different": 0,
+   "seconds": 1.3
+  },
+  {
+   "part": "core/collisions:fifo_data_bus",
+   "verdict": "equal",
+   "tests": 18816,
+   "different": 0,
+   "seconds": 2.0
+  },
+  {
+   "part": "core/compare:every_int8_pair",
+   "verdict": "equal",
+   "tests": 8192,
+   "different": 0,
+   "seconds": 1.1
+  },
+  {
+   "part": "core/compare:halfwords_against_edges",
+   "verdict": "equal",
+   "tests": 2097152,
+   "different": 0,
+   "seconds": 56.3
+  },
+  {
+   "part": "core/compare:words_with_carries",
+   "verdict": "equal",
+   "tests": 786432,
+   "different": 0,
+   "seconds": 21.5
+  },
+  {
+   "part": "core/compare:every_halfword_of_one_source",
+   "verdict": "equal",
+   "tests": 26880,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/compare:bf16_values_against_every_class",
+   "verdict": "equal",
+   "tests": 1392640,
+   "different": 0,
+   "seconds": 37.4
+  },
+  {
+   "part": "core/compare:every_bit_of_sel",
+   "verdict": "equal",
+   "tests": 688,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/compare:every_definition",
+   "verdict": "equal",
+   "tests": 178177,
+   "different": 0,
+   "seconds": 3.1
+  },
+  {
+   "part": "core/compare:every_pair_of_bf16",
+   "verdict": "equal",
+   "tests": 65536,
+   "different": 0,
+   "seconds": 18.0
+  },
+  {
+   "part": "core/compare:every_pair_of_halfwords_register_0",
+   "verdict": "equal",
+   "tests": 131072,
+   "different": 0,
+   "seconds": 22.4
+  },
+  {
+   "part": "core/compare:every_pair_of_halfwords_register_1",
+   "verdict": "equal",
+   "tests": 131072,
+   "different": 0,
+   "seconds": 22.1
+  },
+  {
+   "part": "core/compare:every_pair_of_halfwords_added",
+   "verdict": "equal",
+   "tests": 65536,
+   "different": 0,
+   "seconds": 4.0
+  },
+  {
+   "part": "core/compare:every_pair_of_halfwords_size_3_register_0",
+   "verdict": "equal",
+   "tests": 131072,
+   "different": 0,
+   "seconds": 32.8
+  },
+  {
+   "part": "core/compare:every_pair_of_halfwords_size_3_register_1",
+   "verdict": "equal",
+   "tests": 131072,
+   "different": 0,
+   "seconds": 38.0
+  },
+  {
+   "part": "core/compare:every_word_of_one_source",
+   "verdict": "equal",
+   "tests": 131072,
+   "different": 0,
+   "seconds": 23.8
+  },
+  {
+   "part": "core/compare:bf16_order",
+   "verdict": "equal",
+   "tests": 61,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/compare:maxdiff_wraps",
+   "verdict": "equal",
+   "tests": 36,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/compare:crsat_changes_nothing",
+   "verdict": "equal",
+   "tests": 22272,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/compare:masks_of_32_bit_lanes",
+   "verdict": "equal",
+   "tests": 4883,
+   "different": 0,
+   "seconds": 0.7
+  },
+  {
+   "part": "core/compare:size_3_splits_carries_at_16_bits",
+   "verdict": "equal",
+   "tests": 24576,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/compare:size_3_changes_nothing_elsewhere",
+   "verdict": "equal",
+   "tests": 28672,
+   "different": 0,
+   "seconds": 0.9
+  },
+  {
+   "part": "core/compare:gtz_transforms_every_lane",
+   "verdict": "equal",
+   "tests": 96,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/compare:abs_of_a_negative_float",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/compare:veqz_reads_in_cycle_1",
+   "verdict": "equal",
+   "tests": 72,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/compare:xor_difference_and_saturating_add",
+   "verdict": "equal",
+   "tests": 262144,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/compare:nan_test_and_replacement",
+   "verdict": "equal",
+   "tests": 66044,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/compare:bf16_equality_from_the_integer_ones",
+   "verdict": "equal",
+   "tests": 3145729,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/control_flow:delay_slots",
+   "verdict": "equal",
+   "tests": 8,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:conditions",
+   "verdict": "equal",
+   "tests": 24,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:targets",
+   "verdict": "equal",
+   "tests": 7,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:nested",
+   "verdict": "equal",
+   "tests": 5,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:jl_in_delay_slot",
+   "verdict": "equal",
+   "tests": 15,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:link",
+   "verdict": "equal",
+   "tests": 11,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:producers",
+   "verdict": "equal",
+   "tests": 288,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/control_flow:program_memory_end",
+   "verdict": "equal",
+   "tests": 3,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:address_bus",
+   "verdict": "equal",
+   "tests": 864,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/control_flow:address_bus_st_slot",
+   "verdict": "equal",
+   "tests": 672,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/control_flow:states",
+   "verdict": "equal",
+   "tests": 8192,
+   "different": 0,
+   "seconds": 1.6
+  },
+  {
+   "part": "core/control_flow:cycles_of_jumps",
+   "verdict": "equal",
+   "tests": 24,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:cycles_of_lock_instructions",
+   "verdict": "equal",
+   "tests": 25,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:where_a_wait_stops",
+   "verdict": "equal",
+   "tests": 110,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:stores_behind_a_wait",
+   "verdict": "equal",
+   "tests": 271,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/control_flow:results_wait",
+   "verdict": "equal",
+   "tests": 33,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:done_bundles",
+   "verdict": "equal",
+   "tests": 3,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:done_and_scalar_stores",
+   "verdict": "equal",
+   "tests": 33,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:done_and_vector_stores",
+   "verdict": "equal",
+   "tests": 108,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/control_flow:events_change_nothing",
+   "verdict": "equal",
+   "tests": 4097,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/conversions:srs",
+   "verdict": "equal",
+   "tests": 163840,
+   "different": 0,
+   "seconds": 1.8
+  },
+  {
+   "part": "core/conversions:srs_powers",
+   "verdict": "equal",
+   "tests": 524288,
+   "different": 0,
+   "seconds": 3.0
+  },
+  {
+   "part": "core/conversions:ups",
+   "verdict": "equal",
+   "tests": 1740800,
+   "different": 0,
+   "seconds": 10.2
+  },
+  {
+   "part": "core/conversions:random_shifts",
+   "verdict": "equal",
+   "tests": 1572864,
+   "different": 0,
+   "seconds": 9.4
+  },
+  {
+   "part": "core/conversions:pack",
+   "verdict": "equal",
+   "tests": 148992,
+   "different": 0,
+   "seconds": 0.9
+  },
+  {
+   "part": "core/conversions:unpack",
+   "verdict": "equal",
+   "tests": 3072,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/conversions:srs_flags",
+   "verdict": "equal",
+   "tests": 622592,
+   "different": 0,
+   "seconds": 4.3
+  },
+  {
+   "part": "core/conversions:ups_flags",
+   "verdict": "equal",
+   "tests": 242688,
+   "different": 0,
+   "seconds": 2.4
+  },
+  {
+   "part": "core/conversions:rounding",
+   "verdict": "equal",
+   "tests": 704,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/conversions:left_shifts",
+   "verdict": "equal",
+   "tests": 16913,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/conversions:flag_ends",
+   "verdict": "equal",
+   "tests": 4174,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/conversions:lanes_are_signed",
+   "verdict": "equal",
+   "tests": 2048,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/conversions:saturation_mode_2",
+   "verdict": "equal",
+   "tests": 192,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/conversions:ups_range",
+   "verdict": "equal",
+   "tests": 192,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/conversions:ups_flag_of_minus_one",
+   "verdict": "equal",
+   "tests": 24,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/conversions:reads",
+   "verdict": "equal",
+   "tests": 225280,
+   "different": 0,
+   "seconds": 3.0
+  },
+  {
+   "part": "core/conversions:flag_moves",
+   "verdict": "equal",
+   "tests": 47104,
+   "different": 0,
+   "seconds": 1.8
+  },
+  {
+   "part": "core/conversions:two_steps",
+   "verdict": "equal",
+   "tests": 196610,
+   "different": 0,
+   "seconds": 1.1
+  },
+  {
+   "part": "core/converting_memory:store_srs",
+   "verdict": "equal",
+   "tests": 786432,
+   "different": 0,
+   "seconds": 5.5
+  },
+  {
+   "part": "core/converting_memory:load_ups",
+   "verdict": "equal",
+   "tests": 786432,
+   "different": 0,
+   "seconds": 5.6
+  },
+  {
+   "part": "core/converting_memory:load_unpack",
+   "verdict": "equal",
+   "tests": 24576,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/converting_memory:store_pack",
+   "verdict": "equal",
+   "tests": 589824,
+   "different": 0,
+   "seconds": 5.4
+  },
+  {
+   "part": "core/converting_memory:load_bf16",
+   "verdict": "equal",
+   "tests": 36864,
+   "different": 0,
+   "seconds": 1.4
+  },
+  {
+   "part": "core/converting_memory:store_bf16",
+   "verdict": "equal",
+   "tests": 589824,
+   "different": 0,
+   "seconds": 5.5
+  },
+  {
+   "part": "core/converting_memory:block_float_fifo",
+   "verdict": "equal",
+   "tests": 229824,
+   "different": 0,
+   "seconds": 3.1
+  },
+  {
+   "part": "core/converting_memory:address_limits",
+   "verdict": "equal",
+   "tests": 57344,
+   "different": 0,
+   "seconds": 2.7
+  },
+  {
+   "part": "core/converting_memory:access_width",
+   "verdict": "equal",
+   "tests": 1158,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/converting_memory:loops_srs",
+   "verdict": "equal",
+   "tests": 1032,
+   "different": 0,
+   "seconds": 7.1
+  },
+  {
+   "part": "core/converting_memory:loops_ups",
+   "verdict": "equal",
+   "tests": 1032,
+   "different": 0,
+   "seconds": 7.0
+  },
+  {
+   "part": "core/converting_memory:loops_pack",
+   "verdict": "equal",
+   "tests": 516,
+   "different": 0,
+   "seconds": 3.5
+  },
+  {
+   "part": "core/converting_memory:loops_unpack",
+   "verdict": "equal",
+   "tests": 516,
+   "different": 0,
+   "seconds": 3.5
+  },
+  {
+   "part": "core/converting_memory:loops_push",
+   "verdict": "equal",
+   "tests": 387,
+   "different": 0,
+   "seconds": 2.7
+  },
+  {
+   "part": "core/converting_memory:store_bf16_all",
+   "verdict": "equal",
+   "tests": 1026,
+   "different": 0,
+   "seconds": 10.6
+  },
+  {
+   "part": "core/converting_memory:streams",
+   "verdict": "equal",
+   "tests": 1158,
+   "different": 0,
+   "seconds": 0.7
+  },
+  {
+   "part": "core/converting_memory:long_streams",
+   "verdict": "equal",
+   "tests": 3,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/converting_memory:push_fill",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/converting_memory:seeking_flush",
+   "verdict": "equal",
+   "tests": 198,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/converting_memory:fifo_order",
+   "verdict": "equal",
+   "tests": 69144,
+   "different": 0,
+   "seconds": 1.0
+  },
+  {
+   "part": "core/converting_memory:flush_conv_is_flush",
+   "verdict": "equal",
+   "tests": 513,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/converting_memory:store_reads",
+   "verdict": "equal",
+   "tests": 101,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/converting_memory:load_reads",
+   "verdict": "equal",
+   "tests": 40,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/converting_memory:result_cycles",
+   "verdict": "equal",
+   "tests": 86,
+   "different": 0,
+   "seconds": 1.5
+  },
+  {
+   "part": "core/converting_memory:stored_bytes",
+   "verdict": "equal",
+   "tests": 46,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/converting_memory:fused_saves",
+   "verdict": "equal",
+   "tests": 7,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/dependences:nothing_else",
+   "verdict": "equal",
+   "tests": 2477776,
+   "different": 0,
+   "seconds": 16.2
+  },
+  {
+   "part": "core/dependences:sticky_flags",
+   "verdict": "equal",
+   "tests": 4400,
+   "different": 0,
+   "seconds": 3.6
+  },
+  {
+   "part": "core/dependences:listed_shows",
+   "verdict": "equal",
+   "tests": 4964,
+   "different": 0,
+   "seconds": 10.1
+  },
+  {
+   "part": "core/events:instructions",
+   "verdict": "equal",
+   "tests": 775,
+   "different": 0,
+   "seconds": 4.4
+  },
+  {
+   "part": "core/events:flags",
+   "verdict": "equal",
+   "tests": 34846,
+   "different": 0,
+   "seconds": 2.5
+  },
+  {
+   "part": "core/events:control",
+   "verdict": "equal",
+   "tests": 23,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/events:streams_and_cascades",
+   "verdict": "equal",
+   "tests": 21,
+   "different": 0,
+   "seconds": 1.1
+  },
+  {
+   "part": "core/events:bundles",
+   "verdict": "equal",
+   "tests": 7,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/events:cycles_of_events",
+   "verdict": "equal",
+   "tests": 8,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/events:waits",
+   "verdict": "equal",
+   "tests": 72,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/events:unavailable_lock",
+   "verdict": "equal",
+   "tests": 64,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/events:counter_overflow",
+   "verdict": "equal",
+   "tests": 23,
+   "different": 0,
+   "seconds": 2.6
+  },
+  {
+   "part": "core/float_conversions:widen",
+   "verdict": "equal",
+   "tests": 6144,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_conversions:narrow",
+   "verdict": "equal",
+   "tests": 294912,
+   "different": 0,
+   "seconds": 3.3
+  },
+  {
+   "part": "core/float_conversions:narrow_all",
+   "verdict": "equal",
+   "tests": 528,
+   "different": 0,
+   "seconds": 6.3
+  },
+  {
+   "part": "core/float_conversions:floor",
+   "verdict": "equal",
+   "tests": 524288,
+   "different": 0,
+   "seconds": 2.2
+  },
+  {
+   "part": "core/float_conversions:floor_flags",
+   "verdict": "equal",
+   "tests": 524288,
+   "different": 0,
+   "seconds": 3.1
+  },
+  {
+   "part": "core/float_conversions:to_int",
+   "verdict": "equal",
+   "tests": 419840,
+   "different": 0,
+   "seconds": 2.0
+  },
+  {
+   "part": "core/float_conversions:to_float",
+   "verdict": "equal",
+   "tests": 32768,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/float_conversions:to_int_all",
+   "verdict": "equal",
+   "tests": 32776,
+   "different": 0,
+   "seconds": 57.3
+  },
+  {
+   "part": "core/float_conversions:to_float_all",
+   "verdict": "equal",
+   "tests": 32776,
+   "different": 0,
+   "seconds": 49.2
+  },
+  {
+   "part": "core/float_conversions:block_floats",
+   "verdict": "equal",
+   "tests": 1059328,
+   "different": 0,
+   "seconds": 6.0
+  },
+  {
+   "part": "core/float_conversions:block_fractions_8",
+   "verdict": "equal",
+   "tests": 320,
+   "different": 0,
+   "seconds": 26.7
+  },
+  {
+   "part": "core/float_conversions:block_fractions_16",
+   "verdict": "equal",
+   "tests": 320,
+   "different": 0,
+   "seconds": 27.0
+  },
+  {
+   "part": "core/float_conversions:ebs8_to_ebs16",
+   "verdict": "equal",
+   "tests": 393216,
+   "different": 0,
+   "seconds": 1.6
+  },
+  {
+   "part": "core/float_conversions:masks",
+   "verdict": "equal",
+   "tests": 138240,
+   "different": 0,
+   "seconds": 0.7
+  },
+  {
+   "part": "core/float_conversions:mask_gates",
+   "verdict": "equal",
+   "tests": 73728,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/float_conversions:flag_bits",
+   "verdict": "equal",
+   "tests": 33,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/float_conversions:block_float_flags",
+   "verdict": "equal",
+   "tests": 5,
+   "different": 0,
+   "seconds": 1.0
+  },
+  {
+   "part": "core/float_conversions:rounding",
+   "verdict": "equal",
+   "tests": 18432,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/float_conversions:denormals",
+   "verdict": "equal",
+   "tests": 66,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_conversions:block_float_specials",
+   "verdict": "equal",
+   "tests": 11,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_conversions:block_float_exponent",
+   "verdict": "equal",
+   "tests": 8,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_conversions:nan_narrowing",
+   "verdict": "equal",
+   "tests": 272,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_conversions:fixed_modes",
+   "verdict": "equal",
+   "tests": 49152,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/float_conversions:casts",
+   "verdict": "equal",
+   "tests": 262145,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/float_conversions:ebs_without_normalising",
+   "verdict": "equal",
+   "tests": 6,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_conversions:mask_reads",
+   "verdict": "equal",
+   "tests": 9,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_conversions:flag_cycles",
+   "verdict": "equal",
+   "tests": 9,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_conversions:flags_lost_to_a_move",
+   "verdict": "equal",
+   "tests": 9,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_conversions:flags_accumulate",
+   "verdict": "equal",
+   "tests": 9,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/float_mac:every_bf16",
+   "verdict": "equal",
+   "tests": 114688,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/float_mac:adds_of_special_values",
+   "verdict": "equal",
+   "tests": 238592,
+   "different": 0,
+   "seconds": 2.0
+  },
+  {
+   "part": "core/float_mac:macs_of_special_values",
+   "verdict": "equal",
+   "tests": 262144,
+   "different": 0,
+   "seconds": 3.9
+  },
+  {
+   "part": "core/float_mac:every_configuration_word",
+   "verdict": "equal",
+   "tests": 663552,
+   "different": 0,
+   "seconds": 9.7
+  },
+  {
+   "part": "core/float_mac:other_modes",
+   "verdict": "equal",
+   "tests": 251904,
+   "different": 0,
+   "seconds": 2.4
+  },
+  {
+   "part": "core/float_mac:flag_masks",
+   "verdict": "equal",
+   "tests": 107520,
+   "different": 0,
+   "seconds": 1.0
+  },
+  {
+   "part": "core/float_mac:cancellations",
+   "verdict": "equal",
+   "tests": 983040,
+   "different": 0,
+   "seconds": 15.9
+  },
+  {
+   "part": "core/float_mac:wrapping_sums",
+   "verdict": "equal",
+   "tests": 757248,
+   "different": 0,
+   "seconds": 26.4
+  },
+  {
+   "part": "core/float_mac:rounding_carries",
+   "verdict": "equal",
+   "tests": 524288,
+   "different": 0,
+   "seconds": 7.7
+  },
+  {
+   "part": "core/float_mac:wide_lane_pairs",
+   "verdict": "equal",
+   "tests": 786432,
+   "different": 0,
+   "seconds": 11.4
+  },
+  {
+   "part": "core/float_mac:not_ieee_sums",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/float_mac:small_values",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 1.0
+  },
+  {
+   "part": "core/float_mac:odd_lanes_of_64_bits",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/float_mac:lane_negation",
+   "verdict": "equal",
+   "tests": 68,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/float_mac:other_modes_do_not_multiply",
+   "verdict": "equal",
+   "tests": 3713,
+   "different": 0,
+   "seconds": 8.8
+  },
+  {
+   "part": "core/float_mac:exponents_without_products",
+   "verdict": "equal",
+   "tests": 2,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/float_mac:accumulator_distances",
+   "verdict": "equal",
+   "tests": 120,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/float_mac:flag_cycles",
+   "verdict": "equal",
+   "tests": 89,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/float_mac:operand_distances",
+   "verdict": "equal",
+   "tests": 10,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/functions:inv_every_mantissa",
+   "verdict": "equal",
+   "tests": 75497472,
+   "different": 0,
+   "seconds": 4.0
+  },
+  {
+   "part": "core/functions:sqrt_every_mantissa",
+   "verdict": "equal",
+   "tests": 50331648,
+   "different": 0,
+   "seconds": 2.7
+  },
+  {
+   "part": "core/functions:invsqrt_every_mantissa",
+   "verdict": "equal",
+   "tests": 50331648,
+   "different": 0,
+   "seconds": 2.7
+  },
+  {
+   "part": "core/functions:exponents",
+   "verdict": "equal",
+   "tests": 12750684161,
+   "different": 0,
+   "seconds": 25.5
+  },
+  {
+   "part": "core/functions:inv_converting_forms",
+   "verdict": "equal",
+   "tests": 14495514624,
+   "different": 0,
+   "seconds": 28.5
+  },
+  {
+   "part": "core/functions:sqrt_converting_forms",
+   "verdict": "equal",
+   "tests": 14495514624,
+   "different": 0,
+   "seconds": 28.4
+  },
+  {
+   "part": "core/functions:invsqrt_converting_forms",
+   "verdict": "equal",
+   "tests": 14495514624,
+   "different": 0,
+   "seconds": 28.4
+  },
+  {
+   "part": "core/functions:monotonicity_and_inexact",
+   "verdict": "equal",
+   "tests": 100663303,
+   "different": 0,
+   "seconds": 3.2
+  },
+  {
+   "part": "core/functions:special_values",
+   "verdict": "equal",
+   "tests": 14,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/functions:not_correctly_rounded",
+   "verdict": "equal",
+   "tests": 32263,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/functions:vexp2_saturates",
+   "verdict": "equal",
+   "tests": 15661,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/functions:vexp2_every_upper_half",
+   "verdict": "equal",
+   "tests": 2097152,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/functions:vtanh_every_upper_half",
+   "verdict": "equal",
+   "tests": 2097152,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/functions:vector_low_half",
+   "verdict": "equal",
+   "tests": 1025,
+   "different": 0,
+   "seconds": 0.7
+  },
+  {
+   "part": "core/functions:nan_on_all_bits",
+   "verdict": "equal",
+   "tests": 10,
+   "different": 0,
+   "seconds": 0.9
+  },
+  {
+   "part": "core/functions:registers",
+   "verdict": "equal",
+   "tests": 211968,
+   "different": 0,
+   "seconds": 7.8
+  },
+  {
+   "part": "core/functions:shifts",
+   "verdict": "equal",
+   "tests": 411648,
+   "different": 0,
+   "seconds": 6.2
+  },
+  {
+   "part": "core/functions:flag_masks",
+   "verdict": "equal",
+   "tests": 196608,
+   "different": 0,
+   "seconds": 2.1
+  },
+  {
+   "part": "core/functions:control_registers",
+   "verdict": "equal",
+   "tests": 458752,
+   "different": 0,
+   "seconds": 3.9
+  },
+  {
+   "part": "core/functions:seven_in_flight",
+   "verdict": "equal",
+   "tests": 16384,
+   "different": 0,
+   "seconds": 3.7
+  },
+  {
+   "part": "core/functions:one_converter",
+   "verdict": "equal",
+   "tests": 12312,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/functions:late_operands",
+   "verdict": "equal",
+   "tests": 49152,
+   "different": 0,
+   "seconds": 1.4
+  },
+  {
+   "part": "core/hazards:same_bundle",
+   "verdict": "equal",
+   "tests": 766988,
+   "different": 0,
+   "seconds": 21.8
+  },
+  {
+   "part": "core/hazards:next_bundle",
+   "verdict": "equal",
+   "tests": 989267,
+   "different": 0,
+   "seconds": 18.6
+  },
+  {
+   "part": "core/hazards:two_and_three",
+   "verdict": "equal",
+   "tests": 1980300,
+   "different": 0,
+   "seconds": 20.7
+  },
+  {
+   "part": "core/hazards:four_and_five",
+   "verdict": "equal",
+   "tests": 1971626,
+   "different": 0,
+   "seconds": 19.9
+  },
+  {
+   "part": "core/hazards:six_to_eight",
+   "verdict": "equal",
+   "tests": 2956613,
+   "different": 0,
+   "seconds": 21.7
+  },
+  {
+   "part": "core/hazards:values",
+   "verdict": "equal",
+   "tests": 423744,
+   "different": 0,
+   "seconds": 20.1
+  },
+  {
+   "part": "core/hazards:own_pointer",
+   "verdict": "equal",
+   "tests": 1536,
+   "different": 0,
+   "seconds": 1.4
+  },
+  {
+   "part": "core/hazards:fixed_register_readers",
+   "verdict": "equal",
+   "tests": 16960,
+   "different": 0,
+   "seconds": 19.1
+  },
+  {
+   "part": "core/hazards:fixed_register_results",
+   "verdict": "equal",
+   "tests": 18228,
+   "different": 0,
+   "seconds": 17.5
+  },
+  {
+   "part": "core/hazards:rounding_mode",
+   "verdict": "equal",
+   "tests": 1680,
+   "different": 0,
+   "seconds": 1.6
+  },
+  {
+   "part": "core/hazards:quad_and_vector_writes",
+   "verdict": "equal",
+   "tests": 2064,
+   "different": 0,
+   "seconds": 2.1
+  },
+  {
+   "part": "core/hazards:stores_that_collide",
+   "verdict": "equal",
+   "tests": 624,
+   "different": 0,
+   "seconds": 0.9
+  },
+  {
+   "part": "core/hazards:shared_units",
+   "verdict": "equal",
+   "tests": 64,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/hazards:one_port_for_encoded_r",
+   "verdict": "equal",
+   "tests": 1048,
+   "different": 0,
+   "seconds": 1.0
+  },
+  {
+   "part": "core/hazards:dj_read_port",
+   "verdict": "equal",
+   "tests": 512,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/hazards:control_registers",
+   "verdict": "equal",
+   "tests": 16576,
+   "different": 0,
+   "seconds": 3.7
+  },
+  {
+   "part": "core/hazards:no_interlock",
+   "verdict": "equal",
+   "tests": 6000,
+   "different": 0,
+   "seconds": 12.5
+  },
+  {
+   "part": "core/hazards:address_read_port",
+   "verdict": "equal",
+   "tests": 1958,
+   "different": 0,
+   "seconds": 2.6
+  },
+  {
+   "part": "core/hazards:register_jump_read_port",
+   "verdict": "equal",
+   "tests": 5,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/hazards:r_second_port",
+   "verdict": "equal",
+   "tests": 1001,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/hazards:x_read_port",
+   "verdict": "equal",
+   "tests": 1401,
+   "different": 0,
+   "seconds": 2.0
+  },
+  {
+   "part": "core/hazards:accumulator_read_port",
+   "verdict": "equal",
+   "tests": 1001,
+   "different": 0,
+   "seconds": 1.6
+  },
+  {
+   "part": "core/hazards:fifo_read_port",
+   "verdict": "equal",
+   "tests": 1201,
+   "different": 0,
+   "seconds": 1.1
+  },
+  {
+   "part": "core/hazards:pop_and_fifo_reads",
+   "verdict": "equal",
+   "tests": 1801,
+   "different": 0,
+   "seconds": 2.3
+  },
+  {
+   "part": "core/hazards:pop_and_fifo_writes",
+   "verdict": "equal",
+   "tests": 1201,
+   "different": 0,
+   "seconds": 1.6
+  },
+  {
+   "part": "core/hazards:bypassed_operand",
+   "verdict": "equal",
+   "tests": 200,
+   "different": 0,
+   "seconds": 4.1
+  },
+  {
+   "part": "core/hazards:ups_unit",
+   "verdict": "equal",
+   "tests": 1001,
+   "different": 0,
+   "seconds": 1.4
+  },
+  {
+   "part": "core/hazards:float_to_fixed_unit",
+   "verdict": "equal",
+   "tests": 1201,
+   "different": 0,
+   "seconds": 1.1
+  },
+  {
+   "part": "core/instructions:states",
+   "verdict": "equal",
+   "tests": 1572864,
+   "different": 0,
+   "seconds": 14.4
+  },
+  {
+   "part": "core/integer_mac:configuration_words_that_multiply",
+   "verdict": "equal",
+   "tests": 142,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/integer_mac:mode_table",
+   "verdict": "equal",
+   "tests": 385,
+   "different": 0,
+   "seconds": 42.0
+  },
+  {
+   "part": "core/integer_mac:every_mode_field",
+   "verdict": "equal",
+   "tests": 98304,
+   "different": 0,
+   "seconds": 1.9
+  },
+  {
+   "part": "core/integer_mac:every_configuration_bit",
+   "verdict": "equal",
+   "tests": 43200,
+   "different": 0,
+   "seconds": 1.7
+  },
+  {
+   "part": "core/integer_mac:every_byte_pair",
+   "verdict": "equal",
+   "tests": 67584,
+   "different": 0,
+   "seconds": 4.8
+  },
+  {
+   "part": "core/integer_mac:every_16_bit_element",
+   "verdict": "equal",
+   "tests": 1310720,
+   "different": 0,
+   "seconds": 36.6
+  },
+  {
+   "part": "core/integer_mac:ends_and_random_side_by_side",
+   "verdict": "equal",
+   "tests": 110592,
+   "different": 0,
+   "seconds": 3.0
+  },
+  {
+   "part": "core/integer_mac:every_mask_byte",
+   "verdict": "equal",
+   "tests": 147456,
+   "different": 0,
+   "seconds": 7.1
+  },
+  {
+   "part": "core/integer_mac:accumulators_at_their_limits",
+   "verdict": "equal",
+   "tests": 36864,
+   "different": 0,
+   "seconds": 1.3
+  },
+  {
+   "part": "core/integer_mac:shared_registers",
+   "verdict": "equal",
+   "tests": 64000,
+   "different": 0,
+   "seconds": 7.1
+  },
+  {
+   "part": "core/integer_mac:word_zero_is_a_product",
+   "verdict": "equal",
+   "tests": 512,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/integer_mac:complex_products",
+   "verdict": "equal",
+   "tests": 512,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/integer_mac:amode_3_has_no_products",
+   "verdict": "equal",
+   "tests": 5120,
+   "different": 0,
+   "seconds": 1.0
+  },
+  {
+   "part": "core/integer_mac:compressed_operand",
+   "verdict": "equal",
+   "tests": 32,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/integer_mac:second_compressed_operand",
+   "verdict": "equal",
+   "tests": 13,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/integer_mac:results_after_2_and_6",
+   "verdict": "equal",
+   "tests": 856,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/integer_mac:operands_read_in_cycle_1_accumulator_in_4",
+   "verdict": "equal",
+   "tests": 2164,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/link_timing:stream_results",
+   "verdict": "equal",
+   "tests": 3,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/link_timing:write_operands",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/link_timing:send_operand",
+   "verdict": "equal",
+   "tests": 2,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/link_timing:control_reads",
+   "verdict": "equal",
+   "tests": 5,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/link_timing:moves_without_word",
+   "verdict": "equal",
+   "tests": 33,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/link_timing:blocking_read",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/link_timing:blocking_receive",
+   "verdict": "equal",
+   "tests": 13,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/link_timing:blocking_write",
+   "verdict": "equal",
+   "tests": 3,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/link_timing:word_out_and_word_in",
+   "verdict": "equal",
+   "tests": 2,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/link_timing:full_loopback",
+   "verdict": "equal",
+   "tests": 2,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/link_timing:passing_on",
+   "verdict": "equal",
+   "tests": 13,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/link_timing:frozen_pipeline",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/link_timing:pairing",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/link_timing:read_behind_write",
+   "verdict": "equal",
+   "tests": 21,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/link_timing:one_per_bundle",
+   "verdict": "equal",
+   "tests": 3,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/link_timing:index_loop",
+   "verdict": "equal",
+   "tests": 2,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/link_timing:two_results",
+   "verdict": "equal",
+   "tests": 18,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/link_timing:core_to_core",
+   "verdict": "equal",
+   "tests": 8,
+   "different": 0,
+   "seconds": 1.3
+  },
+  {
+   "part": "core/link_timing:freed_place",
+   "verdict": "equal",
+   "tests": 2,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/link_timing:cascade_programs",
+   "verdict": "equal",
+   "tests": 1024,
+   "different": 0,
+   "seconds": 49.9
+  },
+  {
+   "part": "core/link_timing:loopback_programs",
+   "verdict": "equal",
+   "tests": 4096,
+   "different": 0,
+   "seconds": 13.9
+  },
+  {
+   "part": "core/lock_masters:three_cores",
+   "verdict": "equal",
+   "tests": 35,
+   "different": 0,
+   "seconds": 3.3
+  },
+  {
+   "part": "core/lock_masters:two_cores",
+   "verdict": "equal",
+   "tests": 591,
+   "different": 0,
+   "seconds": 5.8
+  },
+  {
+   "part": "core/lock_masters:three_and_four_cores",
+   "verdict": "equal",
+   "tests": 134,
+   "different": 0,
+   "seconds": 5.0
+  },
+  {
+   "part": "core/lock_masters:close_two_cores",
+   "verdict": "equal",
+   "tests": 542,
+   "different": 0,
+   "seconds": 9.0
+  },
+  {
+   "part": "core/lock_masters:close_three_cores",
+   "verdict": "equal",
+   "tests": 168,
+   "different": 0,
+   "seconds": 3.8
+  },
+  {
+   "part": "core/lock_masters:close_four_cores",
+   "verdict": "equal",
+   "tests": 79,
+   "different": 0,
+   "seconds": 2.5
+  },
+  {
+   "part": "core/lock_masters:new_context",
+   "verdict": "equal",
+   "tests": 8,
+   "different": 0,
+   "seconds": 5.7
+  },
+  {
+   "part": "core/lock_masters:new_context_high_locks",
+   "verdict": "equal",
+   "tests": 8,
+   "different": 0,
+   "seconds": 5.5
+  },
+  {
+   "part": "core/lock_masters:core_reset",
+   "verdict": "equal",
+   "tests": 49,
+   "different": 0,
+   "seconds": 11.3
+  },
+  {
+   "part": "core/lock_masters:channel_releases",
+   "verdict": "equal",
+   "tests": 14,
+   "different": 0,
+   "seconds": 7.8
+  },
+  {
+   "part": "core/lock_masters:channel_acquires",
+   "verdict": "equal",
+   "tests": 9,
+   "different": 0,
+   "seconds": 31.9
+  },
+  {
+   "part": "core/locks:one_instruction",
+   "verdict": "equal",
+   "tests": 4096,
+   "different": 0,
+   "seconds": 1.6
+  },
+  {
+   "part": "core/locks:every_change",
+   "verdict": "equal",
+   "tests": 16384,
+   "different": 0,
+   "seconds": 5.8
+  },
+  {
+   "part": "core/locks:close_together",
+   "verdict": "equal",
+   "tests": 20480,
+   "different": 0,
+   "seconds": 29.7
+  },
+  {
+   "part": "core/locks:close_with_conflicts",
+   "verdict": "equal",
+   "tests": 20480,
+   "different": 0,
+   "seconds": 32.6
+  },
+  {
+   "part": "core/locks:two_close",
+   "verdict": "equal",
+   "tests": 80,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/locks:different_tiles",
+   "verdict": "equal",
+   "tests": 9588,
+   "different": 0,
+   "seconds": 14.9
+  },
+  {
+   "part": "core/locks:stall_cycles",
+   "verdict": "equal",
+   "tests": 28,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/locks:hidden_stalls",
+   "verdict": "equal",
+   "tests": 27,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/locks:left_behind",
+   "verdict": "equal",
+   "tests": 64,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/locks:lock_ids",
+   "verdict": "equal",
+   "tests": 128,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/locks:no_module",
+   "verdict": "equal",
+   "tests": 92,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/locks:wake_up",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 4.1
+  },
+  {
+   "part": "core/locks:stores_before_a_wake_up",
+   "verdict": "equal",
+   "tests": 7726,
+   "different": 0,
+   "seconds": 3.7
+  },
+  {
+   "part": "core/locks:stores_in_the_rel_bundle",
+   "verdict": "equal",
+   "tests": 4800,
+   "different": 0,
+   "seconds": 1.1
+  },
+  {
+   "part": "core/locks:stores_before_a_dma",
+   "verdict": "equal",
+   "tests": 3088,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/locks:second_writer",
+   "verdict": "equal",
+   "tests": 3,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/locks:behind_a_wait",
+   "verdict": "equal",
+   "tests": 1296,
+   "different": 0,
+   "seconds": 0.9
+  },
+  {
+   "part": "core/loop_registers:waiting_cores",
+   "verdict": "equal",
+   "tests": 2050,
+   "different": 0,
+   "seconds": 2.5
+  },
+  {
+   "part": "core/loops:random_compiled",
+   "verdict": "equal",
+   "tests": 3208,
+   "different": 0,
+   "seconds": 1.9
+  },
+  {
+   "part": "core/loops:random_any",
+   "verdict": "equal",
+   "tests": 3208,
+   "different": 0,
+   "seconds": 2.4
+  },
+  {
+   "part": "core/loops:random_wild",
+   "verdict": "equal",
+   "tests": 6422,
+   "different": 0,
+   "seconds": 5.9
+  },
+  {
+   "part": "core/loops:passes",
+   "verdict": "equal",
+   "tests": 5,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/loops:fetched_passes",
+   "verdict": "equal",
+   "tests": 9,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/loops:low_bits",
+   "verdict": "equal",
+   "tests": 7,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/loops:writes_ahead",
+   "verdict": "equal",
+   "tests": 36,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/loops:cycles",
+   "verdict": "equal",
+   "tests": 13,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/memory:load_positions",
+   "verdict": "equal",
+   "tests": 967680,
+   "different": 0,
+   "seconds": 7.8
+  },
+  {
+   "part": "core/memory:window_configurations",
+   "verdict": "equal",
+   "tests": 65536,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/memory:push_positions",
+   "verdict": "equal",
+   "tests": 98640,
+   "different": 0,
+   "seconds": 1.0
+  },
+  {
+   "part": "core/memory:flush_positions",
+   "verdict": "equal",
+   "tests": 16832,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/memory:lookup_addresses",
+   "verdict": "equal",
+   "tests": 24576,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/memory:load_start",
+   "verdict": "equal",
+   "tests": 3328,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/memory:load_not_taken",
+   "verdict": "equal",
+   "tests": 576,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/memory:push_position",
+   "verdict": "equal",
+   "tests": 256,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/memory:flush_zeros",
+   "verdict": "equal",
+   "tests": 64,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/memory:lookup_lanes",
+   "verdict": "equal",
+   "tests": 6144,
+   "different": 0,
+   "seconds": 0.7
+  },
+  {
+   "part": "core/memory:sticky_flags",
+   "verdict": "equal",
+   "tests": 384,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/memory:read_streams",
+   "verdict": "equal",
+   "tests": 640,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/memory:strided_reads",
+   "verdict": "equal",
+   "tests": 640,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/memory:fill_periods",
+   "verdict": "equal",
+   "tests": 260,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/memory:read_ahead",
+   "verdict": "equal",
+   "tests": 5,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/memory:sliding_windows",
+   "verdict": "equal",
+   "tests": 1040,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/memory:sliding_blocks",
+   "verdict": "equal",
+   "tests": 2048,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/memory:write_streams",
+   "verdict": "equal",
+   "tests": 1280,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/memory:short_sequences",
+   "verdict": "equal",
+   "tests": 704,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/memory:flush_periods",
+   "verdict": "equal",
+   "tests": 66,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/memory:api_streams",
+   "verdict": "equal",
+   "tests": 363,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/memory:operand_cycles",
+   "verdict": "equal",
+   "tests": 144,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/memory:underflow_cycle",
+   "verdict": "equal",
+   "tests": 80,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/memory:fifo_programs",
+   "verdict": "equal",
+   "tests": 4096,
+   "different": 0,
+   "seconds": 5.0
+  },
+  {
+   "part": "core/memory:same_fifo",
+   "verdict": "equal",
+   "tests": 9216,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/memory:lookup_stalls",
+   "verdict": "equal",
+   "tests": 24580,
+   "different": 0,
+   "seconds": 1.4
+  },
+  {
+   "part": "core/memory:lookup_neighbours",
+   "verdict": "equal",
+   "tests": 18567,
+   "different": 0,
+   "seconds": 1.4
+  },
+  {
+   "part": "core/memory_order:program_order",
+   "verdict": "equal",
+   "tests": 612348,
+   "different": 0,
+   "seconds": 12.8
+  },
+  {
+   "part": "core/memory_order:part_word_and_st_slot",
+   "verdict": "equal",
+   "tests": 26880,
+   "different": 0,
+   "seconds": 4.5
+  },
+  {
+   "part": "core/memory_order:two_part_words_and_one",
+   "verdict": "equal",
+   "tests": 13056,
+   "different": 0,
+   "seconds": 2.8
+  },
+  {
+   "part": "core/memory_order:stores_in_one_write_cycle",
+   "verdict": "equal",
+   "tests": 27408,
+   "different": 0,
+   "seconds": 5.9
+  },
+  {
+   "part": "core/moves:register_moves",
+   "verdict": "equal",
+   "tests": 690176,
+   "different": 0,
+   "seconds": 11.3
+  },
+  {
+   "part": "core/moves:short_immediates",
+   "verdict": "equal",
+   "tests": 840800,
+   "different": 0,
+   "seconds": 5.7
+  },
+  {
+   "part": "core/moves:wide_immediates",
+   "verdict": "equal",
+   "tests": 189824,
+   "different": 0,
+   "seconds": 4.0
+  },
+  {
+   "part": "core/moves:add_nc",
+   "verdict": "equal",
+   "tests": 39808,
+   "different": 0,
+   "seconds": 1.6
+  },
+  {
+   "part": "core/moves:sp_writes",
+   "verdict": "equal",
+   "tests": 5312,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/moves:sp_modify",
+   "verdict": "equal",
+   "tests": 135168,
+   "different": 0,
+   "seconds": 5.5
+  },
+  {
+   "part": "core/moves:sp_as_source",
+   "verdict": "equal",
+   "tests": 4992,
+   "different": 0,
+   "seconds": 0.7
+  },
+  {
+   "part": "core/moves:core_id",
+   "verdict": "equal",
+   "tests": 13312,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/moves:cycle_counter",
+   "verdict": "equal",
+   "tests": 196608,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/moves:post_modify",
+   "verdict": "equal",
+   "tests": 18432,
+   "different": 0,
+   "seconds": 0.9
+  },
+  {
+   "part": "core/moves:addressing_counters",
+   "verdict": "equal",
+   "tests": 35136,
+   "different": 0,
+   "seconds": 1.4
+  },
+  {
+   "part": "core/moves:counter_rule",
+   "verdict": "equal",
+   "tests": 18368,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/moves:load_forms",
+   "verdict": "equal",
+   "tests": 73728,
+   "different": 0,
+   "seconds": 4.2
+  },
+  {
+   "part": "core/moves:store_forms",
+   "verdict": "equal",
+   "tests": 49152,
+   "different": 0,
+   "seconds": 2.8
+  },
+  {
+   "part": "core/moves:sp_relative",
+   "verdict": "equal",
+   "tests": 36864,
+   "different": 0,
+   "seconds": 4.1
+  },
+  {
+   "part": "core/moves:every_value",
+   "verdict": "equal",
+   "tests": 420864,
+   "different": 0,
+   "seconds": 3.9
+  },
+  {
+   "part": "core/moves:low_address_bits",
+   "verdict": "equal",
+   "tests": 768,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/moves:address_register_conflicts",
+   "verdict": "equal",
+   "tests": 2560,
+   "different": 0,
+   "seconds": 0.9
+  },
+  {
+   "part": "core/moves:shared_register_set",
+   "verdict": "equal",
+   "tests": 9216,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/moves:delayed_moves",
+   "verdict": "equal",
+   "tests": 7456,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/moves:same_cycle_results",
+   "verdict": "equal",
+   "tests": 3008,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/moves:sp_next_cycle",
+   "verdict": "equal",
+   "tests": 1280,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/moves:accesses_in_flight",
+   "verdict": "equal",
+   "tests": 32770,
+   "different": 0,
+   "seconds": 23.8
+  },
+  {
+   "part": "core/moves:arbiter_states",
+   "verdict": "equal",
+   "tests": 36864,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/moves:part_word_stores",
+   "verdict": "equal",
+   "tests": 3328,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/neighbours:windows",
+   "verdict": "equal",
+   "tests": 288,
+   "different": 0,
+   "seconds": 0.7
+  },
+  {
+   "part": "core/neighbours:ports",
+   "verdict": "equal",
+   "tests": 236,
+   "different": 0,
+   "seconds": 1.3
+  },
+  {
+   "part": "core/neighbours:regions",
+   "verdict": "equal",
+   "tests": 96,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/neighbours:turns",
+   "verdict": "equal",
+   "tests": 72,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/permute:element_indices",
+   "verdict": "equal",
+   "tests": 27328,
+   "different": 0,
+   "seconds": 1.1
+  },
+  {
+   "part": "core/permute:index_wrap",
+   "verdict": "equal",
+   "tests": 1152,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/permute:extensions",
+   "verdict": "equal",
+   "tests": 657408,
+   "different": 0,
+   "seconds": 3.5
+  },
+  {
+   "part": "core/permute:shuffle_modes",
+   "verdict": "equal",
+   "tests": 23040,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/permute:named_modes",
+   "verdict": "equal",
+   "tests": 58,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/permute:reserved_modes",
+   "verdict": "equal",
+   "tests": 128,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/permute:exponent_shuffle",
+   "verdict": "equal",
+   "tests": 33472,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/permute:exponent_selector",
+   "verdict": "equal",
+   "tests": 16385,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/permute:broadcast_shuffles",
+   "verdict": "equal",
+   "tests": 45056,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/permute:shuffle_of_broadcast",
+   "verdict": "equal",
+   "tests": 448,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/permute:shifts",
+   "verdict": "equal",
+   "tests": 25776,
+   "different": 0,
+   "seconds": 1.1
+  },
+  {
+   "part": "core/permute:shift_amounts",
+   "verdict": "equal",
+   "tests": 160,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/permute:shift_align_steps",
+   "verdict": "equal",
+   "tests": 1088,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/permute:select_masks",
+   "verdict": "equal",
+   "tests": 304,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/permute:moves",
+   "verdict": "equal",
+   "tests": 11600,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/permute:operand_registers",
+   "verdict": "equal",
+   "tests": 130240,
+   "different": 0,
+   "seconds": 2.9
+  },
+  {
+   "part": "core/permute:operand_cycles",
+   "verdict": "equal",
+   "tests": 53,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/programs:compiled_kernels",
+   "verdict": "equal",
+   "tests": 2112,
+   "different": 0,
+   "seconds": 3.1
+  },
+  {
+   "part": "core/registers:read_back",
+   "verdict": "equal",
+   "tests": 765952,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/registers:stack_pointer",
+   "verdict": "equal",
+   "tests": 1024,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/registers:core_reset",
+   "verdict": "equal",
+   "tests": 6048,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/registers:new_context",
+   "verdict": "equal",
+   "tests": 5984,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/scalar:bit_counts",
+   "verdict": "equal",
+   "tests": 2560,
+   "different": 0,
+   "seconds": 17.4
+  },
+  {
+   "part": "core/scalar:extensions_and_zero",
+   "verdict": "equal",
+   "tests": 3072,
+   "different": 0,
+   "seconds": 17.8
+  },
+  {
+   "part": "core/scalar:add_immediate_every_input",
+   "verdict": "equal",
+   "tests": 3072,
+   "different": 0,
+   "seconds": 23.6
+  },
+  {
+   "part": "core/scalar:shift_every_amount",
+   "verdict": "equal",
+   "tests": 2048,
+   "different": 0,
+   "seconds": 28.2
+  },
+  {
+   "part": "core/scalar:random_arithmetic",
+   "verdict": "equal",
+   "tests": 896,
+   "different": 0,
+   "seconds": 19.0
+  },
+  {
+   "part": "core/scalar:random_decisions",
+   "verdict": "equal",
+   "tests": 896,
+   "different": 0,
+   "seconds": 22.3
+  },
+  {
+   "part": "core/scalar:corner_pairs",
+   "verdict": "equal",
+   "tests": 236352,
+   "different": 0,
+   "seconds": 9.1
+  },
+  {
+   "part": "core/scalar:corner_triples",
+   "verdict": "equal",
+   "tests": 742272,
+   "different": 0,
+   "seconds": 7.6
+  },
+  {
+   "part": "core/scalar:extend_halves",
+   "verdict": "equal",
+   "tests": 786432,
+   "different": 0,
+   "seconds": 7.9
+  },
+  {
+   "part": "core/scalar:shift_distance",
+   "verdict": "equal",
+   "tests": 171888,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/scalar:carry_users",
+   "verdict": "equal",
+   "tests": 64,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "core/scalar:add_immediate_carry",
+   "verdict": "equal",
+   "tests": 1619280,
+   "different": 0,
+   "seconds": 2.5
+  },
+  {
+   "part": "core/scalar:register_numbers",
+   "verdict": "equal",
+   "tests": 244864,
+   "different": 0,
+   "seconds": 4.2
+  },
+  {
+   "part": "core/scalar:division_step",
+   "verdict": "equal",
+   "tests": 388608,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/scalar:division_routines",
+   "verdict": "equal",
+   "tests": 835716,
+   "different": 0,
+   "seconds": 2.0
+  },
+  {
+   "part": "core/scalar:short_division",
+   "verdict": "equal",
+   "tests": 2036362,
+   "different": 0,
+   "seconds": 2.2
+  },
+  {
+   "part": "core/scalar:write_ranks",
+   "verdict": "equal",
+   "tests": 251904,
+   "different": 0,
+   "seconds": 3.1
+  },
+  {
+   "part": "core/scalar:accumulator_read",
+   "verdict": "equal",
+   "tests": 6144,
+   "different": 0,
+   "seconds": 0.6
+  },
+  {
+   "part": "core/scalar:carry_write_conflict",
+   "verdict": "equal",
+   "tests": 18432,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/scalar:source_cycles",
+   "verdict": "equal",
+   "tests": 61497,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/scalar:idioms",
+   "verdict": "equal",
+   "tests": 1167855,
+   "different": 0,
+   "seconds": 1.8
+  },
+  {
+   "part": "core/sequences:scheduled",
+   "verdict": "equal",
+   "tests": 8192,
+   "different": 0,
+   "seconds": 26.6
+  },
+  {
+   "part": "core/sequences:memory_accesses",
+   "verdict": "equal",
+   "tests": 8192,
+   "different": 0,
+   "seconds": 54.6
+  },
+  {
+   "part": "core/sequences:shared_results",
+   "verdict": "equal",
+   "tests": 12288,
+   "different": 0,
+   "seconds": 59.3
+  },
+  {
+   "part": "core/sequences:port_conflicts",
+   "verdict": "equal",
+   "tests": 12288,
+   "different": 0,
+   "seconds": 41.7
+  },
+  {
+   "part": "core/sequences:conflicting_accesses",
+   "verdict": "equal",
+   "tests": 8192,
+   "different": 0,
+   "seconds": 51.6
+  },
+  {
+   "part": "core/sequences:flag_moves",
+   "verdict": "equal",
+   "tests": 22305,
+   "different": 0,
+   "seconds": 4.5
+  },
+  {
+   "part": "core/streams:states",
+   "verdict": "equal",
+   "tests": 720896,
+   "different": 0,
+   "seconds": 12.7
+  },
+  {
+   "part": "core/streams:west_to_east",
+   "verdict": "equal",
+   "tests": 98304,
+   "different": 0,
+   "seconds": 2.0
+  },
+  {
+   "part": "core/streams:headers",
+   "verdict": "equal",
+   "tests": 147456,
+   "different": 0,
+   "seconds": 2.9
+  },
+  {
+   "part": "core/streams:addresses",
+   "verdict": "equal",
+   "tests": 1048576,
+   "different": 0,
+   "seconds": 1.3
+  },
+  {
+   "part": "core/streams:tlast_register",
+   "verdict": "equal",
+   "tests": 6336,
+   "different": 0,
+   "seconds": 0.8
+  },
+  {
+   "part": "core/streams:full_port",
+   "verdict": "equal",
+   "tests": 27,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/streams:destinations",
+   "verdict": "equal",
+   "tests": 8192,
+   "different": 0,
+   "seconds": 1.2
+  },
+  {
+   "part": "core/streams:cascade_registers",
+   "verdict": "equal",
+   "tests": 12416,
+   "different": 0,
+   "seconds": 1.4
+  },
+  {
+   "part": "core/streams:sequences",
+   "verdict": "equal",
+   "tests": 4096,
+   "different": 0,
+   "seconds": 4.0
+  },
+  {
+   "part": "core/streams:loopback_capacity",
+   "verdict": "equal",
+   "tests": 99,
+   "different": 0,
+   "seconds": 1.1
+  },
+  {
+   "part": "core/streams:loopback_reset",
+   "verdict": "equal",
+   "tests": 36,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/streams:new_context",
+   "verdict": "equal",
+   "tests": 2,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/streams:latch_after_reset",
+   "verdict": "equal",
+   "tests": 32,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/streams:cascade_capacity",
+   "verdict": "equal",
+   "tests": 2,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/streams:cascade_reset",
+   "verdict": "equal",
+   "tests": 10,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "core/streams:indexed_receives",
+   "verdict": "equal",
+   "tests": 7,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/streams:compiler_enable",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/streams:position",
+   "verdict": "equal",
+   "tests": 65,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/tile_access:address_forms",
+   "verdict": "equal",
+   "tests": 24576,
+   "different": 0,
+   "seconds": 1.7
+  },
+  {
+   "part": "core/tile_access:timer",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/tile_access:result_latency",
+   "verdict": "equal",
+   "tests": 19,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/tile_access:order",
+   "verdict": "equal",
+   "tests": 22,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/tile_access:no_stall",
+   "verdict": "equal",
+   "tests": 36,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "core/tile_access:operand_cycles",
+   "verdict": "equal",
+   "tests": 246,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "core/tile_access:bus_off",
+   "verdict": "equal",
+   "tests": 26,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/timing:results",
+   "verdict": "equal",
+   "tests": 86689,
+   "different": 0,
+   "seconds": 12.0
+  },
+  {
+   "part": "core/timing:results_forwarded",
+   "verdict": "equal",
+   "tests": 3808,
+   "different": 0,
+   "seconds": 9.0
+  },
+  {
+   "part": "core/timing:reads",
+   "verdict": "equal",
+   "tests": 262120,
+   "different": 0,
+   "seconds": 36.5
+  },
+  {
+   "part": "core/timing:reads_forwarded",
+   "verdict": "equal",
+   "tests": 9534,
+   "different": 0,
+   "seconds": 9.6
+  },
+  {
+   "part": "core/timing:accumulators",
+   "verdict": "equal",
+   "tests": 8740,
+   "different": 0,
+   "seconds": 10.3
+  },
+  {
+   "part": "core/timing:raised_flags",
+   "verdict": "equal",
+   "tests": 4570,
+   "different": 0,
+   "seconds": 5.7
+  },
+  {
+   "part": "core/timing:one_register_twice",
+   "verdict": "equal",
+   "tests": 48,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "core/timing:same_bundle",
+   "verdict": "equal",
+   "tests": 384,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "tile/barrier:barrier",
+   "verdict": "equal",
+   "tests": 15239,
+   "different": 0,
+   "seconds": 2.3
+  },
+  {
+   "part": "tile/barrier:shortest_work",
+   "verdict": "equal",
+   "tests": 11,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "tile/barrier:edges",
+   "verdict": "equal",
+   "tests": 25,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/broadcast:reach",
+   "verdict": "equal",
+   "tests": 65,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/broadcast:reach_below",
+   "verdict": "equal",
+   "tests": 16,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/broadcast:latency",
+   "verdict": "equal",
+   "tests": 248,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/broadcast:trace_times",
+   "verdict": "equal",
+   "tests": 40,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/broadcast:lock_requests",
+   "verdict": "equal",
+   "tests": 75,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/control_packets:format",
+   "verdict": "equal",
+   "tests": 1569,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/control_packets:bad_packets",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/control_packets:operations",
+   "verdict": "equal",
+   "tests": 385,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/control_packets:reach",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/control_packets:lock_requests",
+   "verdict": "equal",
+   "tests": 3734,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/control_packets:header_instructions",
+   "verdict": "equal",
+   "tests": 192,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/control_packets:rate",
+   "verdict": "equal",
+   "tests": 14,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/dma:one_line_an_access",
+   "verdict": "equal",
+   "tests": 128,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "tile/dma:cycles_of_a_descriptor",
+   "verdict": "equal",
+   "tests": 128,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/dma:write_follows_read",
+   "verdict": "equal",
+   "tests": 22,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/dma:two_readers",
+   "verdict": "equal",
+   "tests": 32,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/dma:packets_wait_their_place",
+   "verdict": "equal",
+   "tests": 48,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/host_memory:reads",
+   "verdict": "equal",
+   "tests": 3588,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "tile/host_memory:read_latency",
+   "verdict": "measured",
+   "tests": 0,
+   "different": 0,
+   "seconds": 0.2,
+   "speeds": [
+    {
+     "what": "first data word after the request, 1 MB, median",
+     "value": 435.0,
+     "strix_halo": 436,
+     "unit": "cycles"
+    },
+    {
+     "what": "all 16 words, 1 MB, median",
+     "value": 459.0,
+     "strix_halo": 460,
+     "unit": "cycles"
+    },
+    {
+     "what": "first data word, 1 MB, 90th percentile",
+     "value": 777.7,
+     "strix_halo": 843,
+     "unit": "cycles"
+    },
+    {
+     "what": "reads of 512 that take over 1000 cycles, 1 MB",
+     "value": 8.0,
+     "strix_halo": 4,
+     "unit": "reads"
+    },
+    {
+     "what": "first data word after the request, 64 MB, median",
+     "value": 948.0,
+     "strix_halo": 893,
+     "unit": "cycles"
+    },
+    {
+     "what": "all 16 words, 64 MB, median",
+     "value": 972.0,
+     "strix_halo": 917,
+     "unit": "cycles"
+    },
+    {
+     "what": "first data word, 64 MB, 90th percentile",
+     "value": 4851.9,
+     "strix_halo": 1072,
+     "unit": "cycles"
+    },
+    {
+     "what": "reads of 512 that take over 1000 cycles, 64 MB",
+     "value": 177.0,
+     "strix_halo": 73,
+     "unit": "reads"
+    }
+   ]
+  },
+  {
+   "part": "tile/host_memory:reads_queued",
+   "verdict": "equal",
+   "tests": 30,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "tile/host_memory:read_rate",
+   "verdict": "measured",
+   "tests": 0,
+   "different": 0,
+   "seconds": 0.3,
+   "speeds": [
+    {
+     "what": "reads of 64 bytes, 1 in flight",
+     "value": 0.069,
+     "strix_halo": 0.072,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 64 bytes, 2 in flight",
+     "value": 0.048,
+     "strix_halo": 0.07,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 64 bytes, 3 in flight",
+     "value": 0.089,
+     "strix_halo": 0.12,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 64 bytes, 4 in flight",
+     "value": 0.194,
+     "strix_halo": 0.203,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 64 bytes, 5 in flight",
+     "value": 0.303,
+     "strix_halo": 0.31,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 256 bytes, 1 in flight",
+     "value": 0.127,
+     "strix_halo": 0.11,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 256 bytes, 2 in flight",
+     "value": 0.181,
+     "strix_halo": 0.26,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 256 bytes, 3 in flight",
+     "value": 0.324,
+     "strix_halo": 0.43,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 256 bytes, 4 in flight",
+     "value": 0.684,
+     "strix_halo": 0.73,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 256 bytes, 5 in flight",
+     "value": 1.433,
+     "strix_halo": 1.16,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 1024 bytes, 1 in flight",
+     "value": 0.52,
+     "strix_halo": 0.48,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 1024 bytes, 2 in flight",
+     "value": 1.219,
+     "strix_halo": 0.72,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 1024 bytes, 3 in flight",
+     "value": 1.229,
+     "strix_halo": 1.37,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 1024 bytes, 4 in flight",
+     "value": 2.702,
+     "strix_halo": 2.92,
+     "unit": "bytes/cycle"
+    },
+    {
+     "what": "reads of 1024 bytes, 5 in flight",
+     "value": 3.52,
+     "strix_halo": 3.52,
+     "unit": "bytes/cycle"
+    }
+   ]
+  },
+  {
+   "part": "tile/host_memory:writes",
+   "verdict": "equal",
+   "tests": 1032,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "tile/host_memory:paced_writes",
+   "verdict": "equal",
+   "tests": 516,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "tile/host_memory:short_writes",
+   "verdict": "equal",
+   "tests": 7,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/host_memory:task_queue",
+   "verdict": "equal",
+   "tests": 18,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/host_memory:write_rate",
+   "verdict": "measured",
+   "tests": 0,
+   "different": 0,
+   "seconds": 0.3,
+   "speeds": [
+    {
+     "what": "a write of 64 bytes, 1 MB, median",
+     "value": 64.0,
+     "strix_halo": 64,
+     "unit": "cycles"
+    },
+    {
+     "what": "the longest wait of a write, 1 MB",
+     "value": 5537.0,
+     "strix_halo": 4185,
+     "unit": "cycles"
+    },
+    {
+     "what": "a write of 64 bytes, 64 MB, median",
+     "value": 64.0,
+     "strix_halo": 64,
+     "unit": "cycles"
+    },
+    {
+     "what": "the longest wait of a write, 64 MB",
+     "value": 4500.0,
+     "strix_halo": 4394,
+     "unit": "cycles"
+    }
+   ]
+  },
+  {
+   "part": "tile/host_memory:fence",
+   "verdict": "equal",
+   "tests": 15005,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "tile/host_memory:fence_time",
+   "verdict": "measured",
+   "tests": 0,
+   "different": 0,
+   "seconds": 0.9,
+   "speeds": [
+    {
+     "what": "last word of 1 sent -> lock taken, median",
+     "value": 233.0,
+     "strix_halo": 233,
+     "unit": "cycles"
+    },
+    {
+     "what": "lock taken -> the block's last word back, 1 words, median",
+     "value": 402.0,
+     "strix_halo": 402,
+     "unit": "cycles"
+    },
+    {
+     "what": "old reads without the lock, 1 words",
+     "value": 99.7,
+     "strix_halo": 100,
+     "unit": "%"
+    },
+    {
+     "what": "last word of 16 sent -> lock taken, median",
+     "value": 235.0,
+     "strix_halo": 235,
+     "unit": "cycles"
+    },
+    {
+     "what": "lock taken -> the block's last word back, 16 words, median",
+     "value": 388.0,
+     "strix_halo": 388,
+     "unit": "cycles"
+    },
+    {
+     "what": "old reads without the lock, 16 words",
+     "value": 0.0,
+     "strix_halo": 0,
+     "unit": "%"
+    },
+    {
+     "what": "last word of 64 sent -> lock taken, median",
+     "value": 292.0,
+     "strix_halo": 292,
+     "unit": "cycles"
+    },
+    {
+     "what": "lock taken -> the block's last word back, 64 words, median",
+     "value": 388.0,
+     "strix_halo": 388,
+     "unit": "cycles"
+    },
+    {
+     "what": "old reads without the lock, 64 words",
+     "value": 100.0,
+     "strix_halo": 100,
+     "unit": "%"
+    },
+    {
+     "what": "last word of 256 sent -> lock taken, median",
+     "value": 292.0,
+     "strix_halo": 292,
+     "unit": "cycles"
+    },
+    {
+     "what": "lock taken -> the block's last word back, 256 words, median",
+     "value": 405.0,
+     "strix_halo": 405,
+     "unit": "cycles"
+    },
+    {
+     "what": "old reads without the lock, 256 words",
+     "value": 100.0,
+     "strix_halo": 100,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "part": "tile/host_memory:calls",
+   "verdict": "equal",
+   "tests": 202,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/host_memory:call_time",
+   "verdict": "measured",
+   "tests": 0,
+   "different": 0,
+   "seconds": 0.1,
+   "speeds": [
+    {
+     "what": "a call and its reply, median",
+     "value": 4809.0,
+     "strix_halo": 4950,
+     "unit": "cycles"
+    },
+    {
+     "what": "a call and its reply, 90th percentile",
+     "value": 5302.1,
+     "strix_halo": 5380,
+     "unit": "cycles"
+    },
+    {
+     "what": "reads of the reply line per call, median",
+     "value": 11.0,
+     "strix_halo": 12,
+     "unit": "reads"
+    }
+   ]
+  },
+  {
+   "part": "tile/model:directed",
+   "verdict": "equal",
+   "tests": 9256,
+   "different": 0,
+   "seconds": 3.4
+  },
+  {
+   "part": "tile/model:random_scripts",
+   "verdict": "equal",
+   "tests": 158103,
+   "different": 0,
+   "seconds": 28.9
+  },
+  {
+   "part": "tile/model:privileged",
+   "verdict": "equal",
+   "tests": 160,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/model:broken_lock",
+   "verdict": "equal",
+   "tests": 128,
+   "different": 0,
+   "seconds": 0.4
+  },
+  {
+   "part": "tile/model:fetch",
+   "verdict": "equal",
+   "tests": 6368,
+   "different": 0,
+   "seconds": 1.9
+  },
+  {
+   "part": "tile/other_tiles:memory_tile",
+   "verdict": "equal",
+   "tests": 113,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "tile/other_tiles:shim",
+   "verdict": "equal",
+   "tests": 91,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "tile/own_tile:own_dma",
+   "verdict": "equal",
+   "tests": 388,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/program_memory:fetch_lost",
+   "verdict": "equal",
+   "tests": 402,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "tile/program_memory:short_writes",
+   "verdict": "equal",
+   "tests": 12,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/program_memory:other_bank",
+   "verdict": "equal",
+   "tests": 976,
+   "different": 0,
+   "seconds": 0.5
+  },
+  {
+   "part": "tile/program_memory:bank_edge",
+   "verdict": "equal",
+   "tests": 129,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "tile/program_memory:code_ahead",
+   "verdict": "equal",
+   "tests": 128,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "tile/program_memory:waiting",
+   "verdict": "equal",
+   "tests": 56,
+   "different": 0,
+   "seconds": 0.3
+  },
+  {
+   "part": "tile/program_memory:load_behind",
+   "verdict": "equal",
+   "tests": 23,
+   "different": 0,
+   "seconds": 2.1
+  },
+  {
+   "part": "tile/registers:answers",
+   "verdict": "equal",
+   "tests": 722,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/registers:lock_request",
+   "verdict": "equal",
+   "tests": 8,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/resume:stop_and_go",
+   "verdict": "equal",
+   "tests": 96,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "tile/trace:branches",
+   "verdict": "equal",
+   "tests": 16,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/trace:targets",
+   "verdict": "equal",
+   "tests": 9,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/trace:loop_counts",
+   "verdict": "equal",
+   "tests": 17,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/trace:last_word",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/trace:unstopped",
+   "verdict": "equal",
+   "tests": 6,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/trace:size",
+   "verdict": "equal",
+   "tests": 4,
+   "different": 0,
+   "seconds": 0.1
+  },
+  {
+   "part": "tile/trace:paths",
+   "verdict": "equal",
+   "tests": 960,
+   "different": 0,
+   "seconds": 6.1
+  },
+  {
+   "part": "tile/trace:program_counter_modes",
+   "verdict": "equal",
+   "tests": 6,
+   "different": 0,
+   "seconds": 0.2
+  },
+  {
+   "part": "tile/trace:hung_core",
+   "verdict": "equal",
+   "tests": 96,
+   "different": 0,
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 2475
+}

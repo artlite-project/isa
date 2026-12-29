@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="556" height="368" viewBox="0 0 556 368" role="img" aria-label="The route of a control packet from a core through the memtile to the shim&#x27;s TileControl on channel 1, and of the response back on channel 2; slot 0 of the shim&#x27;s TileControl slave port leads to the firmware">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="m"/></marker></defs>
+<rect width="556" height="368" class="paper" rx="4"/>
+<rect x="78" y="14" width="280" height="84" class="none k"/>
+<text x="66" y="56" class="t w" text-anchor="end">core tile</text>
+<text x="66" y="70" class="t s q" text-anchor="end">row 2</text>
+<rect x="78" y="132" width="280" height="76" class="none k"/>
+<text x="66" y="170" class="t w" text-anchor="end">memtile</text>
+<text x="66" y="184" class="t s q" text-anchor="end">row 1</text>
+<rect x="78" y="242" width="280" height="112" class="none k"/>
+<text x="66" y="298" class="t w" text-anchor="end">shim</text>
+<text x="66" y="312" class="t s q" text-anchor="end">row 0</text>
+<rect x="120" y="22" width="196" height="22" class="paper k"/>
+<text x="218" y="37" class="t w" text-anchor="middle">core</text>
+<rect x="120" y="78" width="76" height="20" class="a k"/>
+<text x="158" y="91.5" class="s" text-anchor="middle">South 1</text>
+<rect x="120" y="132" width="76" height="20" class="a k"/>
+<text x="158" y="145.5" class="s" text-anchor="middle">North 1</text>
+<rect x="120" y="188" width="76" height="20" class="a k"/>
+<text x="158" y="201.5" class="s" text-anchor="middle">South 1</text>
+<rect x="120" y="242" width="76" height="20" class="a k"/>
+<text x="158" y="255.5" class="s" text-anchor="middle">North 1</text>
+<path d="M158 44L158 77" class="l" marker-end="url(#arrow)"/>
+<path d="M158 98L158 131" class="l" marker-end="url(#arrow)"/>
+<path d="M158 152L158 187" class="l" marker-end="url(#arrow)"/>
+<path d="M158 208L158 241" class="l" marker-end="url(#arrow)"/>
+<path d="M158 262L158 303" class="l" marker-end="url(#arrow)"/>
+<rect x="240" y="78" width="76" height="20" class="c k"/>
+<text x="278" y="91.5" class="s" text-anchor="middle">South 2</text>
+<rect x="240" y="132" width="76" height="20" class="c k"/>
+<text x="278" y="145.5" class="s" text-anchor="middle">North 2</text>
+<rect x="240" y="188" width="76" height="20" class="c k"/>
+<text x="278" y="201.5" class="s" text-anchor="middle">South 2</text>
+<rect x="240" y="242" width="76" height="20" class="c k"/>
+<text x="278" y="255.5" class="s" text-anchor="middle">North 2</text>
+<path d="M278 78L278 45" class="l" marker-end="url(#arrow)"/>
+<path d="M278 132L278 99" class="l" marker-end="url(#arrow)"/>
+<path d="M278 188L278 153" class="l" marker-end="url(#arrow)"/>
+<path d="M278 242L278 209" class="l" marker-end="url(#arrow)"/>
+<path d="M278 304L278 263" class="l" marker-end="url(#arrow)"/>
+<rect x="120" y="304" width="196" height="36" class="paper k"/>
+<text x="218" y="326" text-anchor="middle">TileControl</text>
+<text x="150" y="118" class="t s" text-anchor="end">request</text>
+<text x="286" y="118" class="t s">response</text>
+<text x="286" y="287" class="t s">slot 1</text>
+<path d="M316 322L466 322" class="l" marker-end="url(#arrow)"/>
+<text x="320" y="317" class="t s">slot 0</text>
+<rect x="467" y="306" width="75" height="32" class="d k"/>
+<text x="504.5" y="326" class="t" text-anchor="middle">firmware</text>
+<text x="412" y="336" class="t s" text-anchor="middle">task-complete tokens</text>
+</svg>

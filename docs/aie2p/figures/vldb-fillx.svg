@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="716" height="276" viewBox="0 0 716 276" role="img" aria-label="vldb.popx.512: three overlapping windows, the bytes from lfe and from memory, and lfe after each">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<rect width="716" height="276" class="paper" rx="4"/>
+<rect x="126" y="12" width="14" height="10" class="a k"/>
+<text x="146" y="21" class="t s">from lfe</text>
+<rect x="226" y="12" width="14" height="10" class="b k"/>
+<text x="246" y="21" class="t s">loaded line</text>
+<path d="M340.0 12.0h14.0v10.0h-14.0z" class="o"/>
+<text x="360" y="21" class="t s">window, to dst</text>
+<text x="126" y="44" class="s q">0x70000</text>
+<text x="323" y="44" class="s q">0x70040</text>
+<path d="M318 36L318 266" class="lq dash"/>
+<text x="515" y="44" class="s q">0x70080</text>
+<path d="M510 36L510 266" class="lq dash"/>
+<text x="14" y="77" class="w s">vldb.popx.512</text>
+<text x="14" y="90" class="s q">p0 = 0x70000</text>
+<rect x="126" y="68" width="192" height="20" class="b k"/>
+<text x="222" y="81.5" class="s" text-anchor="middle">64 bytes</text>
+<path d="M126.0 68.0h192.0v20.0h-192.0z" class="o"/>
+<text x="14" y="112" class="t">lfe after</text>
+<rect x="228" y="98" width="90" height="20" class="a k"/>
+<text x="273" y="111.5" class="s" text-anchor="middle">30 bytes</text>
+<path d="M126 109V115M228 109V115M126 112H228" class="lq"/>
+<text x="177" y="107" class="s q" text-anchor="middle">k = 34</text>
+<text x="14" y="149" class="w s">vldb.popx.512</text>
+<text x="14" y="162" class="s q">p0 = 0x70022</text>
+<rect x="228" y="140" width="90" height="20" class="a k"/>
+<text x="273" y="153.5" class="s" text-anchor="middle">30 bytes</text>
+<rect x="318" y="140" width="192" height="20" class="b k"/>
+<text x="369" y="153.5" class="s" text-anchor="middle">34 bytes</text>
+<path d="M228.0 140.0h192.0v20.0h-192.0z" class="o"/>
+<text x="14" y="184" class="t">lfe after</text>
+<rect x="330" y="170" width="180" height="20" class="a k"/>
+<text x="420" y="183.5" class="s" text-anchor="middle">60 bytes</text>
+<path d="M228 181V187M330 181V187M228 184H330" class="lq"/>
+<text x="279" y="179" class="s q" text-anchor="middle">k = 34</text>
+<text x="14" y="221" class="w s">vldb.popx.512</text>
+<text x="14" y="234" class="s q">p0 = 0x70044</text>
+<rect x="330" y="212" width="180" height="20" class="a k"/>
+<text x="420" y="225.5" class="s" text-anchor="middle">60 bytes</text>
+<rect x="510" y="212" width="192" height="20" class="b k"/>
+<text x="514" y="207" class="s">4 bytes</text>
+<path d="M330.0 212.0h192.0v20.0h-192.0z" class="o"/>
+<text x="14" y="256" class="t">lfe after</text>
+<rect x="432" y="242" width="192" height="20" class="a k"/>
+<text x="528" y="255.5" class="s" text-anchor="middle">64 bytes</text>
+<path d="M330 253V259M432 253V259M330 256H432" class="lq"/>
+<text x="381" y="251" class="s q" text-anchor="middle">k = 34</text>
+</svg>

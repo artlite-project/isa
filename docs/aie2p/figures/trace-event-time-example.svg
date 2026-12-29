@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="700" height="183" viewBox="0 0 700 183" role="img" aria-label="Events on a time axis and the event-time frames that record them">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<defs><marker id="arrow-q" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="mq"/></marker></defs>
+<rect width="700" height="183" class="paper" rx="4"/>
+<text x="97" y="22" class="s q" text-anchor="middle">T</text>
+<text x="135" y="22" class="s q" text-anchor="middle">T+1</text>
+<text x="173" y="22" class="s q" text-anchor="middle">T+2</text>
+<text x="211" y="22" class="s q" text-anchor="middle">T+3</text>
+<text x="249" y="22" class="s q" text-anchor="middle">T+4</text>
+<text x="287" y="22" class="s q" text-anchor="middle">T+5</text>
+<text x="325" y="22" class="s q" text-anchor="middle">T+6</text>
+<text x="363" y="22" class="s q" text-anchor="middle">T+7</text>
+<text x="401" y="22" class="s q" text-anchor="middle">T+8</text>
+<text x="439" y="22" class="s q" text-anchor="middle">T+9</text>
+<text x="477" y="22" class="s q" text-anchor="middle">T+10</text>
+<text x="515" y="22" class="s q" text-anchor="middle">T+11</text>
+<text x="553" y="22" class="s q" text-anchor="middle">T+12</text>
+<text x="591" y="22" class="s q" text-anchor="middle">T+13</text>
+<text x="629" y="22" class="s q" text-anchor="middle">T+14</text>
+<text x="667" y="22" class="s q" text-anchor="middle">T+15</text>
+<text x="14" y="42" class="t">event 0</text>
+<rect x="78" y="28" width="38" height="18" class="none k"/>
+<rect x="116" y="28" width="38" height="18" class="none k"/>
+<rect x="154" y="28" width="38" height="18" class="none k"/>
+<rect x="192" y="28" width="38" height="18" class="none k"/>
+<rect x="230" y="28" width="38" height="18" class="none k"/>
+<rect x="268" y="28" width="38" height="18" class="b k"/>
+<rect x="306" y="28" width="38" height="18" class="none k"/>
+<rect x="344" y="28" width="38" height="18" class="none k"/>
+<rect x="382" y="28" width="38" height="18" class="none k"/>
+<rect x="420" y="28" width="38" height="18" class="none k"/>
+<rect x="458" y="28" width="38" height="18" class="none k"/>
+<rect x="496" y="28" width="38" height="18" class="none k"/>
+<rect x="534" y="28" width="38" height="18" class="none k"/>
+<rect x="572" y="28" width="38" height="18" class="none k"/>
+<rect x="610" y="28" width="38" height="18" class="none k"/>
+<rect x="648" y="28" width="38" height="18" class="none k"/>
+<text x="14" y="63" class="t">event 1</text>
+<rect x="78" y="49" width="38" height="18" class="none k"/>
+<rect x="116" y="49" width="38" height="18" class="none k"/>
+<rect x="154" y="49" width="38" height="18" class="a k"/>
+<rect x="192" y="49" width="38" height="18" class="none k"/>
+<rect x="230" y="49" width="38" height="18" class="none k"/>
+<rect x="268" y="49" width="38" height="18" class="none k"/>
+<rect x="306" y="49" width="38" height="18" class="a k"/>
+<rect x="344" y="49" width="38" height="18" class="a k"/>
+<rect x="382" y="49" width="38" height="18" class="a k"/>
+<rect x="420" y="49" width="38" height="18" class="a k"/>
+<rect x="458" y="49" width="38" height="18" class="none k"/>
+<rect x="496" y="49" width="38" height="18" class="none k"/>
+<rect x="534" y="49" width="38" height="18" class="none k"/>
+<rect x="572" y="49" width="38" height="18" class="none k"/>
+<rect x="610" y="49" width="38" height="18" class="none k"/>
+<rect x="648" y="49" width="38" height="18" class="none k"/>
+<text x="14" y="84" class="t">event 2</text>
+<rect x="78" y="70" width="38" height="18" class="none k"/>
+<rect x="116" y="70" width="38" height="18" class="none k"/>
+<rect x="154" y="70" width="38" height="18" class="none k"/>
+<rect x="192" y="70" width="38" height="18" class="none k"/>
+<rect x="230" y="70" width="38" height="18" class="none k"/>
+<rect x="268" y="70" width="38" height="18" class="b k"/>
+<rect x="306" y="70" width="38" height="18" class="none k"/>
+<rect x="344" y="70" width="38" height="18" class="none k"/>
+<rect x="382" y="70" width="38" height="18" class="none k"/>
+<rect x="420" y="70" width="38" height="18" class="none k"/>
+<rect x="458" y="70" width="38" height="18" class="none k"/>
+<rect x="496" y="70" width="38" height="18" class="none k"/>
+<rect x="534" y="70" width="38" height="18" class="none k"/>
+<rect x="572" y="70" width="38" height="18" class="a k"/>
+<rect x="610" y="70" width="38" height="18" class="none k"/>
+<rect x="648" y="70" width="38" height="18" class="none k"/>
+<path d="M78 102V108M154 102V108M78 105H154" class="lq"/>
+<text x="116" y="100" class="s q" text-anchor="middle">d = 2</text>
+<path d="M192 102V108M268 102V108M192 105H268" class="lq"/>
+<text x="230" y="100" class="s q" text-anchor="middle">d = 2</text>
+<path d="M458 102V108M572 102V108M458 105H572" class="lq"/>
+<text x="515" y="100" class="s q" text-anchor="middle">d = 3</text>
+<rect x="14" y="151" width="88" height="18" class="e k"/>
+<text x="58" y="163.5" class="s" text-anchor="middle">start, T</text>
+<path d="M97.0 111.0V119.0L58.0 137.0V149.0" class="lq" marker-end="url(#arrow-q)"/>
+<rect x="113.2" y="151" width="11" height="18" class="none k"/>
+<text x="118.7" y="163.5" class="s" text-anchor="middle">0</text>
+<rect x="124.2" y="151" width="33" height="18" class="a k"/>
+<text x="140.7" y="163.5" class="s" text-anchor="middle">001</text>
+<rect x="157.2" y="151" width="44" height="18" class="c k"/>
+<text x="179.2" y="163.5" class="s" text-anchor="middle">0010</text>
+<path d="M173.0 111.0V119.0L157.2 137.0V149.0" class="lq" marker-end="url(#arrow-q)"/>
+<rect x="212.4" y="151" width="11" height="18" class="none k"/>
+<text x="217.9" y="163.5" class="s" text-anchor="middle">1</text>
+<rect x="223.4" y="151" width="11" height="18" class="none k"/>
+<text x="228.9" y="163.5" class="s" text-anchor="middle">1</text>
+<rect x="234.4" y="151" width="11" height="18" class="none k"/>
+<text x="239.9" y="163.5" class="s" text-anchor="middle">0</text>
+<rect x="245.4" y="151" width="11" height="18" class="none k"/>
+<text x="250.9" y="163.5" class="s" text-anchor="middle">0</text>
+<rect x="256.4" y="151" width="88" height="18" class="b k"/>
+<text x="300.4" y="163.5" class="s" text-anchor="middle">00000101</text>
+<rect x="344.4" y="151" width="44" height="18" class="c k"/>
+<text x="366.4" y="163.5" class="s" text-anchor="middle">0010</text>
+<path d="M287.0 111.0V119.0L300.4 137.0V149.0" class="lq" marker-end="url(#arrow-q)"/>
+<rect x="399.6" y="151" width="11" height="18" class="none k"/>
+<text x="405.1" y="163.5" class="s" text-anchor="middle">0</text>
+<rect x="410.6" y="151" width="33" height="18" class="a k"/>
+<text x="427.1" y="163.5" class="s" text-anchor="middle">001</text>
+<rect x="443.6" y="151" width="44" height="18" class="c k"/>
+<text x="465.6" y="163.5" class="s" text-anchor="middle">0000</text>
+<path d="M325.0 111.0V119.0L443.6 137.0V149.0" class="lq" marker-end="url(#arrow-q)"/>
+<rect x="498.8" y="151" width="11" height="18" class="none k"/>
+<text x="504.3" y="163.5" class="s" text-anchor="middle">1</text>
+<rect x="509.8" y="151" width="11" height="18" class="none k"/>
+<text x="515.3" y="163.5" class="s" text-anchor="middle">1</text>
+<rect x="520.8" y="151" width="11" height="18" class="none k"/>
+<text x="526.3" y="163.5" class="s" text-anchor="middle">1</text>
+<rect x="531.8" y="151" width="11" height="18" class="none k"/>
+<text x="537.3" y="163.5" class="s" text-anchor="middle">0</text>
+<rect x="542.8" y="151" width="44" height="18" class="d k"/>
+<text x="564.8" y="163.5" class="s" text-anchor="middle">0011</text>
+<path d="M401.0 111.0V119.0L542.8 137.0V149.0" class="lq" marker-end="url(#arrow-q)"/>
+<rect x="598" y="151" width="11" height="18" class="none k"/>
+<text x="603.5" y="163.5" class="s" text-anchor="middle">0</text>
+<rect x="609" y="151" width="33" height="18" class="a k"/>
+<text x="625.5" y="163.5" class="s" text-anchor="middle">010</text>
+<rect x="642" y="151" width="44" height="18" class="c k"/>
+<text x="664" y="163.5" class="s" text-anchor="middle">0011</text>
+<path d="M591.0 111.0V119.0L642.0 137.0V149.0" class="lq" marker-end="url(#arrow-q)"/>
+</svg>

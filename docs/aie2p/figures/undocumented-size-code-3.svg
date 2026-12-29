@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig" width="630" height="218" viewBox="0 0 630 218" role="img" aria-label="vmax_lt.sz3 on one 32-bit word: the comparison that chooses each byte of the result">
+<style>.fig{--paper:#ffffff;--ink:#1c2127;--soft:#5c6670;--line:#aeb6bf;--none:#f1f3f5;--a:#a9cdf5;--b:#f8c98b;--c:#a8ddb0;--d:#dcbdf0;--e:#f5b1b1;--f:#9fdcdc;--g:#e6dc8e;--h:#cfd4da;}@media (prefers-color-scheme:dark){.fig{--paper:#15181c;--ink:#e6e9ed;--soft:#a2abb5;--line:#5a646f;--none:#23282e;--a:#2c69a8;--b:#935715;--c:#236b36;--d:#69418a;--e:#8d3636;--f:#1c6869;--g:#6c6115;--h:#39424b;}}.fig text{fill:var(--ink);font:12px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace}.fig .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}.fig .s{font-size:10px}.fig .xs{font-size:8px}.fig .q{fill:var(--soft)}.fig .w{font-weight:600}.fig .k{stroke:var(--line);stroke-width:1}.fig .l{fill:none;stroke:var(--ink);stroke-width:1.3}.fig .lq{fill:none;stroke:var(--soft);stroke-width:1}.fig .o{fill:none;stroke:var(--ink);stroke-width:2}.fig .dash{stroke-dasharray:4 3}.fig .m{fill:var(--ink)}.fig .mq{fill:var(--soft)}.fig .paper{fill:var(--paper)}.fig .none{fill:var(--none)}.fig .a{fill:var(--a)}.fig .b{fill:var(--b)}.fig .c{fill:var(--c)}.fig .d{fill:var(--d)}.fig .e{fill:var(--e)}.fig .f{fill:var(--f)}.fig .g{fill:var(--g)}.fig .h{fill:var(--h)}</style>
+<rect width="630" height="218" class="paper" rx="4"/>
+<text x="14" y="22" class="w s">vmax_lt.sz3</text>
+<text x="550" y="22" class="t s q" text-anchor="middle">byte 0</text>
+<text x="418" y="22" class="t s q" text-anchor="middle">byte 1</text>
+<text x="286" y="22" class="t s q" text-anchor="middle">byte 2</text>
+<text x="154" y="22" class="t s q" text-anchor="middle">byte 3</text>
+<text x="14" y="44">a</text>
+<rect x="88" y="28" width="132" height="24" class="a k"/>
+<text x="154" y="44.2" text-anchor="middle">00</text>
+<rect x="220" y="28" width="132" height="24" class="a k"/>
+<text x="286" y="44.2" text-anchor="middle">05</text>
+<rect x="352" y="28" width="132" height="24" class="a k"/>
+<text x="418" y="44.2" text-anchor="middle">00</text>
+<rect x="484" y="28" width="132" height="24" class="a k"/>
+<text x="550" y="44.2" text-anchor="middle">01</text>
+<text x="14" y="68">b</text>
+<rect x="88" y="52" width="132" height="24" class="b k"/>
+<text x="154" y="68.2" text-anchor="middle">00</text>
+<rect x="220" y="52" width="132" height="24" class="b k"/>
+<text x="286" y="68.2" text-anchor="middle">04</text>
+<rect x="352" y="52" width="132" height="24" class="b k"/>
+<text x="418" y="68.2" text-anchor="middle">02</text>
+<rect x="484" y="52" width="132" height="24" class="b k"/>
+<text x="550" y="68.2" text-anchor="middle">03</text>
+<text x="14" y="103" class="s">a &lt; b</text>
+<path d="M92 97V103M612 97V103M92 100H612" class="lq"/>
+<text x="352" y="95" class="s" text-anchor="middle">32 bits: no</text>
+<path d="M356 123V129M612 123V129M356 126H612" class="lq"/>
+<text x="484" y="121" class="s" text-anchor="middle">16 bits: yes</text>
+<text x="14" y="157" class="t">chosen by</text>
+<rect x="88" y="142" width="132" height="24" class="none k"/>
+<text x="154" y="157.5" class="s" text-anchor="middle">32 bits</text>
+<rect x="220" y="142" width="132" height="24" class="none k"/>
+<text x="286" y="157.5" class="s" text-anchor="middle">32 bits</text>
+<rect x="352" y="142" width="132" height="24" class="none k"/>
+<text x="418" y="157.5" class="s" text-anchor="middle">16 bits</text>
+<rect x="484" y="142" width="132" height="24" class="none k"/>
+<text x="550" y="157.5" class="s" text-anchor="middle">always a</text>
+<text x="14" y="196">result</text>
+<rect x="88" y="180" width="132" height="24" class="a k"/>
+<text x="154" y="196.2" text-anchor="middle">00</text>
+<rect x="220" y="180" width="132" height="24" class="a k"/>
+<text x="286" y="196.2" text-anchor="middle">05</text>
+<rect x="352" y="180" width="132" height="24" class="b k"/>
+<text x="418" y="196.2" text-anchor="middle">02</text>
+<rect x="484" y="180" width="132" height="24" class="a k"/>
+<text x="550" y="196.2" text-anchor="middle">01</text>
+</svg>

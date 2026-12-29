@@ -1,0 +1,11 @@
+# The order of the pages, for the site and the single-page versions. The instruction pages follow by group (tools/tables.py: GROUPS).
+- title: The instruction set
+  pages: [index, notation, registers, operands, bundles, builtins, differences, coverage]
+- title: The core
+  pages: [core/timing, core/hazards, core/memory, core/control-flow, core/locks, core/streams, core/fifos, core/arithmetic, core/events, core/undocumented]
+- title: The tile
+  pages: [tile/registers, tile/control-packets, tile/dma, tile/events, tile/trace, tile/program-memory, tile/host-memory, tile/faults, tile/host-access]
+- title: Maps of the tiles
+  pages: [tile/registers-core, tile/registers-memory, tile/registers-memtile, tile/registers-shim, tile/registers-noc, tile/events-core, tile/events-memory, tile/events-memtile, tile/events-shim]
+- title: Instructions
+  pages: [instructions/index, instructions/list]

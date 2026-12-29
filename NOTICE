@@ -1,0 +1,27 @@
+The AIE2P instruction set
+Copyright (c) 2026 The Artlite project
+
+data/aie2p builds on these works:
+
+- llvm-aie (https://github.com/Xilinx/llvm-aie): names, assembly syntax, operand classes and encodings of the instructions that it describes.
+  (c) Copyright 2024-2026 Advanced Micro Devices, Inc. or its affiliates. Apache License v2.0 with LLVM Exceptions, LICENSES/Apache-2.0-with-LLVM-exception.txt
+
+- aie-codegen (https://github.com/Xilinx/aie-codegen) and aie-rt (https://github.com/Xilinx/aie-rt): names, offsets, fields and reset values of the
+  tiles' registers, names and numbers of the tiles' events (tile_registers.json, tile_events.json).
+  Copyright (C) 2021-2022 Xilinx, Inc. All rights reserved.
+  Copyright (C) 2022-2025 Advanced Micro Devices, Inc. All rights reserved.
+  MIT License:
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the
+  "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+  following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+  CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+  SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+AMD, Ryzen, Versal and XDNA are trademarks of Advanced Micro Devices, Inc. This project is not affiliated with AMD.

@@ -1,0 +1,66 @@
+---
+import { BASE, docs, shortMnemonics } from '../lib/docs'
+
+interface Props {
+  current: string
+}
+const { current } = Astro.props
+const { parts, groups } = docs()
+const here = (id: string) => (id === current ? 'page' : undefined)
+---
+
+<nav id="sidebar" class="sidebar" aria-label="Pages">
+  {
+    parts.map((part) => (
+      <>
+        <p class="part">{part.title}</p>
+        <ul>
+          {part.pages.map((page) => (
+            <li>
+              <a href={page.url} aria-current={here(page.id)}>{page.front.title}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+  <p class="part">Instructions by group</p>
+  {
+    groups.map((group) => {
+      const labels = group.pages.map((p) => shortMnemonics(p.front.mnemonics!, 27))
+      return (
+        <details open={group.pages.some((p) => p.id === current)}>
+          <summary>{group.title}</summary>
+          <ul>
+            {group.pages.map((page, i) => (
+              <li>
+                <a href={page.url} title={page.front.title} aria-current={here(page.id)}>
+                  {labels[i] ? <code>{labels[i]}</code> : page.front.title}
+                  {/* Two pages with the same mnemonic: the title tells them apart. */}
+                  {labels[i] && labels.indexOf(labels[i]) !== labels.lastIndexOf(labels[i]) && <small>{page.front.title}</small>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    })
+  }
+  <p class="part">Files</p>
+  <ul>
+    <li><a href={`${BASE}aie2p/downloads/`} aria-current={here('downloads')}>Downloads</a></li>
+  </ul>
+</nav>
+<script is:inline>
+  // Before the first paint: the list is where it was on the page before, or shows the current page.
+  {
+    const list = document.getElementById('sidebar')
+    try {
+      list.scrollTop = Number(sessionStorage.getItem('sidebar'))
+      addEventListener('pagehide', () => sessionStorage.setItem('sidebar', String(list.scrollTop)))
+    } catch {}
+    const link = list.querySelector('[aria-current]')
+    const top = link ? link.getBoundingClientRect().top - list.getBoundingClientRect().top : 0
+    if (top < 0 || top > list.clientHeight - 40) list.scrollTop += top - list.clientHeight / 2
+  }
+</script>

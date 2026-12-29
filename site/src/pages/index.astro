@@ -1,0 +1,21 @@
+---
+// /isa/ leads to the one generation there is.
+import { BASE, SITE, TITLE } from '../lib/docs'
+const target = `${BASE}aie2p/`
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={SITE + target} />
+    <link rel="icon" href="data:," />
+    <title>{TITLE}</title>
+  </head>
+  <body>
+    <main><a href={target}>{TITLE}</a></main>
+  </body>
+</html>
