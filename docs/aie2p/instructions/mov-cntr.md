@@ -30,8 +30,8 @@ reset, not from the start of the core's program ([timers](../tile/events.md#coun
 The value is the timer at the instruction's issue, so the difference of two reads is the number of cycles between their issues:
 1 back to back, and one more for every cycle that the core waited in between.
 
-A stall shows where the core stands, not at the instruction that causes it. A load uses its memory bank in cycle 5, so the bank conflict of a load in
-bundle i lengthens the gap between bundles i + 3 and i + 4.
+A stall shows where the core stands, not at the instruction that causes it: that of a bank conflict [4 bundles behind the
+load](../core/memory.md#stall-cycles).
 
 ## Encoding, operands, conflicts
 

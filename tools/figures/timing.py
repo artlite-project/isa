@@ -346,6 +346,39 @@ def lock_wait() -> Iterator[tuple[str, Figure]]:
     yield "lock-wait", f
 
 
+def wait_conflict() -> Iterator[tuple[str, Figure]]:
+    """A stream read that waits, and two loads that meet at a bank during the wait or at its end."""
+    last, word, stop = 14, 9, cycle("MOV_lda", "dst") - 1  # (the first bundle behind the read that is not issued without a word)
+    f, t = axis("A mov dst, ss in cycle 1 whose word comes at the end of cycle 9: loads 2 bundles behind it that meet at a bank in cycles 7 and 8 cost nothing, loads 5 bundles behind it "
+                "that meet in cycles 10 and 11 cost one cycle", label=124, wide=44, last=last)
+    y = 12.0
+    for head, at in (("a conflict that ends in the wait", 2), ("a conflict that goes on after it", 5)):
+        f.text(MARGIN, y + 11, head, "t s w")
+        y += 18
+        t.numbers(y + 11, last)
+        y += 18
+        core, line = y + STEP, y + 2 * STEP + 18
+        t.label(y, "stream input", "t")
+        t.cell(word, y, "word", "d")
+        t.label(core, "core", "t")
+        t.cells(1, core, ["mov", *(f"+{k}" for k in range(1, stop))], {"mov": "d", f"+{at}": "f"})
+        arrives, now = {}, 6
+        for k in range(1, stop):  # (one bundle's accesses per cycle, also from the core's stop on)
+            arrives[k], now = now, now + 1 + (k == at)
+        again = max(word + 1, arrives[at] + 1)
+        t.cell(stop + 1, core, "stands", "h", cycles=again - stop - 1)
+        t.cells(again, core, [f"+{k}" for k in range(stop, stop + last - again + 1)], {f"+{stop}": "c"})
+        t.label(line, "at the memory", "t")
+        for k, c in arrives.items():
+            if c <= last:
+                t.cell(c, line, f"+{k} twice" if k == at else f"+{k}", "f" if k == at else "none", cycles=1 + (k == at))
+        f.arrow(t.x(at + 1.5), core + HIGH, t.x(arrives[at] + 0.5), line)
+        t.border(word + 1, y - 4, line + HIGH)
+        y = line + HIGH + 22
+    f.height = y - 22 + MARGIN
+    yield "wait-conflict", f
+
+
 def lock_release() -> Iterator[tuple[str, Figure]]:
     """The latest stores that the core which a rel wakes sees."""
     first, last = -1, 11
@@ -448,5 +481,5 @@ def barrier() -> Iterator[tuple[str, Figure]]:
 
 
 def all_figures() -> Iterator[tuple[str, Figure]]:
-    for draw in (latency, forwarding, part_word_same_word, part_word_address, part_word_conflicts, loop_set_up, loop_count, jump, lock_wait, lock_release, cascade_word, barrier):
+    for draw in (latency, forwarding, part_word_same_word, part_word_address, part_word_conflicts, loop_set_up, loop_count, jump, lock_wait, wait_conflict, lock_release, cascade_word, barrier):
         yield from draw()

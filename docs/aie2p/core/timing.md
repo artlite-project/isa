@@ -248,16 +248,41 @@ with the core, so bank conflicts and lock waits do not change which writes of `l
 | a [stream or cascade](streams.md#waiting) access without a word or without room | until there is one | depending on the instruction, 0 to 5 more bundles issue before the core stops |
 | [`lda.tm`](../instructions/lda-tm.md#timing) that meets a register read of the host in the same tile | 1 or 2 | without such a read it never stalls, even at an address that no register answers; `st.tm` never stalls at all |
 
-Not everything in the pipeline stands still in every stall:
+### What goes on during a stall
+
+An access leaves the core with a bundle and reaches its bank 4 cycles later. A load or a plain store leaves with its own bundle, an access of cycle `c`
+with the bundle `c - 5` behind it. The accesses of the last four bundles are therefore always on their way, in a line: one bundle's behind the other's, with
+a gap for a bundle that has none. Not every stall stops this line:
 
 | during | register results on their way | accesses on their way to memory |
 |---|---|---|
 | a bank conflict | stand | stand |
-| a lock wait | stand | arrive as without the wait: loads and plain stores reach their banks 4 cycles after their bundle ([what follows from it](locks.md#what-goes-on-while-a-core-waits-for-a-lock)) |
-| a stream or cascade wait | stand: a load that is on its way lands the same number of bundles later | arrive as without the wait, as in a lock wait ([which ones are on their way](streams.md#loads-and-stores-during-a-wait)) |
+| a lock wait | stand | go on, one bundle's accesses per cycle ([what follows from it](locks.md#what-goes-on-while-a-core-waits-for-a-lock)) |
+| a stream or cascade wait | stand: a load that is on its way lands the same number of bundles later | go on, as in a lock wait ([which ones are on their way](streams.md#loads-and-stores-during-a-wait)) |
 
-The stalls of a lock instruction and of a bank conflict can run at the same time and hide each other ([lock timing](locks.md#timing)). The
-[core events](events.md#when-a-trace-shows-an-event) show in which cycles the core stood.
+An access that has not left the core when it stops waits with it. The accesses stay in the order of their bundles, so
+[distances between loads and stores](memory.md#order-of-loads-and-stores) count bundles, whatever stalls lie between them.
+
+### A bank conflict during a wait
+
+The accesses that go on can meet at a bank while the core waits. **Cycles in which both hold the core cost it only once:** a conflict that ends before the
+wait costs nothing, and one that goes on after it holds the core until the conflict's last cycle. If the accesses reach their bank in cycle `t` and need
+`x` more cycles there:
+
+    the next bundle is issued in cycle max(w, t + x)        # w: the cycle in which it would be issued without the conflict
+
+![A mov dst, ss issued in cycle 1 whose word comes at the end of cycle 9, so that the core stands in cycles 7 to 9. In the first case the loads 2 bundles behind it meet at a bank in cycles 7 and 8, the accesses behind them come one cycle later, and the sixth bundle is issued in cycle 10, as without the conflict. In the second case the loads 5 bundles behind it meet in cycles 10 and 11, and the sixth bundle is issued in cycle 11, one cycle later.](../figures/wait-conflict.svg)
+
+* **The conflict stops the line.** The accesses behind it come `x` cycles later, also during the wait, so a second conflict behind the first one can reach
+  beyond the end of the wait.
+* It concerns the last four bundles that are issued before the core stops: those from 2 to 5 bundles behind a `mov dst, ss`, from the bundle of an `acq` to
+  the third behind it, from 3 bundles in front of a `mov ms` to its own.
+* A conflict of an earlier bundle holds the core before it stops. The word or the lock that it waits for is then `x` cycles nearer.
+* A bank conflict also decides [when a word is taken](streams.md#a-bank-conflict-and-a-word).
+
+The stalls of a lock instruction and of a bank conflict hide each other in the same way ([lock timing](locks.md#timing)). The
+[core events](events.md#when-a-trace-shows-an-event) show in which cycles the core stood, and [both events](events.md#counting) are active where two stalls
+overlap.
 
 ## What costs nothing and what limits the rate
 

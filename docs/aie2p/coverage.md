@@ -369,11 +369,15 @@ The rules are on [streams and cascade](core/streams.md).
 | [what a core reset leaves](core/streams.md#what-stays-in-a-link) in a loopback | 32 different fillings | | 0 |
 | columns of two to four cores that pass cascade words on | 2,048 columns, 1.5 million cycles of waiting | every word and every cycle | 0 |
 | programs that read their own stream back | 6,144 programs | every word and every cycle | 0 |
+| the same columns and programs with loads that [meet at a bank](core/timing.md#a-bank-conflict-during-a-wait) | 1,664 columns, 9,216 programs | every word and every cycle | 0 |
+| one stream read that waits 0 to 13 cycles, with up to 20 bank conflicts around it | 5,243 tests | the issue cycle of each of 40 bundles | 0 |
+| `lda.tm` of the timer around such a read, with and without a conflict | 1,260 tests | | 0 |
 
-Measured directly: the operand cycles, where the core waits and what a wait freezes; which loads and stores still reach memory
-[during a wait](core/streams.md#loads-and-stores-during-a-wait), 9 kinds of store and the loads around each of 5 waits; what the links hold and what a core
-reset leaves in them, in both directions of the cascade; a cascade that leads out of the array; the time from core to core; and what happens to results that
-collide.
+Measured directly: the operand cycles, where the core waits and what a wait freezes; which loads and stores still reach memory [during a
+wait](core/streams.md#loads-and-stores-during-a-wait), 9 kinds of store, the loads and `st.tm` around each of 6 waits (five at links and `acq`), `lda.tm`
+around three of them (`acq`, a stream read, a stream write); which stores [meet](core/memory.md#stores-that-meet-in-the-store-pipeline) with one of these
+waits between them; the stall events of a conflict during each; what the links hold and what a core reset leaves in them, in both directions of the
+cascade; a cascade that leads out of the array; the time from core to core; and what happens to results that collide.
 
 ## Timing
 
@@ -463,6 +467,7 @@ of the 9 states of their two banks explains all of it.
 | two to four cores at one bank | 93 groups, 196,200 bundles | every cycle of every core, from one start state | 0 |
 | DMA channels against the core or one neighbour | 118,886 DMA accesses | whether the rule puts the channel first in each lost cycle | 0 |
 | two or three of the DMA channels and control packets, with 0 to 2 loads of the core | 30 runs, 28,804 accesses | every access of two watched masters in its cycle | 0 |
+| a [control packet](tile/control-packets.md) of the core to its own data memory, 1 to 28 bundles in front of a load or store at the same word | 224 tests | which of the two came first, and the cycles lost | 0 |
 | each of the four DMA channels alone against `vldb.4x` | 94,953 cycles lost to the DMA, on 32 cores with a lookup in every bundle | whether the rule puts the channel first in each of them; lookups that do not use the channel's bank lose none | 0 |
 | several banks at once, a core alone and against one to three neighbours | 348 groups, 364,800 bundles | every logged cycle of every core | 0 |
 
@@ -640,8 +645,6 @@ Values near the limits, structured values and random values cover these.
 ### Memory, DMA and streams
 
 - Accesses of the host, through the shim, at a data memory bank against the other masters. Control packets were run.
-- How many cycles a bank conflict costs whose accesses arrive while the core waits for a stream. In about a quarter of random programs with both, no simple
-  rule (the conflict costs nothing, or its usual cycle) gives the measured count.
 - Stores of neighbour cores against several banks, and refills and flushes of the FIFOs beside accesses of neighbours.
 - `vldb.4x` while control packets, or several DMA channels at once, use the same banks.
 - A stream of at most 6.4 bytes a cycle into `S2MM 1` while the core loads the same bank in every cycle. That it loses nothing is inferred.

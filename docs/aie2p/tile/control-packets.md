@@ -175,3 +175,8 @@ So code is written to program memory at 1.45 bytes a cycle at best, with 4 words
 A control packet's access competes for its data memory [bank](../core/memory.md#dma-and-control-packets) with everything else that uses the bank. Control
 packets are in the weakest of the five groups between which a bank chooses, together with channel S2MM 1 of the [DMA](dma.md#sharing-a-bank-with-the-core).
 Against a core that uses the bank in every cycle, they are served 5, 10, 15, ... accesses apart.
+
+**A packet of the core to its own tile uses the bank in the same cycle as a load or store that the core issues 10 bundles behind the packet's last word,**
+if the packet's words follow each other and the port is free. This holds for a write of one data word and for a read of one. A load 11 bundles behind the
+last word or later reads what the packet wrote, one 9 bundles behind it or nearer the old word. At 10 the bank serves one after the other: the core's
+access usually went first, and where the packet did, the core lost a cycle.

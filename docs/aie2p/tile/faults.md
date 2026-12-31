@@ -113,7 +113,7 @@ firmware until a reboot ([host accesses](host-access.md#what-a-bad-access-does))
 
 A release whose sum leaves the range 0..63 breaks the lock. Every later lock instruction on it waits, until a 1 is written to its bit in
 `Locks_Overflow` (0x1F120, the sum was above 63) or `Locks_Underflow` (0x1F128, below 0). The host can write it. The tile's core can write it too, by
-`st.tm` or by a control packet, but not while it waits at the lock itself. The two registers also tell a debugger which lock it was. A release past 63
+`st.tm` or by a control packet, but only before it stops at the lock itself. The two registers also tell a debugger which lock it was. A release past 63
 raises the event `LOCK_ERROR` (101); a release below 0 was not checked for it. More on [locks](../core/locks.md#broken-locks).
 
 ## Watchpoints

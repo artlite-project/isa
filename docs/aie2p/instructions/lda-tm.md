@@ -58,7 +58,11 @@ cycles later.
 The result is there after 7 cycles, as for `lda`, and it uses the [write port](../core/hazards.md#write-ports) of the loads. One access per cycle is
 sustained, also beside loads and stores of the data memory, and an address that no register answers takes the same time. The register is read 2 cycles
 after a [`mov l, cntr`](mov-cntr.md) of the same bundle reads the cycle counter. `lda.tm` of `Timer_Low` therefore returns `cntr` + 2, and one more
-for every cycle that the core waits between this bundle and the next.
+for every cycle that the core waits between this bundle and the next, whether for a bank, a lock, a stream or the cascade.
+
+So the register is read in the cycle after the next bundle is issued. In the last bundle before the core stops at an `acq` or a link, the `lda.tm` waits
+with the core and reads what the register holds after the wait; one bundle earlier it reads the register before or during it ([the last bundle for each
+wait](../core/streams.md#loads-and-stores-during-a-wait)).
 
 Only one thing stalls it, a register read of the host in the same tile. While the host polls a register of the tile, 1 or 2 of 100 `lda.tm` of its
 core wait 1 or 2 cycles, and the core with them. The cores of other tiles do not wait.

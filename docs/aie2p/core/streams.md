@@ -119,9 +119,13 @@ the instruction that waits (0: in its bundle, negative: in front of it), whose a
 |---|---|---|---|---|---|---|
 | loads, `st`, `vst` | 5 | 5 | 4 | 1 | 0 | 3 |
 | `vst.push`, `vst.flush` | 6 | 4 | 3 | 0 | -1 | 2 |
+| the tile's register of [`lda.tm`](../instructions/lda-tm.md#timing), [`st.tm`](../instructions/st-tm.md#timing) | - | 4 | 3 | 0 | -1 | 2 |
 | `vst.srs` | 7 | 3 | 2 | -1 | -2 | 1 |
 | `vst.push`, `vst.flush` with a conversion | 8 | 2 | 1 | -2 | -3 | 0 |
 | the write of `st.s8`, `st.s16` | 11 | -1 | -2 | -5 | -6 | -3 |
+
+The accesses arrive one bundle's per cycle. If they [meet at a bank](timing.md#a-bank-conflict-during-a-wait), those behind them come later, and the core
+goes on no earlier than the conflict ends.
 
 Three things follow for cores that use a stream or the cascade as a signal:
 
@@ -148,6 +152,18 @@ The second rule has two consequences:
 A route can also be blocked far away from the core. A core that writes the [host's memory](../tile/host-memory.md#writing) over its stream stops while a write
 waits for its address translation, 1,300 to 13,500 cycles for the first write.
 
+### A bank conflict and a word
+
+A [bank conflict](memory.md#stall-cycles) can hold the core at the place where a word is due:
+
+* **A word that goes out is not held back.** `mov ms`, `mov.ph`, `mov.cph` and `vmov mcd` give it at the end of their cycle 1, if there is room, also when the
+  conflict keeps the next bundle from being issued.
+* **A word that comes in is taken only when the core goes on,** at the end of the last cycle that the conflict costs. A `.nb` read looks for its word at that
+  time and can find one that came during the conflict. A place in a cascade link is free only after it.
+
+If nothing else stalls, the second rule concerns a conflict 2 bundles behind a `mov dst, ss`, in the bundle right behind a `vmov` from `scd`, or 2 bundles in
+front of a cascade accumulator instruction.
+
 ### Seeing a wait
 
 [`Core_Status`](control-flow.md#what-core_status-says) has a bit for each of the four waits. The [core events](events.md#events-that-instructions-raise) 24
@@ -158,7 +174,8 @@ waits for its address translation, 1,300 to 13,500 cycles for the first write.
 
 ### Through a loopback
 
-A `.nb` read finds a word if it is issued 8 cycles or more after the write that completes the pair, or after the write of a word with TLAST. A blocking read
+A `.nb` read finds a word if it is issued 8 cycles or more after the write that completes the pair, or after the write of a word with TLAST. A
+stall between the read and its cycle 6 delays the take, so a read that is issued earlier can find the word too. A blocking read
 in the bundle right behind that write waits 7 cycles.
 
 ### From core to core over the cascade

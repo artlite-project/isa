@@ -64,7 +64,8 @@ The bus decodes registers by the 16-byte line. The unused words of a line that h
 
 ### Time
 
-An `lda.tm` reads the register 2 cycles after a read of the [cycle counter](../instructions/mov-cntr.md) (`mov l, cntr`) in the same bundle would.
+An `lda.tm` reads the register 2 cycles after a read of the [cycle counter](../instructions/mov-cntr.md) (`mov l, cntr`) in the same bundle would, and
+later if the core [stands before the next bundle](../instructions/lda-tm.md#timing).
 
 An `st.tm` never stalls the core. An `lda.tm` stalls it only when it meets a register read of the host in the same tile, for 1 or 2 cycles. While the host
 polls a register of a tile, this happens to 1 or 2 of 100 `lda.tm` of that tile's core, and such a load reads

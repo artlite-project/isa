@@ -37,8 +37,8 @@ No register is written. `r26` is only read.
   release.
 * The memory module names a broken lock: its bit is set in `Locks_Overflow` (0x1F120) if the sum was above 63, in `Locks_Underflow` (0x1F128) if it
   was below 0. A release past 63 also raises the memory module's event `LOCK_ERROR` (101). A debugger should read the two registers of a tile whose
-  core hangs at a lock. A 1 written to the bit repairs the lock, by the host, or by the tile's core with `st.tm` or a control packet before it uses
-  the lock again, and a request that waits is served then ([broken locks](../core/locks.md#broken-locks)).
+  core hangs at a lock. A 1 written to the bit repairs the lock, by the host, or by the tile's core with `st.tm` or a control packet before it stops
+  at the lock, and a request that waits is served then ([broken locks](../core/locks.md#broken-locks)).
 * A negative change that stays in range is an ordinary release.
 * A `rel` 1 or 2 bundles after another lock instruction on the same lock is lost if that one was served at once. A `rel` 1 to 3 bundles after an `acq`
   that waits is not lost. It is done at once and adds its change to the lock of the `acq` too (once if it is the same lock), and the core goes on

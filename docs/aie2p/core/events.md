@@ -151,6 +151,10 @@ Several events count more, or less, than their names say:
 | 26 lock stall | Every lock instruction gives one cycle, also if nobody else uses the lock |
 | 70 sparsity overflow | It also counts the underflow and the overflow of the FIFOs |
 
+**The stalls of a core can overlap.** A bank conflict [during a wait](timing.md#a-bank-conflict-during-a-wait) raises 23 in each of its cycles, beside the
+24, 25 or 26 of the wait, so the sum of the four counts can be more than the time that the core lost. 24 ends when the word is there, also if a conflict
+still holds the core. To count each lost cycle once, count [22 with the members 0xF](#events-that-stand-for-a-group).
+
 Subtract the number of `acq` and `rel` from the lock stall count before you call the rest a wait. Where two lock instructions on different memory
 modules are less than four bundles apart, their stall cycles overlap and count once ([locks](locks.md#two-lock-instructions-close-together)).
 

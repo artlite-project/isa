@@ -50,6 +50,9 @@ No flag of the core is written. Every form raises the core event of a store (39)
 The source is read in cycle 1. An `lda.tm` one bundle later reads the new value, one in the same bundle the old one. One store per
 cycle is sustained and the core never stalls, also at an address that no register answers.
 
+The register is written once the next bundle is issued. In the last bundle before the core stops at an `acq` or a link, the `st.tm` waits with the core. It
+cannot start what the core waits for then: put it a bundle earlier ([the last bundle for each wait](../core/streams.md#loads-and-stores-during-a-wait)).
+
 ## Notes
 
 - A core can rewrite its own stream switch, buffer descriptors and DMA queues over the bus

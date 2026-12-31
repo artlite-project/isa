@@ -61,8 +61,8 @@ Lock instructions on the locks of one memory module can follow each other every 
 answers a core every other cycle: two releases one bundle apart are answered 2 cycles apart.
 
 The stall of a lock instruction and that of a bank conflict can run at the same time. A conflict in the bundle of a lock instruction, or in one of the
-three bundles before it, hides that instruction's stall cycle. A long wait hides the conflicts of the bundle of the `acq` and of the three bundles
-after it.
+three bundles before it, hides that instruction's stall cycle. A conflict during a long wait costs only the cycles
+[by which it outlasts the wait](timing.md#a-bank-conflict-during-a-wait).
 
 The core's events do not show when a lock serves a request. The [events of the memory module](../tile/events-memory.md) do: the lock's acquire or
 release event comes in cycle 5 of an instruction that is served at once. For an `acq` that waits, it comes one or two cycles after the event of the
@@ -85,8 +85,13 @@ the core.
 | `vst.push`, `vst.flush` 1 or 2 bundles after it | before the core has the lock |
 | `vst.push`, `vst.flush` 3 bundles after it; those with a conversion 1 to 3 | after the wait |
 | `st.s8`, `st.s16` from 2 bundles before the `acq` to 3 after it | they may read the word before the wait and write it back after it |
+| `lda.tm`, `st.tm` 1 or 2 bundles after it | they use their register before the core has the lock |
+| `lda.tm`, `st.tm` 3 bundles after it | they use it after the wait |
 
 A part-word store that reads before the wait and writes after it undoes what another core or a DMA wrote to the same 32-bit word in between.
+
+An `st.tm` 1 or 2 bundles behind the `acq` can end the core's own wait: it gives the lock its value or [repairs it](#broken-locks). One 3 bundles behind it
+cannot, and the core waits for ever.
 
 **The loads and stores that a lock protects therefore belong four bundles or more after the `acq`.** The delay that Peano keeps after an acquire
 (`getCoreResumeCycleAfterLock`) does this.
@@ -225,8 +230,8 @@ The memory module says which lock it is and in which direction it broke:
 A release past 63 also raises the memory module's event `LOCK_ERROR` (101).
 
 A 1 written to the lock's bit repairs the lock, and a request that waits for it is then served. The host can write it. So can the tile's own core, by
-[`st.tm`](../instructions/st-tm.md) or by a [control packet](../tile/control-packets.md) to its own tile, but only before it uses the lock again: a
-core that waits at the lock issues nothing. A new hardware context starts without broken locks.
+[`st.tm`](../instructions/st-tm.md) or by a [control packet](../tile/control-packets.md) to its own tile, but only before it stops at the lock: the last
+`st.tm` that does it stands [2 bundles behind the `acq`](#what-goes-on-while-a-core-waits-for-a-lock). A new hardware context starts without broken locks.
 
 ## A wait that a core reset does not end
 

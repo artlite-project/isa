@@ -119,9 +119,10 @@ collide when they are in the same 16 KB region. A load in `lda`, one in `ldb` an
 ![Five bundles with the banks that their accesses use. Two 32-byte loads at 0x70000 and 0x70020 use banks 0 and 1: no stall. At 0x74000 and 0x74040 both use bank 2: 1 stall cycle. Two 64-byte loads at 0x70000 and 0x78000 use banks 0, 1 and 4, 5: no stall. At 0x78000 and 0x78040 both use banks 4 and 5: 1 stall cycle. Two loads and a store in bank 7: 2 stall cycles.](../figures/memory-bank-conflicts.svg)
 
 - A stall delays everything in the core alike: also the register results and the accesses that are on their way to memory.
+- While the core waits for a lock, a stream or the cascade, a conflict [costs only the cycles that it lasts longer](timing.md#a-bank-conflict-during-a-wait).
 - Core event 23 (memory stall) is raised in each cycle in which the core waits for a bank ([events](events.md)).
 - A load uses its bank in cycle 5, so two reads of the cycle counter (`mov l, cntr`) show the stall of a load in bundle `i` as a gap between bundles
-  `i + 3` and `i + 4`.
+  `i + 3` and `i + 4`, if the core does not wait for something else at that time.
 
 ### Accesses to several banks
 
@@ -257,8 +258,8 @@ How the host's own accesses compete for a data memory bank is not measured.
 
 ## Order of loads and stores
 
-There is no interlock on memory: a load that is issued too early after a store reads the old bytes. If B is issued `d` cycles after A and both access the
-same address, they happen in program order from these distances on:
+There is no interlock on memory: a load that is issued too early after a store reads the old bytes. If B is issued `d` bundles after A and both access the
+same address, they happen in program order from these distances on. A stall or a wait between A and B changes nothing.
 
 | A | then B | in order from `d` = |
 |---|---|---|
@@ -314,6 +315,9 @@ With `d` cycles from the byte or halfword store to the second access:
 A core has one write port to memory, and its stores reach it in different cycles. The address of every store but the plain ones also passes a second stage on
 the way, called the *late address stage* here. Two stores that are in the write port or in the late address stage in the same cycle destroy each other,
 **whatever their addresses**. Nothing stalls and no flag is set.
+
+Which stores meet is a matter of bundles: at the distances below they meet wherever a bank conflict or a wait for a lock, a stream or the cascade falls
+between them, and at others no wait makes them meet.
 
 | store | address in the late address stage in cycle | writes in cycle |
 |---|---|---|
