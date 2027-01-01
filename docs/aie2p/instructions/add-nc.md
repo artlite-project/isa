@@ -26,9 +26,9 @@ modifier, a loop register, `sp`, a control or status register. The operands are 
 The sum wraps and nothing saturates. A 20-bit destination keeps the low 20 bits of it, so `add.nc p0, r0, #-4` computes an
 address modulo 2**20.
 
-`s1` comes over a read port that the data of an `st r` or `movs r` of the same bundle use too, and the data of an `st.s8` or `st.s16` issued 6 bundles
-before. If they name different registers, the sum is right, and the store or `movs` gets `s1` in place of its own register
-([read ports](../core/hazards.md#read-ports)). The assembler accepts such bundles.
+`s1` comes over the read port of the `r` operand of the `st` slot: the data of an `st r`, `st.tm`, `movs r` or stream write of the same bundle, the `id` of a
+`mov.ph` or `mov.cph`, and the data of an `st.s8` or `st.s16` issued 6 bundles before. If they name different registers, the sum is right, and the other
+instruction gets `s1` in place of its own register ([read ports](../core/hazards.md#read-ports)). The assembler accepts such bundles.
 
 ## Timing
 

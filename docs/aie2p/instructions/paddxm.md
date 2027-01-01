@@ -27,7 +27,7 @@ No flag is written and no core event is raised.
 The sum wraps at 20 bits. `sp` keeps its low bits: nothing is aligned.
 
 **`paddxm` uses the address unit of the `lda` slot.** In one bundle with an instruction of that slot that has a pointer (a load from memory, `st.s8`,
-`st.s16`, `padda`, a FIFO fill or pop), both get one wrong pointer, the bitwise OR of the two:
+`st.s16`, `padda`, a FIFO fill or pop), the unit gets one wrong pointer for both, the bitwise OR of the two:
 
     base = p | sp
     # the lda slot's instruction accesses memory at base (+ its offset or FIFO position)
@@ -37,7 +37,9 @@ The sum wraps at 20 bits. `sp` keeps its low bits: nothing is aligned.
 
 * `step` of two immediates, or of an immediate and an `m` register, is their OR. Of two `m` registers it is the `paddxm`'s, but in a 3D form the access's.
 * An access with an offset (`[p, #imm]`, `[p, dj]`), a fill and a pop without a modifier only read from the wrong place: `p` and `sp` come out right.
-* A pop with a modifier reads at `p | sp` like the others, but adds its bytes before the OR: `p = sp = ((p + size) | sp) + step`.
+* **Only the address unit gets the OR. The FIFO of a fill or pop takes its pointer from the register.** It adds the bytes of a pop before the OR, so a pop with a
+  modifier gives `p = sp = ((p + size) | sp) + step`. And at the [start of a stream](../core/fifos.md#when-a-fill-or-pop-loads) it drops the first `p & 63` bytes of
+  the line, not `(p | sp) & 63`. The two differ where `sp` is no multiple of 64.
 * Accesses through `sp` in the same bundle are not disturbed, and neither are those of the `ldb` and `st` slots. `lda.tm` is an access of the `lda` slot
   like the others: it reads the register at `p | sp`.
 

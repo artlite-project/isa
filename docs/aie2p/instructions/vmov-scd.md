@@ -39,7 +39,7 @@ bit. It waits as long as there is no word. [Streams and cascade](../core/streams
   before the other core's send does not wait, and the earliest use of the word is 4 cycles after the send. In a chain of cores that receive
   words and send them on unchanged, a word takes 4 cycles per core ([times](../core/streams.md#from-core-to-core-over-the-cascade)).
 * A send 4 bundles behind the receive is due before the same bundle as the receive. It goes out also when the receive waits for its word; but while
-  the send has no room, the receive takes no word ([a word in and a word out](../core/streams.md#a-word-in-and-a-word-out)).
+  the send has no room, the receive takes no word ([when a word goes and when it comes](../core/streams.md#when-a-word-goes-and-when-it-comes)).
 * An accumulator instruction with `scd` takes its word 3 cycles earlier in the pipeline than a `vmov`. Issued in the same bundle as the `vmov` or 1 or
   2 bundles behind it, it gets the first word and the `vmov` the second; 3 bundles behind, both take the same word, and `dst` is what the index of the
   accumulator instruction makes of it; from 4 bundles on, program order holds

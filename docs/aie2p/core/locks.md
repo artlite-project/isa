@@ -62,7 +62,8 @@ answers a core every other cycle: two releases one bundle apart are answered 2 c
 
 The stall of a lock instruction and that of a bank conflict can run at the same time. A conflict in the bundle of a lock instruction, or in one of the
 three bundles before it, hides that instruction's stall cycle. A conflict during a long wait costs only the cycles
-[by which it outlasts the wait](timing.md#a-bank-conflict-during-a-wait).
+[by which it outlasts the wait](timing.md#a-bank-conflict-during-a-wait). A wait for a stream or cascade word does the same:
+[the core has one hold](timing.md#stalls) for all of them.
 
 The core's events do not show when a lock serves a request. The [events of the memory module](../tile/events-memory.md) do: the lock's acquire or
 release event comes in cycle 5 of an instruction that is served at once. For an `acq` that waits, it comes one or two cycles after the event of the

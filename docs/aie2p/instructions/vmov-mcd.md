@@ -27,7 +27,7 @@ input from the north (0) or the west (1). Its reset value is 0: each core sends 
 
 * With `crMCDEn` = 0 the instruction does nothing: it does not wait, not even when the link is full, and nothing reaches the
   neighbour.
-* A vector store that writes late gets the data of the `vmov`, also with `crMCDEn` = 0: a `vst.push` or `vst.flush` 1 bundle before it, a `vst.srs` 2 before, a
+* A vector store that writes late gets the vector of the `vmov`, also with `crMCDEn` = 0: a `vst.push` or `vst.flush` 1 bundle before it, a `vst.srs` 2 before, a
   `vst.push.conv` or `vst.flush.conv` 3 before ([the rule](../core/memory.md#a-late-store-and-an-sttm-or-a-vmov-to-mcd)).
 * Words arrive in the order sent, intact.
 * The link holds two words, whichever way it runs. A sender gets two words ahead of its receiver, and the next send waits: while the receiver has run
@@ -49,7 +49,7 @@ input from the north (0) or the west (1). Its reset value is 0: each core sends 
 * A send in the same bundle as a receive that waits, or up to 4 bundles behind it, still goes out. In the same bundle it sends
   the old value of the register that is received.
 * A send 4 bundles behind a receive is due before the same bundle as the receive. While it has no room, the receive takes no word either
-  ([a word in and a word out](../core/streams.md#a-word-in-and-a-word-out)).
+  ([when a word goes and when it comes](../core/streams.md#when-a-word-goes-and-when-it-comes)).
 * Core event 25 (cascade stall) is raised in each cycle in which a send waits, event 43 (cascade put) once, when the word goes into the link: in
   cycle 2 of a send that does not wait. The events count words ([events](../core/events.md#events-that-instructions-raise)).
 
@@ -87,6 +87,6 @@ Slot `st`.
 | port or unit | used for | in cycle | meets another user issued |
 |---|---|---|---|
 | [Read port of the x registers](../core/hazards.md#read-port-of-the-x-registers) | `src` | 1 | in the same bundle; 6 cycles before |
-| [Store pipeline](../core/hazards.md#store-pipeline): output of the `st` slot | the data | 5 | 1 to 3 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): vector data of the write | the data | 5 | 1 to 3 cycles before |
 
 <!-- end table -->

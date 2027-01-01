@@ -219,6 +219,13 @@ A flag follows the rule of all results: a `mov` that is issued `c` or more bundl
 | `srFPFlags` | the floating-point instructions of the `vec` slot | 7 |
 | `srSS0` | stream reads | 8 |
 
+### A move and a status in one cycle
+
+**A `mov`, `movxm` or `add.nc` that names a status register beats the status that a unit reports there in the same cycle.** It is the one that is `c - 1` bundles behind
+the instruction.
+This holds for the sticky flags and for the registers that every use of their unit writes anew (`srFifo_of`, `srMS0`, `srSS0`). `srCarry` is the other way round, an
+arithmetic instruction beats a `mov` in its bundle: for the `alu` slot this register is an operand like an `r` register.
+
 ### Sticky flags
 
 The flags of the arithmetic instructions are sticky: `srSRS_of`, `srUPS_of`, `srSparse_of`, `srFPFlags`, `srFPNlf`, `srF2FFlags`, `srF2IFlags`, `srF2BFlags`,
@@ -238,7 +245,17 @@ same bundle is enough. If the `mov` is closer, the flags land after it and stay 
 ## Stalls
 
 A stall stops the core: no bundle issues while it lasts. It costs clock cycles and changes no distance that is counted in bundles. The fetch unit stops
-with the core, so bank conflicts and lock waits do not change which writes of `lc`, `ls` and `le` a [loop](control-flow.md#zero-overhead-loops) sees.
+with the core, so no stall changes which writes of `lc`, `ls` and `le` a [loop](control-flow.md#zero-overhead-loops) sees.
+
+**A core has one way to stand, whatever it waits for.** In every cycle it issues the next bundle if nothing holds it, and else it stands:
+
+- no bundle is issued, no result reaches a register, and no word is [taken from a link](streams.md#when-a-word-goes-and-when-it-comes) before the last cycle of the stall;
+- a word that is to go out does not wait for the stall: if its link has room it goes at the end of the cycle of its write or send, else in the first cycle in which there is;
+- accesses that have left the core [go on to the memory](#what-goes-on-during-a-stall), unless a bank conflict holds the core: that stops all of them;
+- the [cycle counter](../instructions/mov-cntr.md) counts the cycle;
+- causes that overlap cost each cycle once: the core stands from the first cycle of the first one to the last cycle of the last one.
+
+From these rules the issue cycle of every bundle follows for any mix of the causes below.
 
 | cause | cycles | remarks |
 |---|---|---|
@@ -278,9 +295,10 @@ wait costs nothing, and one that goes on after it holds the core until the confl
 * It concerns the last four bundles that are issued before the core stops: those from 2 to 5 bundles behind a `mov dst, ss`, from the bundle of an `acq` to
   the third behind it, from 3 bundles in front of a `mov ms` to its own.
 * A conflict of an earlier bundle holds the core before it stops. The word or the lock that it waits for is then `x` cycles nearer.
-* A bank conflict also decides [when a word is taken](streams.md#a-bank-conflict-and-a-word).
+* A bank conflict also decides [when a word is taken](streams.md#when-a-word-goes-and-when-it-comes).
 
-The stalls of a lock instruction and of a bank conflict hide each other in the same way ([lock timing](locks.md#timing)). The
+The stalls of a lock instruction, of a bank conflict and of a link hide each other in the same way ([lock timing](locks.md#timing)): the stall cycle of a free
+lock that falls into a wait for a word costs nothing. The
 [core events](events.md#when-a-trace-shows-an-event) show in which cycles the core stood, and [both events](events.md#counting) are active where two stalls
 overlap.
 

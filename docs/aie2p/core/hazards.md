@@ -21,8 +21,9 @@ instruction is stronger than another one as such. What an instruction meets foll
 a property of the port:
 
 - On a **write port**, the result of the instruction issued last is right. The earlier one is lost or damaged.
+- **The write to memory** is made of parts, its address, its width and its data, and each part is a port of its own ([the rule](memory.md#one-write-in-a-cycle)).
 - In **one bundle** no one is last: the values are mostly ORed, and all of them can be wrong.
-- A **read port**, a conversion unit, the store pipeline and the address units have a rule each, on this page or linked from it.
+- A **read port**, a conversion unit and the address units have a rule each, on this page or linked from it.
 - Two results for the **same register** do not follow this rule. There the ports have [fixed ranks](#two-results-for-one-register).
 
 The cycle of a meeting is the time of issue plus the cycle in which the instruction uses the port. `mul` has its result in cycle 2 and `inv` in cycle 4, on one
@@ -227,7 +228,7 @@ Two that meet: the later one's settings are used for both ([the rule](#conversio
 
 ### Store pipeline
 
-Two that meet: the store issued last is done, the others are lost; beside an `st.tm` or a `vmov` to `mcd`, a late store gets its address or its data ([the rule](memory.md#stores-that-meet-in-the-store-pipeline)).
+Two that meet: there is one write: the address of the one issued last, the width of the narrowest, and the data of the last one on that width's path; an `st.tm` counts for the address and the word, a `vmov` to `mcd` for the vector. Plain `st` and `vst` are listed at the write port only, since they share a slot with those two ([the rule](memory.md#one-write-in-a-cycle)).
 
 | port or unit | in cycle | used by |
 |---|---|---|
@@ -236,13 +237,18 @@ Two that meet: the store issued last is done, the others are lost; beside an `st
 | write port of the memory | 7 | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` |
 | write port of the memory | 8 | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` |
 | write port of the memory | 11 | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` |
+| address of the write | 5 | `st.tm*` |
+| address of the write | 6 | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` |
+| address of the write | 7 | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` |
+| address of the write | 8 | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` |
+| address of the write | 11 | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` |
+| vector data of the write | 5 | `vmov` to `mcd` |
+| vector data of the write | 6 | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` |
+| vector data of the write | 7 | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` |
+| vector data of the write | 8 | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` |
 | late address stage | 4 | `vst.2d.srs*`, `vst.3d.srs*`, `vst.flush*`, `vst.push*`, `vst.srs*` |
 | late address stage | 8 | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` |
 | address of byte and halfword stores | 5 to 8 | `st.2d.s16`, `st.2d.s8`, `st.3d.s16`, `st.3d.s8`, `st.s16`, `st.s8` |
-| output of the `st` slot | 5 | `st.tm*`; `vmov` to `mcd` |
-| output of the `st` slot | 6 | `vst.flush.512`, `vst.flush.512.2d`, `vst.flush.512.3d`, `vst.push.512`, `vst.push.544`, `vst.push.576` |
-| output of the `st` slot | 7 | `vst.2d.srs*`, `vst.3d.srs*`, `vst.srs*` |
-| output of the `st` slot | 8 | `vst.flush.512.conv*`, `vst.push.544.conv*`, `vst.push.576.conv.bfp16ebs8.fp32` |
 
 ### Address unit and load port of the lda slot
 
@@ -353,8 +359,8 @@ So a later instruction can lose its result.
 | `lfe` | none | one port: the one issued last stays; two of one bundle are ORed |
 | `sfl`, `sfh` | none | one port: a push or flush that is issued later than a load stays |
 | control registers | none | a `movx` and a `mov` of one bundle |
-| `srCarry` | the arithmetic instruction | a `mov` in its bundle is lost |
-| `srSRS_of`, `srUPS_of`, `srSparse_of`, `srFPFlags`, `srF2IFlags`, `srF2FFlags`, `srF2BFlags`, `srFPNlf`, `srFPCnvFx2Fl`, `srFPCnvFl2Fx` | a `mov` | [the flags that land with it are lost](timing.md#sticky-flags) |
+| status registers, sticky or not | a `mov`, `movxm` or `add.nc` | [what the unit reports in that cycle is lost](timing.md#a-move-and-a-status-in-one-cycle) |
+| `srCarry` | the arithmetic instruction: to the `alu` slot this register is an operand, not a status | a `mov` in its bundle is lost |
 | the two registers of a sign pair | none | one port per pair: two moves of one bundle are ORed [into one of the two registers](#files-with-one-register-per-port) |
 
 ### The `r` registers
@@ -391,10 +397,13 @@ Two readers meet on a read port when [their operand cycles](timing.md#late-opera
 | port | who shares it | what the readers get |
 |---|---|---|
 | `p`, `m`, `dn`, `dj`, `dc`, `sp` read as data | `mov` and `mov.dN`, the data of a scalar `st`, stream writes, the targets of `j p`, `jl p`, `jnzd` of one bundle | [the OR of one register per file](#address-registers-read-as-data) |
-| `r`, second port | the second source of `add.nc` (cycle 1), the data of `st r` and of `movs r` (cycle 1), the data of `st.s8` and `st.s16` (cycle 7) | the register of the instruction issued last; in one bundle that of the `mv` slot |
+| `r`, second port | the second source of `add.nc` (cycle 1); the `r` operand of an instruction of the `st` slot: the data of `st`, `st.tm`, `movs` and the stream writes, the `id` of `mov.ph` and `mov.cph` (cycle 1); the data of `st.s8` and `st.s16` (cycle 7) | the register of the instruction issued last; in one bundle that of the `mv` slot |
 | `x` | the data of the `st` slot (cycle 1), the index of `vldb.4x` (cycle 1), the source of `vunpack` (cycle 7) | [lanes and banks](#the-x-registers) |
 | accumulators | `acc2` of the `vec` slot (cycle 4), and the source of an instruction of the `mv` slot that reads a `bm` or `cm` register (cycle 1, so 3 bundles later) | [the `vec` instruction gets the later register](#the-accumulators) |
 | FIFO registers | `vmov` and `vst` of one bundle; a `vlda.pop` or `vlda.fill` and a `vmov` or `vst` 6 bundles later | [see FIFOs](fifos.md#reads) |
+
+What a port gives is what the instruction works with, and what it passes on: the [vector read bus](../instructions/vmov.md#the-vector-read-bus) keeps the OR that a
+conflict has put on it.
 
 Two readers of one register do not disturb each other: `st dj1` beside a `mov` from `dj1` is right, beside a `mov` from `dj2` it is not. An operand that comes
 over a [bypass](timing.md#forwarding) does not use a register read port, so nothing on that port disturbs it.
@@ -467,7 +476,7 @@ The store path and the load ports are shared too. The details are with the memor
 | two lock instructions on the locks of one tile less than 4 bundles apart | [locks](locks.md#two-lock-instructions-close-together) |
 | a `rel` that wakes a core or a DMA, and a store that is issued too close before it or behind it | [locks](locks.md#a-release-and-the-stores-around-it) |
 | `vmov` from `scd` and a cascade accumulator instruction close together take the same word, or the words in swapped order | [streams](streams.md#one-cascade-word-for-two-instructions) |
-| `paddxm` and an instruction of the `lda` slot that has a pointer, in one bundle | [paddxm](../instructions/paddxm.md#corner-cases) |
+| `paddxm` and an instruction of the `lda` slot that has a pointer, in one bundle: one address unit for both | [paddxm](../instructions/paddxm.md#corner-cases) |
 | a `jl` in delay slot 1 or 2 of a taken jump writes a wrong `lr` | [control flow](control-flow.md#a-jump-in-a-delay-slot) |
 
 ## Where llvm-aie keeps apart what need not be

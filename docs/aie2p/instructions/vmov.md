@@ -88,7 +88,8 @@ nothing.
 ### The vector read bus
 
 `vmov.bus` reads the 512-bit bus of the `mv` slot's first vector source. The bus keeps what it carried last, so `vmov.bus` gives a copy of an
-operand that is in no register any more. A new value is read already in the next bundle. It is still read 59 bundles later, and a core reset does
+operand that is in no register any more. What it carried is what the instruction got: after a `vmov` from a FIFO register beside a `vst` of another one, the
+[OR of the two](../core/fifos.md#reads). A new value is read already in the next bundle. It is still read 59 bundles later, and a core reset does
 not clear it. 166 instruction forms put a value on the bus, all of the `mv` slot; no instruction of another slot changes it.
 
 | instruction | low half | high half |

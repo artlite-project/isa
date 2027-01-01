@@ -63,7 +63,7 @@ Each form also exists as `.nb`, which drops the word instead of waiting when the
   the write's own bundle reads does not show the wait.
 * In a full loopback, the read that makes room has to be at least 6 bundles ahead of the write. At 5 bundles or fewer the core waits for ever, because
   the read takes nothing while the write waits. With room, the write goes out even while such a read waits for its word
-  ([a word in and a word out](../core/streams.md#a-word-in-and-a-word-out)).
+  ([when a word goes and when it comes](../core/streams.md#when-a-word-goes-and-when-it-comes)).
 * [stream-read](stream-read.md#timing) has the time from a write to a read of the same core.
 
 ## Notes

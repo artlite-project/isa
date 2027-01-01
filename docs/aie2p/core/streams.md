@@ -135,34 +135,29 @@ Three things follow for cores that use a stream or the cascade as a signal:
 * `st.s8` and `st.s16` read their word in cycle 5 and write it in cycle 11. If the wait comes in between, they undo what another core or a DMA wrote to the
   same 32-bit word during the wait.
 
-### A word in and a word out
+### When a word goes and when it comes
 
-A word can be due to come in and another to go out before the same bundle. This happens with a stream write 5 bundles behind a stream read, and with a
-cascade send 4 bundles behind a `vmov` from `scd`. Then:
+Several things can hold a core before one bundle: words that are due to go out or to come in, a [bank conflict](memory.md#stall-cycles), a [lock](locks.md#timing). Two
+rules say when the words move, whatever the mix:
 
-* **The word that goes out does not wait for the one that comes in.** A send behind a receive that waits for ever still goes out.
-* **While the word that goes out has no room, nothing is taken in.**
+* **A word that goes out goes in the first cycle in which its link has room.** It does not wait for anything else that holds the core: a send behind a receive that
+  waits for ever still goes out.
+* **Words that come in are taken only when the core goes on,** all of them in the last cycle of the stall. Until then each keeps its place in its link, also when it is
+  there and only another word, a lock or a bank is missing. A place in a cascade link is free only after that cycle. A `.nb` read looks for its word at that
+  time too, and can find one that came during the stall.
 
-The second rule has two consequences:
+What follows from them:
 
-* A `mov ms` into a full loopback, 5 bundles behind the `mov dst, ss` that would make room for it, waits for ever. The read has to be 6 bundles or more ahead
-  of the write.
-* A chain of cores that all receive and send runs slower than the free places in its links allow.
+| due before the same bundle | happens with | what follows |
+|---|---|---|
+| a word in and a word out | a stream write 5 bundles behind a `mov dst, ss`, a cascade send 4 behind a `vmov` from `scd` | while the word that goes out has no room, nothing is taken in. A `mov ms` into a full loopback waits for ever if the read that would make room is not 6 bundles ahead of it |
+| a stream word and a cascade word, both in | a `vmov` from `scd` 1 bundle behind a `mov dst, ss` | while the core waits for the stream, the cascade word stays in the link, and the core that sends finds no room |
+| a word in, and a bank conflict or a lock instruction | these 2 bundles behind a `mov dst, ss`, right behind a `vmov` from `scd`, or 2 in front of a cascade accumulator instruction | the word is taken when the conflict is over or the lock is granted. The distances are the same for both, because a lock instruction holds the core where the accesses of its bundle use the memory, 4 cycles later |
+
+A chain of cores that all receive and send therefore runs slower than the free places in its links allow.
 
 A route can also be blocked far away from the core. A core that writes the [host's memory](../tile/host-memory.md#writing) over its stream stops while a write
 waits for its address translation, 1,300 to 13,500 cycles for the first write.
-
-### A bank conflict and a word
-
-A [bank conflict](memory.md#stall-cycles) can hold the core at the place where a word is due:
-
-* **A word that goes out is not held back.** `mov ms`, `mov.ph`, `mov.cph` and `vmov mcd` give it at the end of their cycle 1, if there is room, also when the
-  conflict keeps the next bundle from being issued.
-* **A word that comes in is taken only when the core goes on,** at the end of the last cycle that the conflict costs. A `.nb` read looks for its word at that
-  time and can find one that came during the conflict. A place in a cascade link is free only after it.
-
-If nothing else stalls, the second rule concerns a conflict 2 bundles behind a `mov dst, ss`, in the bundle right behind a `vmov` from `scd`, or 2 bundles in
-front of a cascade accumulator instruction.
 
 ### Seeing a wait
 

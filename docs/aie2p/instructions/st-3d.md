@@ -108,5 +108,6 @@ Of `st.3d.s16`, `st.3d.s8`:
 | [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `src` | 7 | 6 cycles later |
 | [Store pipeline](../core/hazards.md#store-pipeline): late address stage | its address | 8 | 4 cycles later |
 | [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 11 | 3 to 6 cycles later |
+| [Store pipeline](../core/hazards.md#store-pipeline): address of the write | its address | 11 | 3 to 6 cycles later |
 
 <!-- end table -->

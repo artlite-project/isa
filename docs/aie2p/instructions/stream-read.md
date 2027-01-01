@@ -65,7 +65,7 @@ that this program took, or one that it left unread. In a new hardware context `h
   `mov .fx2flt`, `inv`, `sqrt` and `invsqrt`. When one of these that was issued later lands in the same cycle, also in another register, the stream
   word is lost ([hazards](../core/hazards.md#files-with-one-register-per-port)).
 * A stream write 5 bundles behind the read is due before the same bundle as the read. It does not wait for the read's word; but while the
-  output has no room for it, the read takes nothing in either ([a word in and a word out](../core/streams.md#a-word-in-and-a-word-out)).
+  output has no room for it, the read takes nothing in either ([when a word goes and when it comes](../core/streams.md#when-a-word-goes-and-when-it-comes)).
 * Core event 24 (stream stall) is raised in each cycle in which a read waits. Every read, blocking or `.nb`, with a word or without, raises event
   40 (stream get) once, in its cycle 6: the event counts tries, not words ([events](../core/events.md#events-that-instructions-raise)).
 

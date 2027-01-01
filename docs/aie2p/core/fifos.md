@@ -214,7 +214,8 @@ If the two ports write the same `lfl` or `lfh` register in one cycle, the result
 
 `vmov`, `vst`, and the `vlda.pop` and `vlda.fill` instructions share one read port of the FIFO registers.
 
-- **A `vmov` from one FIFO register and a plain `vst` of another in one bundle**: both get the bitwise OR of the two registers. If the registers are in one bank
+- **A `vmov` from one FIFO register and a plain `vst` of another in one bundle**: both get the bitwise OR of the two registers, and so does a
+  [`vmov.bus`](../instructions/vmov.md#the-vector-read-bus) behind them. If the registers are in one bank
   (`lfl0` and `lfl1`, or `lfh0` and `lfh1`), both get the register of the `vmov`.
 - **A `vlda.pop` or `vlda.fill`, and 6 bundles later a `vst` of, or a `vmov` from, a half of the other stream's FIFO**: the pop or fill works on that half in
   place of the same half of its own FIFO. Its data and the FIFO that it leaves are wrong. The `vst` or `vmov` is right.

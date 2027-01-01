@@ -293,6 +293,7 @@ Slot `st`.
 |---|---|---|---|
 | [Store pipeline](../core/hazards.md#store-pipeline): late address stage | its address | 4 | 4 cycles before |
 | [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 7 | 1, 2 cycles later; 1, 4 cycles before |
-| [Store pipeline](../core/hazards.md#store-pipeline): output of the `st` slot | the data | 7 | 1, 2 cycles later; 1 cycle before |
+| [Store pipeline](../core/hazards.md#store-pipeline): address of the write | its address | 7 | 1, 2 cycles later; 1, 4 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): vector data of the write | the data | 7 | 1, 2 cycles later; 1 cycle before |
 
 <!-- end table -->

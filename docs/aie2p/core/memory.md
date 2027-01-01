@@ -118,7 +118,8 @@ collide when they are in the same 16 KB region. A load in `lda`, one in `ldb` an
 
 ![Five bundles with the banks that their accesses use. Two 32-byte loads at 0x70000 and 0x70020 use banks 0 and 1: no stall. At 0x74000 and 0x74040 both use bank 2: 1 stall cycle. Two 64-byte loads at 0x70000 and 0x78000 use banks 0, 1 and 4, 5: no stall. At 0x78000 and 0x78040 both use banks 4 and 5: 1 stall cycle. Two loads and a store in bank 7: 2 stall cycles.](../figures/memory-bank-conflicts.svg)
 
-- A stall delays everything in the core alike: also the register results and the accesses that are on their way to memory.
+- A bank conflict's stall delays everything in the core alike: also the register results and the accesses that are on their way to memory. In a wait for a lock or a
+  link the accesses [go on](timing.md#stalls).
 - While the core waits for a lock, a stream or the cascade, a conflict [costs only the cycles that it lasts longer](timing.md#a-bank-conflict-during-a-wait).
 - Core event 23 (memory stall) is raised in each cycle in which the core waits for a bank ([events](events.md)).
 - A load uses its bank in cycle 5, so two reads of the cycle counter (`mov l, cntr`) show the stall of a load in bundle `i` as a gap between bundles
@@ -327,6 +328,26 @@ between them, and at others no wait makes them meet.
 | `vst.push.conv`, `vst.flush.conv` | 4 | 8 |
 | `st.s8`, `st.s16` | 8 | 11 |
 
+### One write in a cycle
+
+**The port makes one write in a cycle, with one address, one width and one data.** Every instruction that is there in that cycle has its part in it, and each part
+has a rule of its own:
+
+| part of the write | what it is when several meet |
+|---|---|
+| address | that of the store or `st.tm` issued last, with the low bits below the width cleared |
+| width | the smallest of the stores |
+| data, if the width is 4 bytes | the word of the `st`, `st.tm`, `st.s8` or `st.s16` issued last. These words have a path of their own |
+| data, if the width is 16 bytes or more | the first bytes of the vector issued last, of a store or a `vmov` to `mcd` |
+| which bytes are written | all of the width. In a write of 64 bytes: those that the last push or flush among the stores lets through, also when that one is lost |
+| banks | those of the address; if one of the stores has 64 bytes, both of its region |
+
+An `st.tm` and a `vmov` to `mcd` write no memory, but they are in the table because they use the same lines: an `st.tm` is an `st` whose write goes to the tile, and its
+address and its word come the way of an `st`'s; the vector of a `vmov` to `mcd` comes the way of a `vst`'s.
+
+The store that is issued last is therefore right, unless a narrower one meets it or, for 64 bytes, a push or flush that leaves bytes out. The others are lost, but
+their registers (pointer, FIFO, `r26`, flags) change as always. The next three sections say which instructions can meet, and what the table gives for them.
+
 ### Two stores of the st slot
 
 Two to four stores of the `st` slot can write in the same cycle. An earlier, slower store meets a later, faster one that is issued `d` cycles behind it:
@@ -341,29 +362,33 @@ Three or four stores meet in the same way, for example a `vst.push.conv`, a `vst
 
 ![A vst.push.conv, a vst.srs, a vst.push and a vst issued in cycles 1, 2, 3 and 4 all write in cycle 8. The vst, issued last, is stored; the other three are lost.](../figures/stores-meet.svg)
 
-The rules for what is written:
-
-- The store issued last is done, with its own address and data. The others are lost. Their registers (pointer, FIFO, `r26`, flags) change as always.
-- A surviving store of up to 32 bytes is done in full.
-- A surviving 64-byte store that meets a lost store of up to 32 bytes becomes a 32-byte store. It writes the first 32 bytes of its data at its own address,
-  in which bit 5 then counts. For a push or flush this address is `p2 + r26` with its low six bits, and all 32 bytes are written, also those that the
-  instruction alone would leave out: only 64-byte writes can leave out bytes.
-- If all of them are 64-byte stores, the last push or flush among them decides which bytes of the line are written, also when it is lost itself. A `vst` that
-  meets a lost flush writes only as many bytes, from the start of its line, as the flush would have written.
-- If one of the stores has 64 bytes, the write uses both banks of its region.
+- The store issued last is done. One of up to 32 bytes is done in full, since no lost store is narrower.
+- A surviving 64-byte store that meets a lost `vst.srs` of 32 bytes has that width. It writes the first 32 bytes of its data at its own address, in which bit 5 then
+  counts. For a push or flush this address is `p2 + r26` with its low five bits cleared, and all 32 bytes are written, also those that the instruction alone would
+  leave out.
+- A `vst` or `vst.srs` of 64 bytes that meets a lost push or flush writes only those bytes of its line that the push or flush would have written in its own: of a flush
+  the words up to the end of the stream, of a push that starts a stream (`r26` = 0) those from byte `p2 & 60` on.
 
 ### A late store and an st.tm or a vmov to mcd
 
-An `st.tm` and a `vmov` to `mcd` are instructions of the `st` slot too, and leave it in the same place as the data of a store, in cycle 5. They meet the
-stores that come there later: a `vst.push` or `vst.flush` 1 bundle before them, a `vst.srs` 2 before, a `vst.push.conv` or `vst.flush.conv` 3 before. The
-`st.tm` and the `vmov`, issued last, are done as alone. The store is not lost, but gets a part of theirs:
+An `st.tm` and a `vmov` to `mcd` leave the `st` slot in the same place as an `st`, in cycle 5. A store that writes memory in that cycle gets their part of
+[the one write](#one-write-in-a-cycle). They themselves, issued last, are done as alone.
 
-- **From an `st.tm` it gets the address.** The store writes its own data, with its own width and byte enables, at the address of the `st.tm`, read as an address of
-  data memory with the low 5 or 6 bits cleared. The registers of the core module (0xB0000 + ...) are then addresses of the own memory, those of the memory
-  module (0x90000 + ...) addresses of the western neighbour's: a `vst.srs` 2 bundles before an `st.tm` to 0xB1524 writes 32 bytes at 0x1520 of the own memory, and
-  before one to the lock value at 0x9F0F0, 32 bytes at 0xF0E0 of the western neighbour's.
-- **From a `vmov` to `mcd` it gets the data.** The first bytes of the vector that goes to the cascade are written at the store's address. This also happens with
-  `crMCDEn` = 0, when nothing is sent.
+| the store, issued before them | by | beside an `st.tm` | beside a `vmov` to `mcd` |
+|---|---|---|---|
+| `vst.push`, `vst.flush` | 1 | is written at the address of the `st.tm` | writes the vector of the `vmov` |
+| `vst.srs` | 2 | the same | the same |
+| `vst.push.conv`, `vst.flush.conv` | 3 | the same | the same |
+| `st.s8`, `st.s16` | 6 | the word of the `st.tm` is written at the address of the `st.tm` | is not disturbed: its word has another path |
+
+- **The address of an `st.tm`** is read as an address of data memory. The registers of the core module (0xB0000 + ...) are then addresses of the own memory, those
+  of the memory module (0x90000 + ...) addresses of the western neighbour's: a `vst.srs` 2 bundles before an `st.tm` to 0xB1524 writes 32 bytes at 0x1520 of the
+  own memory, and before one to the lock value at 0x9F0F0, 32 bytes at 0xF0E0 of the western neighbour's.
+- **A byte or halfword store** leaves nothing but its width, 4 bytes: 6 bundles before an `st.tm r5` to 0xB1524, all of `r5` is written at 0x1524 too. The word that
+  the byte store read, and its byte, are lost.
+- An `lda.tm` in the bundle of the `st.tm` does not change that address. The [OR of their two addresses](../instructions/lda-tm.md#corner-cases) is on the lines to the
+  tile's registers only: the register at the OR is written, and the store goes to the address of the `st.tm` itself.
+- **The vector of a `vmov` to `mcd`** is taken also with `crMCDEn` = 0, when nothing is sent.
 
 ### A byte or halfword store and a store of the st slot
 
@@ -378,8 +403,8 @@ stores that come there later: a `vst.push` or `vst.flush` 1 bundle before them, 
 
 - **In the late address stage**, the byte or halfword store takes the other store's address, and writes its word there in its cycle 11. The register that the
   byte and halfword stores share keeps the right address, so a second one in flight is not affected.
-- **In the write cycle**, a 32-bit store wins, and the byte or halfword store is lost. A wider store (16, 32 or 64 bytes) supplies only its address: 4
-  bytes are written there, with address bits 1:0 cleared, and they are the word of the byte or halfword store. The data of the wider store is lost.
+- **In the write cycle**, a 32-bit store wins: its word is the later one. Of a wider store (16, 32 or 64 bytes) only the address is left, since the byte or halfword
+  store is the narrower one: 4 bytes are written there, with address bits 1:0 cleared, and they are the word of the byte or halfword store.
 
 Two byte or halfword stores to different words need 4 cycles between them. 1 to 3 cycles apart, the first one writes its word to the second one's address,
 where the second one's own write follows.
@@ -402,6 +427,6 @@ where the second one's own write follows.
 - **Byte and halfword stores.** llvm-aie's instruction tables keep every memory access 7 cycles away from an `st.s8` or `st.s16`
   ([differences](../differences.md#llvm-aie-where-it-is-stricter-than-the-hardware)). The hardware needs this only for accesses to the same word. At other
   addresses, loads need no distance (only a `vldb.4x` must not share the bundle), byte and halfword stores need 4 cycles, and stores of the `st` slot only
-  have to avoid `d` = 6 (`vst.srs`: 4; `vst.push`, `vst.flush`: 4 and 5; with a conversion: 3 and 4).
+  have to avoid `d` = 6 (`st.tm` too; `vst.srs`: 4; `vst.push`, `vst.flush`: 4 and 5; with a conversion: 3 and 4).
 - **Stalls.** Put data that is used in one cycle into different banks. In one data memory, two accesses of up to 32 bytes that differ in address bit 5 or in
   bits 15:14 do not conflict; two 64-byte accesses must be in different 16 KB regions. Keep the two copies of a lookup table in two regions.

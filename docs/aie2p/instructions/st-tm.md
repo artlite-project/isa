@@ -40,10 +40,10 @@ No flag of the core is written. Every form raises the core event of a store (39)
   takes writes.
 
 - **Beside an `lda.tm` in one bundle, both use the OR of the two addresses** ([the rule](lda-tm.md#corner-cases)).
-- **A vector store that writes late is sent to the address of the `st.tm`.** This happens to a `vst.push` or `vst.flush` 1 bundle before the `st.tm`, a
-  `vst.srs` 2 before and a `vst.push.conv` or `vst.flush.conv` 3 before. The register gets its value as always, but the vector is stored at the address of the
-  `st.tm`, read as an address of data memory. It can land in the memory of a neighbour
-  ([the rule](../core/memory.md#a-late-store-and-an-sttm-or-a-vmov-to-mcd)).
+- **A store that writes late is sent to the address of the `st.tm`.** This happens to a `vst.push` or `vst.flush` 1 bundle before the `st.tm`, a
+  `vst.srs` 2 before, a `vst.push.conv` or `vst.flush.conv` 3 before and an `st.s8` or `st.s16` 6 before. The register gets its value as always, but the store
+  writes at the address of the `st.tm`, read as an address of data memory, which can be in the memory of a neighbour: a vector store its data, a byte or halfword
+  store the whole word of the `st.tm` ([the rule](../core/memory.md#a-late-store-and-an-sttm-or-a-vmov-to-mcd)).
 
 ## Timing
 
@@ -174,6 +174,6 @@ Slot `st`.
 |---|---|---|---|
 | [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `src` | 1 | in the same bundle; 6 cycles before |
 | [Address lines of the tile registers](../core/hazards.md#address-lines-of-the-tile-registers) | the address | 1 | in the same bundle |
-| [Store pipeline](../core/hazards.md#store-pipeline): output of the `st` slot | the data | 5 | 1 to 3 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): address of the write | its address | 5 | 1 to 3, 6 cycles before |
 
 <!-- end table -->

@@ -32,8 +32,8 @@ The destination is written in cycle 1. The ports of the destination differ by fi
   Two or three results of one bundle are ORed. The OR goes to the register of the mv or long slot, else to that of `movs`.
 * `p`, `dc`: `movs` has a port of its own. Its result is ORed with any other one that lands in the same register in the same cycle, a load included.
 
-A general register as the source comes over a read port that the data of `st r`, the second source of `add.nc` and the data of `st.s8` and `st.s16`
-use too. All readers that meet there get the register of the instruction issued last ([read ports](../core/hazards.md#read-ports)). In one bundle with
+A general register as the source comes over the read port of the `st` slot's `r` operand, which the second source of `add.nc` and the data of an `st.s8` or
+`st.s16` use too. All readers that meet there get the register of the instruction issued last ([read ports](../core/hazards.md#read-ports)). In one bundle with
 `add.nc`, `movs` gets `add.nc`'s second source. A `movs` 6 bundles after an `st.s8` or `st.s16` makes that store write the register of the `movs`.
 
 A `p`, `m`, `dn`, `dj` or `dc` register as the source does not come over the read bus that `mov`, `st`, stream writes and register jumps share.

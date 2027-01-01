@@ -27,8 +27,9 @@ the bytes, changes it and writes it back. The instruction therefore sits in the 
 - The upper bits of the register have no effect.
 - A post-modified pointer advances from the pointer as it is, not from the aligned address.
 - Every form raises both the core event of a load (38) and that of a store (39): it reads the word, changes it and writes it back.
-- The source register comes over a read port that the data of `st r` and `movs r` and the second source of `add.nc` share. An `st r`, a `movs r` or an
-  `add.nc` issued six bundles after the part-word store makes it store that instruction's register ([read ports](../core/hazards.md#read-ports)).
+- The source register comes over the read port of the `st` slot's `r` operand, six bundles after the issue. An `st r`, `st.tm`, `movs r`, a stream write or a
+  header (`mov.ph`, `mov.cph`: their `id`) six bundles behind the part-word store makes it store that instruction's register, and so does an `add.nc` with its second
+  source ([read ports](../core/hazards.md#read-ports)).
 
 ## Timing
 
@@ -45,6 +46,7 @@ Nothing protects the 6 cycles between the read and the write. An access issued a
 | a load | 7 for the new value | - |
 | a part-word store | 7, or any distance if it writes all bytes of the first one | 1, 2, 3 |
 | `st`, `vst`, `vst.pack`, `vst.conv.bf16` | 7 | 6 |
+| `st.tm` | - | 6 |
 | `vst.srs` | 5 | 4 |
 | `vst.push`, `vst.flush` | 6 | 4, 5 |
 | a push or flush with a conversion | 5 | 3, 4 |
@@ -66,6 +68,7 @@ With d the number of cycles from the part-word store to the second access:
 | a word, mask or vector store that covers the same word | the later store is undone in this word: the old bytes come back | d = 1 to 5 (`vst.srs`, push, flush: 0 to 3; push or flush with a conversion: 0 to 2); a plain store at d = 0: by the bank's priority. For the next distances see the rows below |
 | a word store, anywhere | the part-word store is lost | d = 6 |
 | a mask or vector store, anywhere | the later store is lost, the part-word store's word lands at its address | d = 6 (`vst.srs`: d = 4; push, flush: d = 5; with a conversion: d = 3) |
+| an `st.tm`, anywhere | the part-word store is lost, and the word of the `st.tm` is written to data memory too, [at its address there](../core/memory.md#a-late-store-and-an-sttm-or-a-vmov-to-mcd) | d = 6 |
 | a push or flush, anywhere | the part-word store's word lands at its address: over 4 bytes of a plain push or flush, under one with a conversion, which writes later and is right | d = 4 |
 
 `vst.pack` and `vst.conv.bf16` behave like a plain `vst`.
@@ -104,9 +107,11 @@ bits below the access size, so a halfword store at an odd address moves the byte
 was issued 4 cycles after the part-word store, *its* address, not aligned, takes the place of `R` in the last line, for the position of the data too.
 `R` itself keeps the part-word store's address, so a second part-word store in flight is not affected.
 
-**A store that writes in the same cycle.** The write in cycle 11 uses the write port of the st slot. If a 32-bit store writes in that cycle, it wins
-and the part-word store is dropped. A wider store supplies only its address: the merged word of the part-word store is written there (only bits 1:0 of
-the address are cleared, it is not aligned to the store's size), and the wider store is lost.
+**A store that writes in the same cycle.** The write in cycle 11 uses the write port of the st slot, which makes [one write](../core/memory.md#one-write-in-a-cycle): at the
+address of the instruction issued last, as wide as the narrowest store, here 4 bytes, and with the word issued last. So a 32-bit store wins, and the part-word store
+is dropped. An `st.tm` wins in the same way, with its word and its address, although its own write goes to the tile. Of a wider store only the address is left: the
+merged word of the part-word store is written there (only bits 1:0 of the address are cleared, it is not aligned to the store's size). A `vmov` to `mcd` changes
+nothing: it brings a vector, not a word.
 
 ![When a part-word store, an st or vst, and the FIFO and converting stores use the late address stage and the write port, at the distances at which they meet](../figures/part-word-store-conflicts.svg)
 
@@ -212,5 +217,6 @@ Slot `lda`.
 | [Read port of the r registers](../core/hazards.md#read-port-of-the-r-registers) | `src` | 7 | 6 cycles later |
 | [Store pipeline](../core/hazards.md#store-pipeline): late address stage | its address | 8 | 4 cycles later |
 | [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 11 | 3 to 6 cycles later |
+| [Store pipeline](../core/hazards.md#store-pipeline): address of the write | its address | 11 | 3 to 6 cycles later |
 
 <!-- end table -->

@@ -83,10 +83,10 @@ bundle of the `vups`.
 - all pairs of 16-bit lanes in the add and compare unit, except `vaddsub.16`, but not in the multipliers;
 - every mode word, shift amount, index and FIFO position.
 
-**Whole programs.** Programs of one core, and of several cores linked by cascades, can be simulated bit for bit and cycle for cycle. For cores that
-share a memory bank or locks there are exact rules of who is served in which cycle, but they are not joined into one simulator of whole programs. A
-simulation also has to know the state that earlier programs left behind: registers, data memory and locks, words left in streams, a lock request
-without an answer, broken locks, the turns of the arbiters, and the values that stay in the data path
+**Whole programs.** Programs of one core, with its own locks, and of several cores linked by cascades can be simulated bit for bit and cycle for cycle
+([random whole programs](#random-whole-programs)). For cores that share a memory bank or locks there are exact rules of who is served in which cycle, but they are
+not joined into one simulator of whole programs. A simulation also has to know the state that earlier programs left behind: registers, data memory and locks, words
+left in streams, a lock request without an answer, broken locks, the turns of the arbiters, and the values that stay in the data path
 ([registers](registers.md#state-that-no-instruction-names)).
 
 ## Encodings and undefined words
@@ -221,7 +221,9 @@ The cycles of those reads and writes that the general measurement of operand cyc
 [Two stores of one core](core/memory.md#stores-that-meet-in-the-store-pipeline) that are closer than llvm-aie allows were tested bit for bit, without
 a difference: every pair of definitions that can meet, three and four stores in one cycle, FIFO counts at their limits, and random sequences with
 stores at every distance. The rules for plain and `vst.srs` stores that meet stores of a byte or halfword were found a second time, independently,
-from random sequences of loads and stores.
+from random sequences of loads and stores. Three things give all of these results, and those of the stores that meet an `st.tm` or a `vmov` to `mcd`:
+[one write in a cycle](core/memory.md#one-write-in-a-cycle), the late address stage, and the one address register of the
+[byte and halfword stores](instructions/st-part.md#inside-the-core).
 
 ## Vector arithmetic, permutations and integer conversions
 
@@ -390,7 +392,39 @@ The number of measured operand cycles is given [above](#all-instructions); the r
 | programs that Peano compiled and pipelined in software, from mlir-aie and others | 44 programs | the same 64 KB of data memory after the same number of cycles | 0 |
 | the path of a program, rebuilt from the [execution trace](tile/trace.md#the-execution-trace) | the same 44 programs | every bundle | 0 |
 
-Control flow is not in the random sequences. It has [random programs of its own](#control-flow-and-locks).
+Control flow is not in the random sequences. It has [random programs of its own](#control-flow-and-locks), and is in the random whole programs.
+
+### Random whole programs
+
+A program of about 50 bundles runs on up to eight random states, from the first bundle to the last. Everything that it can see is known when it starts: registers, data
+memory, locks, words in streams, the turns of the bank arbiters, the timer. The second implementation gives every register, the 64 KB of data memory and the number of
+cycles before the NPU runs the program. A program that never ends or runs into undefined words is replaced before it runs, and an access that would leave the core's
+memory is taken out. A few registers are kept for the programs' own use: loop counters, conditions, jump targets, the pointers to the tile's registers, the enables of the
+cascades. What instructions do to each other is not avoided: they meet on ports, results collide, and the waits for memory, locks, streams and cascades overlap. A part
+of the instructions is chosen to meet an earlier one, from the [conflict data](#instructions-that-disturb-each-other).
+
+Every program has all the kinds of instructions that work on registers and memory, on top of the features of its row:
+
+| features | programs | runs on a core | differences |
+|---|---|---|---|
+| loops, jumps, moves of `sp`, the cycle counter, the tile's registers, readers of stale buses | 10,132 | 78,523 | 0 |
+| moves of `sp`, the cycle counter, the tile's registers, readers of stale buses, stores that write late | 10,132 | 78,523 | 0 |
+| the cycle counter, streams | 10,264 | 39,773 | 0 |
+| the cycle counter, locks | 10,264 | 39,773 | 0 |
+| the cycle counter, cascades | 10,948 | 10,948 | 0 |
+| the cycle counter, streams, cascades | 10,948 | 10,948 | 0 |
+| all but cascades | 10,264 | 39,773 | 0 |
+| all | 10,948 | 10,948 | 0 |
+
+In a row with cascades a program is one of the four of a column, which send each other words. The differences that earlier programs of this kind showed are in the rules now:
+
+- the [width of a write](core/memory.md#one-write-in-a-cycle), and what a [byte or halfword store beside an `st.tm`](core/memory.md#a-late-store-and-an-sttm-or-a-vmov-to-mcd) writes,
+- [words that come in together](core/streams.md#when-a-word-goes-and-when-it-comes),
+- the [pointer that a FIFO takes beside a `paddxm`](instructions/paddxm.md#corner-cases),
+- the [`id` of a header as an operand of a read port](core/hazards.md#read-ports) and the [value on the vector read bus](instructions/vmov.md#the-vector-read-bus),
+- a [`mov` against a status](core/timing.md#a-move-and-a-status-in-one-cycle).
+
+As a control, the second implementation was given a wrong rule on purpose, for 22 rules, one after the other: the programs found each.
 
 ## Instructions that disturb each other
 

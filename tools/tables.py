@@ -213,7 +213,8 @@ PORTS: dict[str, dict[str, str]] = {
     "Read port of the accumulators": {"accumulator read": ""},
     "Read port of the FIFO registers": {"FIFO read bus": "bus of `vmov` and `vst`", "lfl read": "`lfl0`, `lfl1`", "lfh read": "`lfh0`, `lfh1`"},
     "Units for conversions": {"ups": "widening", "fixed": "float to fixed"},
-    "Store pipeline": {"memory write": "write port of the memory", "late address": "late address stage", "byte store address": "address of byte and halfword stores", "st output": "output of the `st` slot"},
+    "Store pipeline": {"memory write": "write port of the memory", "store address": "address of the write", "store data": "vector data of the write", "late address": "late address stage",
+                       "byte store address": "address of byte and halfword stores"},
     "Address unit and load port of the lda slot": {"lda address unit": "address unit", "lda lines": "port to the memory"},
     "Address lines of the tile registers": {"tile address": ""}}
 # definitions that share their mnemonic and the register file with others that do not use the port
@@ -221,14 +222,14 @@ FORM = ((r"MOV_(nb_)?lda", "from `ss`"), (r"MOV_.*mMStream.*", "to `ms`"), (r"MO
         (r"VMOV_lda_mv_scd_.*", "from `scd`"), (r"VMOV_st_mv_mcd_.*", "to `mcd`"), (r"\w+_mOptConvDel_.*", "with `.flt2fx`"))
 
 
-USED_FOR = {"lda address unit": "the pointer", "lda lines": "the access", "memory write": "the store", "late address": "its address", "byte store address": "its address", "st output": "the data",
+USED_FOR = {"lda address unit": "the pointer", "lda lines": "the access", "memory write": "the store", "late address": "its address", "byte store address": "its address", "store address": "its address", "store data": "the data",
             "ups": "the conversion", "fixed": "the conversion", "tile address": "the address"}  # (ports that no operand names)
 RULES = {"Write ports of the r registers": ("the one issued last is written", "files-with-one-register-per-port"), "Write ports of the address registers": ("the one issued last is written; of one bundle, one register gets the OR", "files-with-one-register-per-port"),
          "Write ports of the sign registers": ("one register of the pair gets the OR", "files-with-one-register-per-port"), "Write ports of the vector registers": ("the one issued last is right, the other gets a part of it or keeps its old value", "vector-registers"),
          "Write port of the accumulators": ("the one issued last is right, the other gets a part of it or keeps its old value", "accumulators"), "Write port of the FIFO registers": ("the one issued last is right", "../core/fifos.md#writes"),
          "Read bus of the address registers": ("all get the OR of one register of each file", "address-registers-read-as-data"), "Read port of the r registers": ("both get the register of the one issued last, in one bundle that of the `mv` slot", "read-ports"),
          "Read port of the x registers": ("lanes and banks", "the-x-registers"), "Read port of the accumulators": ("the `vec` instruction gets the later one's register", "the-accumulators"), "Read port of the FIFO registers": ("both get the OR, or a pop works on the wrong half", "../core/fifos.md#reads"),
-         "Units for conversions": ("the later one's settings are used for both", "conversion-units"), "Store pipeline": ("the store issued last is done, the others are lost; beside an `st.tm` or a `vmov` to `mcd`, a late store gets its address or its data", "../core/memory.md#stores-that-meet-in-the-store-pipeline"),
+         "Units for conversions": ("the later one's settings are used for both", "conversion-units"), "Store pipeline": ("there is one write: the address of the one issued last, the width of the narrowest, and the data of the last one on that width's path; an `st.tm` counts for the address and the word, a `vmov` to `mcd` for the vector. Plain `st` and `vst` are listed at the write port only, since they share a slot with those two", "../core/memory.md#one-write-in-a-cycle"),
          "Address unit and load port of the lda slot": ("`paddxm` and the access use the OR of `sp` and the pointer; a load beside a `vldb.4x` gets the lines of the lookup", "../instructions/paddxm.md#corner-cases"),
          "Address lines of the tile registers": ("both use the OR of the two addresses", "../instructions/lda-tm.md#corner-cases")}
 

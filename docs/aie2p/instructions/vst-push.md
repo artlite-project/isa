@@ -152,6 +152,7 @@ Slot `st`.
 | [Read port of the x registers](../core/hazards.md#read-port-of-the-x-registers) | `src` | 1 | in the same bundle; 6 cycles before |
 | [Store pipeline](../core/hazards.md#store-pipeline): late address stage | its address | 4 | 4 cycles before |
 | [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 6 | 1 cycle later; 1, 2, 5 cycles before |
-| [Store pipeline](../core/hazards.md#store-pipeline): output of the `st` slot | the data | 6 | 1 cycle later; 1, 2 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): address of the write | its address | 6 | 1 cycle later; 1, 2, 5 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): vector data of the write | the data | 6 | 1 cycle later; 1, 2 cycles before |
 
 <!-- end table -->

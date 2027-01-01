@@ -309,7 +309,8 @@ Of `vst.push*`:
 | [Read port of the x registers](../core/hazards.md#read-port-of-the-x-registers) | `src` | 1 | in the same bundle; 6 cycles before |
 | [Store pipeline](../core/hazards.md#store-pipeline): late address stage | its address | 4 | 4 cycles before |
 | [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 8 | 1 to 3 cycles later; 3 cycles before |
-| [Store pipeline](../core/hazards.md#store-pipeline): output of the `st` slot | the data | 8 | 1 to 3 cycles later |
+| [Store pipeline](../core/hazards.md#store-pipeline): address of the write | its address | 8 | 1 to 3 cycles later; 3 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): vector data of the write | the data | 8 | 1 to 3 cycles later |
 
 Of `vst.flush*`:
 
@@ -317,6 +318,7 @@ Of `vst.flush*`:
 |---|---|---|---|
 | [Store pipeline](../core/hazards.md#store-pipeline): late address stage | its address | 4 | 4 cycles before |
 | [Store pipeline](../core/hazards.md#store-pipeline): write port of the memory | the store | 8 | 1 to 3 cycles later; 3 cycles before |
-| [Store pipeline](../core/hazards.md#store-pipeline): output of the `st` slot | the data | 8 | 1 to 3 cycles later |
+| [Store pipeline](../core/hazards.md#store-pipeline): address of the write | its address | 8 | 1 to 3 cycles later; 3 cycles before |
+| [Store pipeline](../core/hazards.md#store-pipeline): vector data of the write | the data | 8 | 1 to 3 cycles later |
 
 <!-- end table -->
